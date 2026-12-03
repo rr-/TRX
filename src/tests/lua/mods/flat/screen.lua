@@ -4,7 +4,7 @@
 local h = require("harness")
 local test = h.test
 
-require("common.ui.menu").setup()
+h.setup_menus()
 local objects = trx.catalog.objects
 
 -- The ring draws only the entries declared to it.

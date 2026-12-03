@@ -2425,7 +2425,7 @@ unit_tests += {
 }
 
 unit_tests += {
-  'name': 'modules/ui/flat_menu',
+  'name': 'mods/flat/screen',
   'bundles': [
     b_lua_surface,
     b_lua_math,
@@ -2439,7 +2439,7 @@ unit_tests += {
 }
 
 unit_tests += {
-  'name': 'modules/ui/flat_menu/death',
+  'name': 'mods/flat/death',
   'bundles': [
     b_lua_surface,
     b_lua_math,
@@ -2453,7 +2453,7 @@ unit_tests += {
 }
 
 unit_tests += {
-  'name': 'modules/ui/flat_menu/pause',
+  'name': 'mods/flat/pause',
   'bundles': [
     b_lua_surface,
     b_lua_math,
@@ -2467,7 +2467,7 @@ unit_tests += {
 }
 
 unit_tests += {
-  'name': 'modules/ui/flat_menu/title',
+  'name': 'mods/flat/title',
   'bundles': [
     b_lua_surface,
     b_lua_math,
@@ -2481,7 +2481,19 @@ unit_tests += {
 }
 
 unit_tests += {
-  'name': 'modules/ui/ring/screen',
+  'name': 'modules/ui/menu',
+  'bundles': [
+    b_lua_surface,
+    b_lua_math,
+    b_lua_strings,
+    b_matrix,
+    b_screen_module,
+  ],
+  'stubs': false,
+}
+
+unit_tests += {
+  'name': 'mods/ring/screen',
   'bundles': [
     b_lua_surface,
     b_lua_math,
@@ -2601,7 +2613,7 @@ unit_tests += {
 }
 
 unit_tests += {
-  'name': 'modules/ui/ring/weapon',
+  'name': 'mods/ring/weapon',
   'bundles': [
     b_lua_surface,
     b_lua_math,

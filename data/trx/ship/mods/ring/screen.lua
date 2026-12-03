@@ -8,13 +8,13 @@
 -- closes once the player backs out or uses what they chose.
 --
 -- Usage:
---   require("common.ui.menu").setup()
+--   require(".screen").setup()
 
 local accent = require("common.ui.accent")
 local attachment = require("common.ui.attachment")
 local compass = require("common.ui.compass")
 local controls_model = require("common.ui.controls_model")
-local weapon_choice = require("common.ui.ring.weapon")
+local weapon_choice = require(".weapon")
 local entries = require("common.ui.ring.entries")
 local fade = require("common.ui.fade")
 local motion = require("common.ui.ring.motion")

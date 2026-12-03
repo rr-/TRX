@@ -7,7 +7,7 @@ local test = h.test
 
 local accent = require("common.ui.accent")
 local entries = require("common.ui.ring.entries")
-require("common.ui.menu").setup()
+h.setup_menus()
 
 local Role = trx.input.Role
 local MENU = trx.ui.Screen.MENU

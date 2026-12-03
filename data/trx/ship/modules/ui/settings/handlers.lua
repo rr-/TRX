@@ -6,6 +6,8 @@
 --   local handlers = require("common.ui.settings.handlers")
 --   local handler = handlers.get("audio.music_volume")
 
+local menu = require("common.ui.menu")
+
 local M = {}
 
 -- Reads a setting, or nil where the game lacks it, as a game does whose
@@ -273,16 +275,16 @@ local HANDLERS = {
     available = touch_on,
     can_change = touch_on,
   },
-  -- The flat menu draws the compass without the statistics.
   ["gameplay.enable_compass_stats"] = {
     visible = function()
-      return get("ui.menu_system") ~= "flat"
+      local current = menu.current()
+      return current == nil or current.compass_stats ~= false
     end,
   },
-  -- The flat menu shows the save slots on their own either way.
   ["ui.instant_save_load_screen"] = {
     available = function()
-      return get("ui.menu_system") ~= "flat"
+      local current = menu.current()
+      return current == nil or not current.instant_save_load
     end,
   },
   ["gameplay.fix_flare_throw_priority"] = { available = flare },

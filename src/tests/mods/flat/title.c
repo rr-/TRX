@@ -1,5 +1,5 @@
-// Runs the menu of the flat menu system once Lara has died. The assertions
-// live in modules/ui/flat_menu/death.lua.
+// Runs the title menu of the flat menu system. The assertions live in
+// mods/flat/title.lua.
 
 #include <harness/screen_module.h>
 
@@ -7,5 +7,5 @@ int main(void)
 {
     static const char *const deps[] = { "objects", "stats", "strings",
                                         "weapons", nullptr };
-    return ScreenModule_RunWith("modules/ui/flat_menu/death", deps);
+    return ScreenModule_RunWith("mods/flat/title", deps);
 }

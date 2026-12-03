@@ -4,7 +4,7 @@
 local h = require("harness")
 local test = h.test
 
-require("common.ui.menu").setup()
+h.setup_menus()
 
 local Role = trx.input.Role
 local MENU = trx.ui.Screen.MENU

@@ -6,15 +6,15 @@ local accent = require("common.ui.accent")
 local ammo = require("common.ui.ammo")
 local attachment = require("common.ui.attachment")
 local compass_needle = require("common.ui.compass")
-local death = require("common.ui.flat_menu.death")
+local death = require(".death")
 local fade = require("common.ui.fade")
 local items = require("common.ui.flat_menu.items")
 local ring = require("common.ui.ring")
-local saves = require("common.ui.flat_menu.saves")
+local saves = require(".saves")
 local scroll = require("common.ui.scroll")
-local sound = require("common.ui.flat_menu.sound").play
-local strip = require("common.ui.flat_menu.strip")
-local title = require("common.ui.flat_menu.title")
+local sound = require(".sound").play
+local strip = require(".strip")
+local title = require(".title")
 local timer = require("common.timer")
 
 local M = {}
@@ -34,7 +34,7 @@ trx.locale.declare({
 
 local objects = trx.catalog.objects
 local Role = trx.input.Role
-local TEXT_SCALE = require("common.ui.flat_menu.text").SCALE
+local TEXT_SCALE = require(".text").SCALE
 
 -- Where the original draws each part, as shares of the screen's height: the
 -- row of what Lara carries, the row of what an entry combines with, which is

@@ -5,13 +5,13 @@
 -- deleted as in the passport, with the button held under the list.
 
 local accent = require("common.ui.accent")
-local arrows = require("common.ui.flat_menu.arrows")
+local arrows = require(".arrows")
 local delete_save = require("common.ui.delete_save")
 local pages = require("common.ui.screens.passport.pages")
 local requester = require("common.ui.widgets.requester")
-local sound = require("common.ui.flat_menu.sound").play
+local sound = require(".sound").play
 local scroll = require("common.ui.scroll")
-local TEXT_SCALE = require("common.ui.flat_menu.text").SCALE
+local TEXT_SCALE = require(".text").SCALE
 
 local M = {}
 

@@ -108,6 +108,60 @@ function M.load_themes()
   })
 end
 
+local MODS_DIR = package.path:match("^([^;]*)/src/tests/lua/%?%.lua")
+  .. "/data/trx/ship/mods"
+
+-- The folder of the mod whose script runs, or nil.
+local mod_dir = nil
+
+-- Runs the script of a shipped mod as the game runs it at startup. While it
+-- runs, a name that starts with a dot reaches a file in the folder of the mod.
+---@param id string
+function M.run_mod(id)
+  if package.loaded["harness.mod_require"] == nil then
+    local plain_require = require
+    package.loaded["harness.mod_require"] = true
+    table.insert(package.searchers, function(name)
+      local path = name:match("^@(.+)$")
+      if path == nil then
+        return nil
+      end
+      local chunk, err = loadfile(path)
+      if chunk == nil then
+        return "\n\t" .. err
+      end
+      return chunk, path
+    end)
+    _G.require = function(name)
+      if name:sub(1, 1) ~= "." then
+        return plain_require(name)
+      end
+      assert(mod_dir ~= nil, name .. ": relative names work only in mods")
+      local stem = name:sub(2):gsub("%.", "/")
+      return plain_require("@" .. mod_dir .. "/" .. stem .. ".lua")
+    end
+  end
+  mod_dir = MODS_DIR .. "/" .. id
+  local ok, err = pcall(dofile, mod_dir .. "/init.lua")
+  mod_dir = nil
+  assert(ok, err)
+end
+
+-- Sets up the menus as the game does at startup: the setting that the ring
+-- mod declares, the menu that draws them, and the scripts of the ring and
+-- flat mods.
+function M.setup_menus()
+  trx.config.declare({
+    key = "ui.menu_system",
+    kind = "dynamic_enum",
+    values = { "ring", "flat" },
+    default = trx.game.version == 4 and "flat" or "ring",
+  })
+  require("common.ui.menu").setup()
+  M.run_mod("ring")
+  M.run_mod("flat")
+end
+
 -- Opens a stand-in for the inventory ring, for a screen of its entries to
 -- steer: a ring opened for a mode, resting on one entry that the player has
 -- picked, which stands open on its open frame.

@@ -4,10 +4,10 @@
 -- dialogs. The statistics and each dialog show alone, in place of the list.
 
 local fade = require("common.ui.fade")
-local list = require("common.ui.flat_menu.list")
-local options = require("common.ui.flat_menu.options")
-local sound = require("common.ui.flat_menu.sound").play
-local stats = require("common.ui.flat_menu.stats")
+local list = require(".list")
+local options = require(".options")
+local sound = require(".sound").play
+local stats = require(".stats")
 
 local M = {}
 

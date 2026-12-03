@@ -4,15 +4,22 @@
 The checker is a pinned release, downloaded once into the cache directory and
 verified against its checksum. .emmyrc.json at the repository root says which
 diagnostics fail the check.
+
+The script of a mod names the files of its mod with a leading dot, as in
+require(".screen"). Each mod with Lua files is checked in a run of its own,
+in which the folder of the mod resolves those names. The other runs skip
+the folder.
 """
 
 import io
 import hashlib
+import json
 import os
 import platform
 import subprocess
 import sys
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -42,6 +49,7 @@ ASSETS = {
     ),
 }
 SOURCES = ["src/lua", "data/trx/ship"]
+MODS = ROOT / "data/trx/ship/mods"
 
 
 def cache_dir() -> Path:
@@ -78,18 +86,45 @@ def checker() -> Path:
     return binary
 
 
+def write_config(path: Path, mod: Path | None, skipped: list[Path]) -> None:
+    config = json.loads((ROOT / ".emmyrc.json").read_text())
+    workspace = config["workspace"]
+    workspace["workspaceRoots"] = [str(ROOT / root) for root in SOURCES]
+    workspace["library"] = [str(ROOT / lib) for lib in workspace["library"]]
+    workspace["ignoreDir"] = [str(folder) for folder in skipped]
+    if mod is not None:
+        workspace["workspaceRoots"].append(str(mod))
+        workspace["moduleMap"].append({"pattern": "^\\.(.*)$", "replace": "$1"})
+    path.write_text(json.dumps(config))
+
+
 def main() -> int:
-    command = [
-        str(checker()),
-        "--config",
-        ".emmyrc.json",
-        "--severity",
-        "error",
-        *SOURCES,
+    mods = sorted(
+        folder
+        for folder in MODS.iterdir()
+        if folder.is_dir() and any(folder.rglob("*.lua"))
+    )
+    runs = [(None, mods)] + [
+        (mod, [other for other in mods if other != mod]) for mod in mods
     ]
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        command[1:1] = ["--output-format", "github"]
-    return subprocess.run(command, cwd=ROOT).returncode
+    code = 0
+    with tempfile.TemporaryDirectory() as temp:
+        for i, (mod, skipped) in enumerate(runs):
+            config = Path(temp) / f"emmyrc-{i}.json"
+            write_config(config, mod, skipped)
+            command = [
+                str(checker()),
+                "--config",
+                str(config),
+                "--severity",
+                "error",
+                *SOURCES,
+                *([str(mod)] if mod is not None else []),
+            ]
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                command[1:1] = ["--output-format", "github"]
+            code |= subprocess.run(command, cwd=ROOT).returncode
+    return code
 
 
 if __name__ == "__main__":

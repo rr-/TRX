@@ -1,7 +1,7 @@
 -- The options page of the flat menu system: the settings dialogs, as the
 -- pause screen and the title menu list them.
 
-local list = require("common.ui.flat_menu.list")
+local list = require(".list")
 local settings = require("common.ui.screens.settings")
 
 local M = {}

@@ -5,9 +5,9 @@
 -- around where the player asks for it.
 
 local accent = require("common.ui.accent")
-local arrows = require("common.ui.flat_menu.arrows")
+local arrows = require(".arrows")
 local scroll = require("common.ui.scroll")
-local TEXT_SCALE = require("common.ui.flat_menu.text").SCALE
+local TEXT_SCALE = require(".text").SCALE
 
 local M = {}
 

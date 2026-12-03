@@ -5,12 +5,12 @@
 -- has touched it for a while.
 
 local fade = require("common.ui.fade")
-local list = require("common.ui.flat_menu.list")
-local options = require("common.ui.flat_menu.options")
+local list = require(".list")
+local options = require(".options")
 local pages = require("common.ui.screens.passport.pages")
 local rows = require("common.ui.screens.passport.rows")
-local saves = require("common.ui.flat_menu.saves")
-local sound = require("common.ui.flat_menu.sound").play
+local saves = require(".saves")
+local sound = require(".sound").play
 local title_page = require("common.ui.title_page")
 
 local M = {}

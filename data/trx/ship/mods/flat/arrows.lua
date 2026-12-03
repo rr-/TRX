@@ -3,7 +3,7 @@
 
 local accent = require("common.ui.accent")
 
-local TEXT_SCALE = require("common.ui.flat_menu.text").SCALE
+local TEXT_SCALE = require(".text").SCALE
 
 local M = {}
 

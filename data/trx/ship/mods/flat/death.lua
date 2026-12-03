@@ -6,10 +6,10 @@
 
 local accent = require("common.ui.accent")
 local fade = require("common.ui.fade")
-local list = require("common.ui.flat_menu.list")
+local list = require(".list")
 local pages = require("common.ui.screens.passport.pages")
-local saves = require("common.ui.flat_menu.saves")
-local sound = require("common.ui.flat_menu.sound").play
+local saves = require(".saves")
+local sound = require(".sound").play
 
 local M = {}
 

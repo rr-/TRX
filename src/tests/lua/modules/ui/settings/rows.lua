@@ -136,6 +136,13 @@ test("the compass statistics leave the flat menu system", function()
     values = { "ring", "flat" },
     default = "ring",
   })
+  local menu = require("common.ui.menu")
+  menu.provide("ring", { open = function() end })
+  menu.provide("flat", {
+    open = function() end,
+    compass_stats = false,
+    instant_save_load = true,
+  })
   local key = "gameplay.enable_compass_stats"
   assert(not rows.hidden(key), "hidden with the ring")
   with("ui.menu_system", "flat", function()

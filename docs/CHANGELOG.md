@@ -164,6 +164,7 @@
 - Added `trx.weather.strike_lightning()`, which flashes the sky with lightning at once in a level that has lightning (TRX2102)
 - Added `trx.items.Item:run_action()`, which runs an item action on an item once, such as drawing or firing Lara's guns in a cutscene (TRX2112)
 - Added `trx.inject.list()`, which lists the installed mods and whether each one loads
+- Changed the inventory ring and the flat menu into the shipped mods `ring` and `flat`. The script of a mod adds a menu that the Menu system setting can pick with `require("common.ui.menu").provide()`
 - Changed `trx.game.Level.is_completed` to report the levels before the one started with `/play` or `trx.game.play_level` as finished
 - Changed TR4 cutscenes to leave Lara at the scene's origin, as in the original game, unless `trx.cutscenes.set_lara_return` names another place (TRX2062)
 - Changed `trx.store.level` to keep what it held when Lara comes back to a level (TRX459)

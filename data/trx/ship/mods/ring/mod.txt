@@ -1,0 +1,15 @@
+id("ring")
+title("Inventory ring")
+script("init.lua")
+
+game(tr1)
+option(ui.menu_system, type=enum, default=ring, values=[ring, flat], tab=graphic_ui, after=ui.menu_style)
+
+game(tr2)
+option(ui.menu_system, type=enum, default=ring, values=[ring, flat], tab=graphic_ui, after=ui.menu_style)
+
+game(tr3)
+option(ui.menu_system, type=enum, default=ring, values=[ring, flat], tab=graphic_ui, after=ui.menu_style)
+
+game(tr4)
+option(ui.menu_system, type=enum, default=flat, values=[ring, flat], tab=graphic_ui, after=ui.menu_style)

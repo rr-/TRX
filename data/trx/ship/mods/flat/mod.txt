@@ -1,0 +1,5 @@
+id("flat")
+title("Flat menu")
+requires("ring")
+when(ui.menu_system=flat)
+script("init.lua")

@@ -1602,6 +1602,21 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── samples
 │   │   │   └── 0000.wav
 │   │   └── mod.txt
+│   ├── flat
+│   │   ├── arrows.lua
+│   │   ├── death.lua
+│   │   ├── init.lua
+│   │   ├── list.lua
+│   │   ├── mod.txt
+│   │   ├── options.lua
+│   │   ├── pause.lua
+│   │   ├── saves.lua
+│   │   ├── screen.lua
+│   │   ├── sound.lua
+│   │   ├── stats.lua
+│   │   ├── strip.lua
+│   │   ├── text.lua
+│   │   └── title.lua
 │   ├── floating_item_sprites
 │   │   ├── content.wad2
 │   │   └── mod.txt
@@ -2268,6 +2283,11 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── mesh_edits.txt
 │   │   ├── mod.txt
 │   │   └── room_edits.txt
+│   ├── ring
+│   │   ├── init.lua
+│   │   ├── mod.txt
+│   │   ├── screen.lua
+│   │   └── weapon.lua
 │   ├── sanctuary_scion
 │   │   └── mod.txt
 │   ├── scion_alignment
@@ -2641,19 +2661,7 @@ If you install everything correctly, your game directory should look more or les
 ├── modules
 │   ├── ui
 │   │   ├── flat_menu
-│   │   │   ├── arrows.lua
-│   │   │   ├── death.lua
-│   │   │   ├── init.lua
-│   │   │   ├── items.lua
-│   │   │   ├── list.lua
-│   │   │   ├── options.lua
-│   │   │   ├── pause.lua
-│   │   │   ├── saves.lua
-│   │   │   ├── sound.lua
-│   │   │   ├── stats.lua
-│   │   │   ├── strip.lua
-│   │   │   ├── text.lua
-│   │   │   └── title.lua
+│   │   │   └── items.lua
 │   │   ├── hud
 │   │   │   ├── overlay
 │   │   │   │   ├── ammo.lua
@@ -2669,9 +2677,7 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── ring
 │   │   │   ├── entries.lua
 │   │   │   ├── init.lua
-│   │   │   ├── motion.lua
-│   │   │   ├── screen.lua
-│   │   │   └── weapon.lua
+│   │   │   └── motion.lua
 │   │   ├── screens
 │   │   │   ├── passport
 │   │   │   │   ├── book.lua
@@ -4369,6 +4375,21 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── samples
     │   │   │   │   └── 0000.wav
     │   │   │   └── mod.txt
+    │   │   ├── flat
+    │   │   │   ├── arrows.lua
+    │   │   │   ├── death.lua
+    │   │   │   ├── init.lua
+    │   │   │   ├── list.lua
+    │   │   │   ├── mod.txt
+    │   │   │   ├── options.lua
+    │   │   │   ├── pause.lua
+    │   │   │   ├── saves.lua
+    │   │   │   ├── screen.lua
+    │   │   │   ├── sound.lua
+    │   │   │   ├── stats.lua
+    │   │   │   ├── strip.lua
+    │   │   │   ├── text.lua
+    │   │   │   └── title.lua
     │   │   ├── floating_item_sprites
     │   │   │   ├── content.wad2
     │   │   │   └── mod.txt
@@ -5035,6 +5056,11 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── mesh_edits.txt
     │   │   │   ├── mod.txt
     │   │   │   └── room_edits.txt
+    │   │   ├── ring
+    │   │   │   ├── init.lua
+    │   │   │   ├── mod.txt
+    │   │   │   ├── screen.lua
+    │   │   │   └── weapon.lua
     │   │   ├── sanctuary_scion
     │   │   │   └── mod.txt
     │   │   ├── scion_alignment
@@ -5408,19 +5434,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   ├── modules
     │   │   ├── ui
     │   │   │   ├── flat_menu
-    │   │   │   │   ├── arrows.lua
-    │   │   │   │   ├── death.lua
-    │   │   │   │   ├── init.lua
-    │   │   │   │   ├── items.lua
-    │   │   │   │   ├── list.lua
-    │   │   │   │   ├── options.lua
-    │   │   │   │   ├── pause.lua
-    │   │   │   │   ├── saves.lua
-    │   │   │   │   ├── sound.lua
-    │   │   │   │   ├── stats.lua
-    │   │   │   │   ├── strip.lua
-    │   │   │   │   ├── text.lua
-    │   │   │   │   └── title.lua
+    │   │   │   │   └── items.lua
     │   │   │   ├── hud
     │   │   │   │   ├── overlay
     │   │   │   │   │   ├── ammo.lua
@@ -5436,9 +5450,7 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── ring
     │   │   │   │   ├── entries.lua
     │   │   │   │   ├── init.lua
-    │   │   │   │   ├── motion.lua
-    │   │   │   │   ├── screen.lua
-    │   │   │   │   └── weapon.lua
+    │   │   │   │   └── motion.lua
     │   │   │   ├── screens
     │   │   │   │   ├── passport
     │   │   │   │   │   ├── book.lua

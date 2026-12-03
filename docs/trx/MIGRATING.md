@@ -62,6 +62,14 @@ order: 3
    `mod.txt`, and list the id of the mod in `injections`. See
    [Injections and mods](INJECTIONS.md).
 
+8. **The inventory ring and the flat menu are mods**
+   The screens of the menus moved from `modules/ui` to the shipped mods
+   `ring` and `flat`, and scripts cannot require them by name. A script that
+   required `common.ui.ring.screen`, `common.ui.ring.weapon` or a module of
+   `common.ui.flat_menu` other than `items` adds its own menu with
+   `require("common.ui.menu").provide()` instead. See
+   [Injections and mods](INJECTIONS.md).
+
 ### Version 1.11 to 1.12
 
 1. **`display_time` no longer counts the fades**

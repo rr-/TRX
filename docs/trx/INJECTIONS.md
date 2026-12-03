@@ -287,6 +287,19 @@ to and the text that it added. After you fix the script, restart the game.
 `script` goes before the first `level` call of the mod or of a game section. A
 `.zip` mod cannot have scripts.
 
+The menus are mods with scripts. The `ring` mod adds the inventory ring and
+the Menu system setting, `ui.menu_system`. The `flat` mod adds the flat menu
+of TR4. A mod script adds a menu that the setting can pick:
+
+```lua
+require("common.ui.menu").provide("my_menu", { open = screen.open })
+```
+
+`open` gets the context of the menu screen and returns the layer it opens,
+or `nil` to let another menu open. When the picked menu is not installed,
+another menu opens and the log tells which one. A menu without `open`, or with
+an id that another menu has, is an error.
+
 ### Shaders
 
 ```
@@ -655,6 +668,7 @@ only while that setting is on. A setting with "not" before it must be off.
 | `fathoms_plants` |  | TR2 | `visuals.fix_animated_sprites` |
 | `fish_sprites` |  | TR3 |  |
 | `flames` | Flames | TR3 |  |
+| `flat` | Flat menu | TR1, TR2, TR3, TR4 | `ui.menu_system` is `flat` |
 | `flamethrower_sfx` |  | TR3 | `audio.enable_ps1_sfx` |
 | `floating_item_sprites` |  | TR2 |  |
 | `floating_pickup_meshes` |  | TR2 |  |
@@ -736,6 +750,7 @@ only while that setting is on. A setting with "not" before it must be off.
 | `rapids_sky` |  | TR3 |  |
 | `rig_pickup_meshes` |  | TR2 |  |
 | `rig_textures` |  | TR2 | `visuals.fix_texture_issues` |
+| `ring` | Inventory ring | TR1, TR2, TR3, TR4 |  |
 | `sanctuary_scion` |  | TR1 |  |
 | `scion_alignment` |  | TR1 |  |
 | `scion_collision` |  | TR1 |  |
