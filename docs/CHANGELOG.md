@@ -41,6 +41,7 @@
 - Added the `option` and `when` statements to the `mod.txt` of a mod, which add a setting of the mod to the settings menu and turn the whole mod on or off with a setting
 - Changed the `reset_hub` game flow sequence event to also make the game forget the state of the levels Lara has left (TRX459)
 - Removed support for standalone `.bin` injection files: a level that lists one logs an error and the file does not apply. Injections that Tomb Editor puts inside a level file still load (TRX1609)
+- Fixed wrong sounds and effects in some animations (TRX2147)
 
 **TR3**
 - Fixed inconsistent texturing and vertex alignment on Lara's holstered Desert Eagle meshes (OG bug) (TRX1964)
