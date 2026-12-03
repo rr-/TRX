@@ -59,6 +59,7 @@ static LEVEL_CONTEXT_INFO m_CachedInfo = {};
 static uint16_t *m_PaletteMap = nullptr;
 
 static size_t m_PaletteMapSize = 0;
+static bool m_PaletteMissWarned = false;
 
 // Returns the value of a boolean option that mods declare. A game whose mods
 // do not declare it has no setting for it, and the fallback holds.
@@ -766,6 +767,30 @@ const char *Inject_GetDeclaredPath(const int32_t idx)
     return *(char **)Vector_Get(m_DeclaredPaths, idx);
 }
 
+void Inject_MapPaletteIndices(
+    uint8_t *const output, const uint8_t *const input, const size_t count)
+{
+    const uint16_t *const map = m_PaletteMap;
+    const size_t size = m_PaletteMapSize;
+    size_t miss_count = 0;
+    for (size_t i = 0; i < count; i++) {
+        const size_t index = input[i];
+        if (map == nullptr || index >= size) {
+            output[i] = 0;
+            miss_count++;
+        } else {
+            output[i] = (uint8_t)map[index];
+        }
+    }
+    if (miss_count != 0 && !m_PaletteMissWarned) {
+        LOG_WARNING(
+            "%zu texture page pixels use colors outside the palette, using "
+            "color 0 instead",
+            miss_count);
+        m_PaletteMissWarned = true;
+    }
+}
+
 void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
 {
     m_Context.mode = mode;
@@ -915,6 +940,7 @@ void Inject_Cleanup(void)
 
     Memory_FreePointer(&m_Injections);
     Memory_FreePointer(&m_PaletteMap);
+    m_PaletteMissWarned = false;
     m_NumInjections = 0;
     m_CachedInfo = (LEVEL_CONTEXT_INFO) {};
 

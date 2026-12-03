@@ -68,15 +68,10 @@ static void M_HandleTexturePages(
 
     uint8_t *output_8 =
         &info->textures.pages_8[info->textures.page_count * TEXTURE_PAGE_SIZE];
-    uint8_t *input_8 = Memory_Alloc(data_count * TEXTURE_PAGE_SIZE);
-    File_ReadData(injection->fp, input_8, data_count * TEXTURE_PAGE_SIZE);
+    File_ReadData(injection->fp, output_8, data_count * TEXTURE_PAGE_SIZE);
+    Inject_MapPaletteIndices(
+        output_8, output_8, data_count * TEXTURE_PAGE_SIZE);
 
-    uint8_t *input_ptr = input_8;
-    for (int32_t i = 0; i < data_count * TEXTURE_PAGE_SIZE; i++) {
-        *output_8++ = Inject_GetPaletteIndex(*input_ptr++);
-    }
-
-    Memory_FreePointer(&input_8);
     info->textures.page_count += data_count;
 }
 

@@ -34,6 +34,11 @@ LEVEL_CONTEXT_INFO Inject_GetCachedInfo(void);
 void Inject_RegisterPaletteMap(const uint16_t *palette_map, int32_t size);
 uint16_t Inject_GetPaletteIndex(uint16_t index);
 
+// Maps each input byte through the palette map; the buffers may be the same.
+// Indices the map does not hold become zero, with one warning per level.
+void Inject_MapPaletteIndices(
+    uint8_t *output, const uint8_t *input, size_t count);
+
 void Inject_RegisterTester(
     const INJECTION_TEST_TYPE type,
     bool (*test_func)(const INJECTION_CONTEXT *, const INJECTION *injection));
