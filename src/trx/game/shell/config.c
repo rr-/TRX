@@ -6,6 +6,7 @@
 #include <trx/game/console/common.h>
 #include <trx/game/game_strings/entries.h>
 #include <trx/game/gun/misc.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/input.h>
 #include <trx/game/lara.h>
 #include <trx/game/music.h>
@@ -267,6 +268,13 @@ void Shell_HandleConfigChange(const CONFIG_CHANGE *const change)
         Clock_SetSimSpeed(Clock_GetSpeedMultiplier());
     }
 #undef L_CHANGED
+
+    for (int32_t i = 0; i < change->count; i++) {
+        if (Inject2_Mods_IsShaderGate(change->options[i]->name)) {
+            Output_ShaderHooks_Apply();
+            break;
+        }
+    }
 }
 
 void Shell_ToggleUI(const bool *const config_setting)

@@ -30,6 +30,7 @@
         "shimmy_sfx",
         "inv_background",
         "binoculars",
+        "bfg",
     ],
 
     "enable_tr2_item_drops": false,

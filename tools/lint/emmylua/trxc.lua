@@ -270,7 +270,7 @@ trxc = {}
 ---@field set fun(name: string, fn?: function, ...: any)
 
 ---@class (exact) trxc.inject
----@field declare fun(func: function)
+---@field list fun(): table[]
 
 ---@class (exact) trxc.input
 ---@field axis fun(axis: string): number

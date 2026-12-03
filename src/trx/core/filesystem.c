@@ -117,6 +117,25 @@ bool FS_IsRelative(const char *path)
     return path && !FS_IsAbsolute(path);
 }
 
+bool FS_IsSubPath(const char *const path)
+{
+    if (path == nullptr || path[0] == '\0' || path[0] == '/' || path[0] == '\\'
+        || strchr(path, ':') != nullptr) {
+        return false;
+    }
+    const char *part = path;
+    while (true) {
+        const size_t size = strcspn(part, "/\\");
+        if (size == 2 && part[0] == '.' && part[1] == '.') {
+            return false;
+        }
+        if (part[size] == '\0') {
+            return true;
+        }
+        part += size + 1;
+    }
+}
+
 bool FS_DirExists(const char *path)
 {
     if (path == nullptr) {

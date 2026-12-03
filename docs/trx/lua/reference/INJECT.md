@@ -14,32 +14,54 @@ order: 43
 
 The content a mod brings with it: meshes, animations, sounds and other data.
 
-A game flow names the injections its levels load. A script can name
-additional injections, so a mod can ship its content without changing a game
-flow.
+A mod is a folder, or a `.zip` file of one, with a `mod.txt`. The injections
+guide describes the folders TRX finds mods in, and what a `mod.txt` holds.
+
+### Enums
+
+- <a id="inject.State" name="inject.State"></a>[lua]`trx.inject.State`
+
+    Whether a mod loads, and why not.
+
+    - `trx.inject.State.LOADED`  
+        The mod loads, though it may have nothing for the current level.
+    - `trx.inject.State.FAILED`  
+        The mod has an error, or its script stopped with an error.
+    - `trx.inject.State.SKIPPED`  
+        The mod has a section for the current level file, and the level changed.
+    - `trx.inject.State.DISABLED`  
+        The mod, or its section for the current level, is disabled.
+    - `trx.inject.State.OFF`  
+        A setting turns the mod off.
+    - `trx.inject.State.OTHER_GAME`  
+        The mod is for other games.
+
+### Structures
+
+- <a id="inject.Mod" name="inject.Mod"></a>[lua]`trx.inject.Mod`
+
+    The status of an installed mod.
+
+    Properties:
+    - <a id="inject.Mod.id" name="inject.Mod.id"></a>**`id`**: string. The id of the mod.
+    - <a id="inject.Mod.reason" name="inject.Mod.reason"></a>**`reason`**: string. Why the mod does not load. For a mod that loads, the
+      shader calls that the game dropped, or `nil`.
+    - <a id="inject.Mod.state" name="inject.Mod.state"></a>**`state`**: [trx.inject.State](#inject.State). Whether the mod loads.
 
 ### Functions
 
-- <a id="inject.declare" name="inject.declare"></a>[lua]`trx.inject.declare(declaration)`  
-  Adds injections to every level, in addition to those named by its game flow.
+- <a id="inject.list" name="inject.list"></a>[lua]`trx.inject.list()`  
+  Returns every installed mod with its status, the mods for other games
+  too. The list is in the order that TRX finds the mods, which is not the
+  load order. The status changes when a level loads.
 
-  The function runs before each level loads its content. It can read the
-  current settings and return a different list for each level.
-
-  Return mod ids, not paths. A mod folder beside the script is searched first.
-  Other mods are searched in the same order as game-flow injections: in the
-  current game first, then in the base game.
-
-  Parameters:
-  - <a id="inject.declare.declaration" name="inject.declare.declaration"></a>**`declaration`** (function). Called before each level loads and returns a list of mod ids.
+  Returns: a list of [trx.inject.Mod](#inject.Mod).
 
   Example:
   ```lua
-  trx.inject.declare(function()
-    local files = { "mymod_models" }
-    if trx.config.get("visuals.enable_ps1_crystals") then
-      files[#files + 1] = "wall_crystals"
+  for _, mod in ipairs(trx.inject.list()) do
+    if mod.state == trx.inject.State.FAILED then
+      trx.log.info(mod.id .. ": " .. mod.reason)
     end
-    return files
-  end)
+  end
   ```

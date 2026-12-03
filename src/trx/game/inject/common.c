@@ -15,7 +15,6 @@
 #include <trx/game/inject2/pack.h>
 #include <trx/game/items.h>
 #include <trx/game/level.h>
-#include <trx/game/paths.h>
 #include <trx/game/rooms.h>
 #include <trx/game/savegame.h>
 #include <trx/version.h>
@@ -48,8 +47,6 @@ static int32_t m_NumInjections = 0;
 static INJECTION *m_Injections = nullptr;
 
 // Store the injections declared by scripts for the current level.
-static VECTOR *m_DeclaredPaths = nullptr;
-static void (*m_CollectDeclared)(void) = nullptr;
 
 static int32_t m_DataCounts[IDT_NUMBER_OF] = {};
 static int32_t m_MaxStaticObject3DId = -1;
@@ -536,34 +533,6 @@ static bool M_IsApplicable(const INJECTION *const injection)
     return applicable;
 }
 
-static void M_ClearDeclared(void)
-{
-    if (m_DeclaredPaths == nullptr) {
-        return;
-    }
-    for (int32_t i = 0; i < m_DeclaredPaths->count; i++) {
-        char *path = *(char **)Vector_Get(m_DeclaredPaths, i);
-        Memory_Free(path);
-    }
-    Vector_Free(m_DeclaredPaths);
-    m_DeclaredPaths = nullptr;
-}
-
-// Return the unresolved path of an injection that the gameflow or a script
-// lists for the level: the ones listed for all levels, then the ones listed
-// for the level, then the ones scripts declare.
-static const char *M_GetListedPath(
-    const GF_LEVEL *const level, const int32_t idx)
-{
-    const int32_t inherited = level->injections.inherited;
-    if (idx < inherited) {
-        return level->injections.data_paths[idx];
-    }
-    return idx < level->injections.count
-        ? level->injections.data_paths[idx]
-        : Inject_GetDeclaredPath(idx - level->injections.count);
-}
-
 // Return the length of the id that a mod path names: the path without its
 // prefix and without the level file of a payload for one level.
 static size_t M_GetModIdLength(const char *const path)
@@ -648,22 +617,20 @@ static void M_EmitMod(
 
 // Return the resolved paths of the injections a level loads, in load order:
 // the ones the gameflow lists for all levels, then the mods whose sections name
-// the level, then the rest that the gameflow lists for the level, then the
-// ones scripts declare. A mod that requires another loads after it, wherever
-// the required mod loads.
+// the level, then the rest that the gameflow lists for the level. A mod that
+// requires another loads after it, wherever the required mod loads.
 static char **M_GetInjectionPaths(
     const GF_LEVEL *const level, const VECTOR *const level_mods)
 {
     const int32_t inherited = level->injections.inherited;
-    const int32_t listed_count =
-        level->injections.count + Inject_GetDeclaredCount();
+    const int32_t listed_count = level->injections.count;
     const int32_t mod_count = level_mods != nullptr ? level_mods->count : 0;
 
     // Resolved here, on one thread: the workers that load them only read the
     // pack.
     char **const listed = Memory_Alloc(sizeof(char *) * MAX(listed_count, 1));
     for (int32_t i = 0; i < listed_count; i++) {
-        listed[i] = Inject2_Pack_Resolve(M_GetListedPath(level, i));
+        listed[i] = Inject2_Pack_Resolve(level->injections.data_paths[i]);
     }
 
     M_MOD_PLACE *const places =
@@ -861,7 +828,6 @@ static char **M_GetOwners(int32_t *const owners, int32_t *const out_count)
 static void M_Shutdown(void)
 {
     Inject_Cleanup();
-    M_ClearDeclared();
 }
 
 void Inject_RegisterTester(
@@ -892,51 +858,6 @@ uint16_t Inject_GetPaletteIndex(const uint16_t index)
     return m_PaletteMap == nullptr ? 0 : m_PaletteMap[index];
 }
 
-void Inject_SetDeclarationCollector(void (*const collect)(void))
-{
-    m_CollectDeclared = collect;
-}
-
-void Inject_AddDeclaredInjection(const char *const name, const char *const dir)
-{
-    char *own = nullptr;
-    if (dir != nullptr && strpbrk(name, "/\\") == nullptr) {
-        char *beside = String_Format("%s/%s", dir, name);
-        own = GamePath_ResolveCase(beside);
-        Memory_FreePointer(&beside);
-    }
-    if (own == nullptr) {
-        own = Inject2_Pack_DeferName(name);
-        if (own == nullptr) {
-            LOG_WARNING("no injection named '%s' was found", name);
-            return;
-        }
-    }
-    if (m_DeclaredPaths == nullptr) {
-        m_DeclaredPaths = Vector_Create(sizeof(char *));
-    }
-    Vector_Add(m_DeclaredPaths, &own);
-}
-
-void Inject_CollectDeclarations(void)
-{
-    M_ClearDeclared();
-    if (m_CollectDeclared != nullptr) {
-        m_CollectDeclared();
-    }
-}
-
-int32_t Inject_GetDeclaredCount(void)
-{
-    return m_DeclaredPaths == nullptr ? 0 : m_DeclaredPaths->count;
-}
-
-const char *Inject_GetDeclaredPath(const int32_t idx)
-{
-    ASSERT(m_DeclaredPaths != nullptr && idx < m_DeclaredPaths->count);
-    return *(char **)Vector_Get(m_DeclaredPaths, idx);
-}
-
 void Inject_MapPaletteIndices(
     uint8_t *const output, const uint8_t *const input, const size_t count)
 {
@@ -964,11 +885,10 @@ void Inject_MapPaletteIndices(
 void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
 {
     m_Context.mode = mode;
-    Inject_CollectDeclarations();
     Inject2_Pack_Init();
     Inject2_Mods_Validate();
     VECTOR *level_mods = Inject2_Pack_FindLevelMods(level->path);
-    m_NumInjections = level->injections.count + Inject_GetDeclaredCount()
+    m_NumInjections = level->injections.count
         + (level_mods != nullptr ? level_mods->count : 0);
     if (m_NumInjections == 0) {
         return;

@@ -66,6 +66,7 @@ typedef struct {
     GLint loc_supersample;
     GLint loc_palette_lut_size;
     GLint loc_tex_rect;
+    GLint loc_post_color;
     TRX_GL_TEXTURE palette_lut;
     int32_t palette_lut_size;
     GLuint composite_fbo;
@@ -269,7 +270,9 @@ static void M_Composite(
     TRX_GL_CheckError();
 
     // Composite scene FBO (opaque)
+    TRX_GL_Program_Uniform1i(&p->program, p->loc_post_color, 1);
     M_Blit(p, scene_fbo);
+    TRX_GL_Program_Uniform1i(&p->program, p->loc_post_color, 0);
 
     // Composite UI FBO (with premultiplied alpha blending)
     glEnable(GL_BLEND);
@@ -319,6 +322,41 @@ static void M_SwapBuffers(TRX_GL_RENDERER *const renderer)
     TRX_GL_Context_SwitchToViewport(VIEWPORT_GAME);
 }
 
+static RESULT M_BuildProgram(TRX_GL_PROGRAM *const program)
+{
+    MUST(TRX_GL_Program_Init(program));
+    MUST(TRX_GL_Program_AttachShader(
+        program, GL_VERTEX_SHADER, "fbo.glsl", nullptr));
+    MUST(TRX_GL_Program_AttachShader(
+        program, GL_FRAGMENT_SHADER, "fbo.glsl", nullptr));
+    TRX_GL_Program_FragmentData(program, "outColor");
+    MUST(TRX_GL_Program_Link(program));
+    return OK;
+}
+
+static void M_SetUpProgram(M_CONTEXT *const p)
+{
+    TRX_GL_Program_Bind(&p->program);
+    TRX_GL_Program_Uniform1i(
+        &p->program, TRX_GL_Program_UniformLocation(&p->program, "uTex0"), 0);
+    p->loc_dither_mode =
+        TRX_GL_Program_UniformLocation(&p->program, "uDitherMode");
+    p->loc_supersample =
+        TRX_GL_Program_UniformLocation(&p->program, "uSupersample");
+    TRX_GL_Program_Uniform1i(&p->program, p->loc_supersample, 1);
+    TRX_GL_Program_Uniform1i(
+        &p->program,
+        TRX_GL_Program_UniformLocation(&p->program, "uTexPaletteLut"), 1);
+    p->loc_palette_lut_size =
+        TRX_GL_Program_UniformLocation(&p->program, "uPaletteLutSize");
+    p->loc_tex_rect = TRX_GL_Program_UniformLocation(&p->program, "uTexRect");
+    TRX_GL_Program_Uniform4f(
+        &p->program, p->loc_tex_rect, 0.0f, 0.0f, 1.0f, 1.0f);
+    p->loc_post_color =
+        TRX_GL_Program_UniformLocation(&p->program, "uPostColor");
+    TRX_GL_Program_Uniform1i(&p->program, p->loc_post_color, 0);
+}
+
 static RESULT M_Init(
     TRX_GL_RENDERER *const renderer, const TRX_GL_CONFIG *const config)
 {
@@ -351,29 +389,8 @@ static RESULT M_Init(
     TRX_GL_Sampler_Parameteri(&p->sampler, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     TRX_GL_Sampler_Parameteri(&p->sampler, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-    MUST(TRX_GL_Program_Init(&p->program));
-    MUST(TRX_GL_Program_AttachShader(
-        &p->program, GL_VERTEX_SHADER, "fbo.glsl", nullptr));
-    MUST(TRX_GL_Program_AttachShader(
-        &p->program, GL_FRAGMENT_SHADER, "fbo.glsl", nullptr));
-    TRX_GL_Program_FragmentData(&p->program, "outColor");
-    MUST(TRX_GL_Program_Link(&p->program));
-    TRX_GL_Program_Bind(&p->program);
-    TRX_GL_Program_Uniform1i(
-        &p->program, TRX_GL_Program_UniformLocation(&p->program, "uTex0"), 0);
-    p->loc_dither_mode =
-        TRX_GL_Program_UniformLocation(&p->program, "uDitherMode");
-    p->loc_supersample =
-        TRX_GL_Program_UniformLocation(&p->program, "uSupersample");
-    TRX_GL_Program_Uniform1i(&p->program, p->loc_supersample, 1);
-    TRX_GL_Program_Uniform1i(
-        &p->program,
-        TRX_GL_Program_UniformLocation(&p->program, "uTexPaletteLut"), 1);
-    p->loc_palette_lut_size =
-        TRX_GL_Program_UniformLocation(&p->program, "uPaletteLutSize");
-    p->loc_tex_rect = TRX_GL_Program_UniformLocation(&p->program, "uTexRect");
-    TRX_GL_Program_Uniform4f(
-        &p->program, p->loc_tex_rect, 0.0f, 0.0f, 1.0f, 1.0f);
+    MUST(M_BuildProgram(&p->program));
+    M_SetUpProgram(p);
     TRX_GL_Texture_Init(&p->palette_lut, GL_TEXTURE_3D);
 
     VIEWPORT_RECT rect;
@@ -633,4 +650,26 @@ void TRX_GL_Renderer_EndUiScenePass(void)
     TRX_GL_Program_Uniform1i(&p->program, p->loc_palette_lut_size, 0);
     M_Blit(p, source);
     TRX_GL_CheckError();
+}
+
+RESULT TRX_GL_Renderer_RebuildProgram(void)
+{
+    M_CONTEXT *const p = (M_CONTEXT *)g_TRX_GL_Renderer.priv;
+    TRX_GL_PROGRAM program = {};
+    const RESULT built = M_BuildProgram(&program);
+    if (!IS_OK(built)) {
+        TRX_GL_Program_Close(&program);
+        return built;
+    }
+    GLint bound = 0;
+    glGetIntegerv(GL_CURRENT_PROGRAM, &bound);
+    const bool was_bound = (GLuint)bound == p->program.id;
+    TRX_GL_Program_Close(&p->program);
+    p->program = program;
+    M_SetUpProgram(p);
+    if (!was_bound) {
+        glUseProgram((GLuint)bound);
+        TRX_GL_CheckError();
+    }
+    return OK;
 }

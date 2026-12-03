@@ -575,6 +575,7 @@ unit_tests += {
     'game/inject2/manifest.c',
     'game/inject2/mods.c',
     'game/inject2/zip.c',
+    'gl/hooks.c',
   ],
   'src': ['harness/stubs_result.c'],
   'deps': [dep_pcre2, dep_zlib],
@@ -737,6 +738,19 @@ unit_tests += {
 unit_tests += {
   'name': 'trx/core/completion',
   'engine': ['core/completion.c', 'core/memory.c', 'core/vector.c'],
+}
+
+unit_tests += {
+  'name': 'trx/gl/hooks',
+  'engine': [
+    'core/memory.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'gl/hooks.c',
+  ],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8'],
 }
 
 unit_tests += {

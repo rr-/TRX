@@ -11,6 +11,7 @@
 #include <trx/game/output/mesh_batcher/batcher.h>
 #include <trx/game/output/overlay.h>
 #include <trx/game/output/scene_compositor.h>
+#include <trx/game/output/shader_hooks.h>
 #include <trx/game/output/sky.h>
 #include <trx/game/output/sources/lightnings.h>
 #include <trx/game/output/sources/misc.h>
@@ -58,6 +59,7 @@ static void M_ClearGameViewport(void)
 
 static void M_Shutdown(void)
 {
+    Output_ShaderHooks_Shutdown();
     SceneCompositor_Shutdown();
     OutputSource_Rooms_Shutdown();
     OutputSource_RoomsDebug_Shutdown();
@@ -119,6 +121,7 @@ RESULT Output_Init(void)
     OutputSource_UI_Init();
 
     Output_ApplyRenderSettings();
+    Output_ShaderHooks_Init();
     return OK;
 }
 

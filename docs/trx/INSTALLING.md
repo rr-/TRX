@@ -86,6 +86,8 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── tr3-pc.json5
 │   │   └── tr3-ps1.json5
 │   ├── shaders
+│   │   ├── hooks
+│   │   │   └── post_color.glsl
 │   │   ├── 2d.glsl
 │   │   ├── billboard.glsl
 │   │   ├── common.glsl
@@ -1071,6 +1073,13 @@ If you install everything correctly, your game directory should look more or les
 │   │   └── room_edits.txt
 │   ├── bat_sprites
 │   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── bfg
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   ├── content.wad2
+│   │   ├── init.lua
 │   │   └── mod.txt
 │   ├── binoculars
 │   │   ├── tr1
@@ -2724,14 +2733,6 @@ If you install everything correctly, your game directory should look more or les
 │   ├── water_color.lua
 │   └── weapons.lua
 ├── scripts
-│   ├── bignasty
-│   │   ├── bfg
-│   │   │   ├── samples
-│   │   │   │   ├── 0000.wav
-│   │   │   │   └── 0001.wav
-│   │   │   ├── content.wad2
-│   │   │   └── mod.txt
-│   │   └── init.lua
 │   ├── ammo_cycle.lua
 │   ├── inv_ring.lua
 │   ├── secret_music.lua
@@ -2852,6 +2853,8 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── tr3-pc.json5
     │   │   │   └── tr3-ps1.json5
     │   │   ├── shaders
+    │   │   │   ├── hooks
+    │   │   │   │   └── post_color.glsl
     │   │   │   ├── 2d.glsl
     │   │   │   ├── billboard.glsl
     │   │   │   ├── common.glsl
@@ -3837,6 +3840,13 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   └── room_edits.txt
     │   │   ├── bat_sprites
     │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── bfg
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   ├── content.wad2
+    │   │   │   ├── init.lua
     │   │   │   └── mod.txt
     │   │   ├── binoculars
     │   │   │   ├── tr1
@@ -5490,14 +5500,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   ├── water_color.lua
     │   │   └── weapons.lua
     │   ├── scripts
-    │   │   ├── bignasty
-    │   │   │   ├── bfg
-    │   │   │   │   ├── samples
-    │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   └── 0001.wav
-    │   │   │   │   ├── content.wad2
-    │   │   │   │   └── mod.txt
-    │   │   │   └── init.lua
     │   │   ├── ammo_cycle.lua
     │   │   ├── inv_ring.lua
     │   │   ├── secret_music.lua

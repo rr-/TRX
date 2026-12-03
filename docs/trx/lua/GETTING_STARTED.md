@@ -59,9 +59,9 @@ The engine runs each `init.lua` it finds. A script takes effect when it is
 present. A directory without one does nothing. The scripts that ship with the
 engine run first, so a directory script can use what they have declared.
 
-The engine looks for a mod folder beside the script first. For example,
-`trx.inject.declare` naming `my_mod` finds `scripts/my_scripts/my_mod` before
-the game's own injections. The script does not need to name its directory.
+A script that comes with content, such as models and sounds, goes in a mod
+instead. The `script` call of its `mod.txt` names the script, which runs after
+the scripts of this directory. The injections guide describes mods.
 
 ### Sharing code between scripts
 
@@ -74,7 +74,7 @@ local mine = require("tr1.my_module")            -- games/tr1/modules/my_module.
 local nested = require("tr1.my_group.my_module") -- games/tr1/modules/my_group/my_module.lua
 local other = require("tr1-ub.my_module")        -- any installed game, by its directory name
 local pooled = require("common.my_module")       -- modules/my_module.lua, beside the engine
-local own = require(".my_module")                -- the directory it runs from
+local own = require(".my_module")                -- the directory or mod it runs from
 ```
 
 A module lives in `modules/`, alongside the `scripts/` the engine runs, and a

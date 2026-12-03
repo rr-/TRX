@@ -86,6 +86,16 @@ static const M_VERB_SCHEMA m_Verbs[] = {
     { "requires", MOD_VERB_REQUIRES, {
         { "id", MOD_ARG_STRING, true },
     } },
+    { "script", MOD_VERB_SCRIPT, {
+        { "file", MOD_ARG_STRING, true },
+    } },
+    { "shader", MOD_VERB_SHADER, {
+        { "hook", MOD_ARG_NAME, true },
+        { "file", MOD_ARG_STRING, true },
+        { "order", MOD_ARG_INT, false },
+        { "when", MOD_ARG_NAMES, false },
+        { "unless", MOD_ARG_NAMES, false },
+    } },
     { "create_item", MOD_VERB_CREATE_ITEM, {
         { "object", MOD_ARG_NAME, true },
         { "name", MOD_ARG_NAME, true },
@@ -359,6 +369,13 @@ static RESULT M_ParseValue(
         }
         if (*cur->at != '"') {
             return M_Error(cur, arg->column, "unterminated string", nullptr);
+        }
+        if (schema->type == MOD_ARG_NAME) {
+            return FAIL(
+                "%s:%d:%d: expected a name for %s, written without quotes: "
+                "%.*s",
+                cur->file_name, cur->line, arg->column, schema->name,
+                (int)(cur->at - start), start);
         }
         if (schema->type != MOD_ARG_STRING) {
             return M_Error(
@@ -1098,11 +1115,23 @@ static RESULT M_ParseText(
 
 static RESULT M_CheckLevels(const MOD_MANIFEST *const manifest)
 {
+    bool is_in_level = false;
     for (int32_t i = 0; i < manifest->count; i++) {
         const MOD_CALL *const call = &manifest->calls[i];
+        if (call->verb == MOD_VERB_GAME) {
+            is_in_level = false;
+        }
+        if ((call->verb == MOD_VERB_SCRIPT || call->verb == MOD_VERB_SHADER)
+            && is_in_level) {
+            return FAIL(
+                "%s:%d:%d: %s belongs before the first level", call->file,
+                call->line, call->column,
+                call->verb == MOD_VERB_SCRIPT ? "script" : "shader");
+        }
         if (call->verb != MOD_VERB_LEVEL) {
             continue;
         }
+        is_in_level = true;
         const MOD_ARG *const hash = Mod_Call_Get(call, "hash");
         if (hash != nullptr && hash->number == 0) {
             return FAIL(

@@ -24,6 +24,7 @@
         "inventory_models",
         "controls_models",
         "shell_casings",
+        "bfg",
     ],
 
     "title": {

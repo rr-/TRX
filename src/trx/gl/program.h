@@ -11,6 +11,20 @@ typedef struct {
     GLuint id;
 } TRX_GL_PROGRAM;
 
+// Returns the text that replaces an included shader file, or nullptr to keep
+// the text of the file. The name is as the #include line spells it. The
+// returned text is freed with Memory_Free.
+typedef char *(*TRX_GL_INCLUDE_FILTER)(const char *name, const char *text);
+
+// Sets the function that may replace the text of each included file, or
+// nullptr for none.
+void TRX_GL_Program_SetIncludeFilter(TRX_GL_INCLUDE_FILTER filter);
+
+// Expands the #include lines of shader source. Each name is a path relative
+// to dir, and an included file can include other files.
+RESULT TRX_GL_Program_ExpandIncludes(
+    const char *src, const char *dir, char **out_result);
+
 RESULT TRX_GL_Program_Init(TRX_GL_PROGRAM *program);
 void TRX_GL_Program_Close(TRX_GL_PROGRAM *program);
 

@@ -262,6 +262,65 @@ the game of the section. If it is not, the error names that game.
 A mod whose `game` calls all name other games does nothing in the running
 game. Its settings do not show, and its status is "not for this game".
 
+### Scripts
+
+```
+script("init.lua")
+```
+
+`script` names a Lua script of the mod. The script runs once, when the game
+starts, after the scripts of the `scripts` folder. The scripts of all mods run
+in the load order of the mods. In the script, `require(".weapon")` reads
+`weapon.lua` from the folder of the mod. The name of the script cannot leave
+the folder of the mod: it cannot start with `/` or a drive, or hold `..`.
+
+The scripts of a mod run when the mod is for the running game, is not
+disabled, has no error, and every mod that it requires can run too. Settings do
+not stop a script, and the gameflow does not have to name the mod. A script
+that must follow a setting reads it, and listens for its changes.
+
+A script that stops with an error makes its mod fail, and the content of the
+mod does not load. What the script did before the error stays until the game
+restarts, such as the weapons that it declared, the signals that it listens
+to and the text that it added. After you fix the script, restart the game.
+
+`script` goes before the first `level` call of the mod or of a game section. A
+`.zip` mod cannot have scripts.
+
+### Shaders
+
+```
+shader(post_color, "tint.glsl", order=10)
+```
+
+`shader` adds GLSL code to a hook of the shipped shaders. The first argument
+names the hook. The second names a file of the mod. TRX has one hook:
+
+| Hook | Where | The code reads and changes |
+| --- | --- | --- |
+| `post_color` | Each pixel of the scene, after the palette and the dithering | `color`, a `vec3`. `texel` is the position of the pixel in the scene texture `uTex0`. |
+
+The file holds GLSL statements, not functions. TRX puts the code of each mod
+in a block of its own, in the order of `order`: lower first, and the load
+order for the same `order`. The default is 0. For example, `tint.glsl` can
+hold one line:
+
+```glsl
+color.r = min(color.r * 1.25, 1.0);
+```
+
+An `#include` line in the file reads from the folder of the mod. The names of
+the file and of the files that it includes cannot leave the folder of the mod.
+The included text goes in the block of the code too, so it cannot add
+functions.
+
+`shader` takes `when=` and `unless=`. A setting that turns the code on or off
+takes effect at once. If the code does not compile, the scene draws without
+the code of that `shader` call, and the log gives the first line of the
+compiler output. The rest of the mod still loads, and its status gives the
+error. `shader` goes before the first `level` call. A `.zip` mod cannot have
+shaders.
+
 ### Errors and status
 
 An error in a mod.txt or in a file that it includes names the mod, the file, the
@@ -528,6 +587,7 @@ only while that setting is on. A setting with "not" before it must be off.
 | `barkhang_textures` |  | TR2 | `visuals.fix_texture_issues` |
 | `bartoli_textures` |  | TR2 | `visuals.fix_texture_issues` |
 | `bat_sprites` |  | TR3 |  |
+| `bfg` | BFG9000 | TR1, TR2, TR3, TR4 |  |
 | `binoculars` |  | TR1, TR2, TR3 |  |
 | `boat_bits` |  | TR2 |  |
 | `boat_sfx` |  | TR2 |  |

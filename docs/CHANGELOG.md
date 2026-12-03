@@ -39,6 +39,8 @@
 - Added a `flash_room_nums` property to the lightning conductor, which names the rooms where its strikes flash the screen (TRX2063)
 - Added mods for injections: a mod is a folder, or a `.zip` file of one, with a `mod.txt` that lists what the mod adds or fixes, and `.wad2` files from WadTool 2 for models, statics and sprites. The injections of all games are mods now, in one `mods` folder. See the injections guide (TRX1609)
 - Added the `option`, `when` and `game` statements to the `mod.txt` of a mod, which add a setting of the mod to the settings menu, turn the whole mod on or off with a setting, and let one mod hold content for several games
+- Added the `script` statement to the `mod.txt` of a mod, which runs a Lua script of the mod when the game starts
+- Added the `shader` statement to the `mod.txt` of a mod, which adds GLSL code that changes the colors of the scene
 - Changed the `reset_hub` game flow sequence event to also make the game forget the state of the levels Lara has left (TRX459)
 - Removed support for standalone `.bin` injection files: a level that lists one logs an error and the file does not apply. Injections that Tomb Editor puts inside a level file still load (TRX1609)
 - Fixed wrong sounds and effects in some animations (TRX2147)
@@ -161,10 +163,12 @@
 - Added `trx.cutscenes.set_node_visible()`, for hiding one mesh of an actor in the scene on screen (TRX2102)
 - Added `trx.weather.strike_lightning()`, which flashes the sky with lightning at once in a level that has lightning (TRX2102)
 - Added `trx.items.Item:run_action()`, which runs an item action on an item once, such as drawing or firing Lara's guns in a cutscene (TRX2112)
+- Added `trx.inject.list()`, which lists the installed mods and whether each one loads
 - Changed `trx.game.Level.is_completed` to report the levels before the one started with `/play` or `trx.game.play_level` as finished
 - Changed TR4 cutscenes to leave Lara at the scene's origin, as in the original game, unless `trx.cutscenes.set_lara_return` names another place (TRX2062)
 - Changed `trx.store.level` to keep what it held when Lara comes back to a level (TRX459)
 - Changed `trx.game.play_level` without `select` to remember the level Lara leaves and to apply its `reset_hub` events, as finishing the level does (TRX459)
+- Removed `trx.inject.declare`: a mod names its script with `script` in its `mod.txt` instead
 
 ## [1.12](https://github.com/LostArtefacts/TRX/compare/trx-1.11.1...trx-1.12) - 2026-11-02
 Showcase: https://youtu.be/80O5jT7Q1FY

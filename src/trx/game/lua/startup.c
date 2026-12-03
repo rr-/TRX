@@ -5,6 +5,7 @@
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
 #include <trx/core/vector.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/lua/common.h>
 #include <trx/game/lua/events/manager.h>
 #include <trx/game/paths.h>
@@ -115,6 +116,34 @@ static VECTOR *M_ListStartupScripts(const char *const root)
     return paths;
 }
 
+// Runs the scripts of the mods. A script that fails makes its mod fail, and
+// the scripts of the other mods still run, except those of the mods that
+// require it.
+static void M_RunModScripts(void)
+{
+    int32_t count = 0;
+    const INJECT2_MOD_SCRIPT *const scripts = Inject2_Mods_GetScripts(&count);
+    for (int32_t i = 0; i < count; i++) {
+        if (!Inject2_Mods_IsRunnable(scripts[i].id)) {
+            continue;
+        }
+        LOG_INFO(
+            "Running the script of mod %s: %s", scripts[i].id, scripts[i].path);
+        m_ScriptDir = scripts[i].dir;
+        LUA_RESULT res = LUA_EvalFile(scripts[i].path);
+        m_ScriptDir = nullptr;
+        if (res.code != LUA_OK) {
+            char *const reason = String_Format(
+                "%s; what the script did before the error stays until a "
+                "restart",
+                res.message);
+            Inject2_Mods_SetFailure(scripts[i].id, reason);
+            Memory_Free(reason);
+        }
+        LUA_FreeResult(&res);
+    }
+}
+
 RESULT LUA_RunStartupScripts(void)
 {
     const char *root;
@@ -139,6 +168,9 @@ RESULT LUA_RunStartupScripts(void)
         Memory_FreePointer(&script->dir);
     }
     Vector_Free(paths);
+    if (IS_OK(result)) {
+        M_RunModScripts();
+    }
     return result;
 }
 

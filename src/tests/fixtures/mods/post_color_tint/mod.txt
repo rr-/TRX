@@ -1,0 +1,3 @@
+id("post_color_tint")
+title("Post color tint")
+shader(post_color, "tint.glsl", order=10)

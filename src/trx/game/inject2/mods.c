@@ -1,5 +1,6 @@
 #include <trx/game/inject2/mods.h>
 
+#include <trx/config/common.h>
 #include <trx/config/registry.h>
 #include <trx/core/dynamic_enum.h>
 #include <trx/core/filesystem.h>
@@ -17,26 +18,38 @@
 #include <trx/game/paths.h>
 #include <trx/game/rooms.h>
 #include <trx/game/savegame.h>
+#include <trx/gl/hooks.h>
 #include <trx/version.h>
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define M_MANIFEST_NAME "mod.txt"
 
 typedef struct {
     char *id;
+    // The folder or the .zip file of the mod.
+    char *path;
+    bool is_zip;
+    // The place of the folder of the mod in the load order: 0 for the mods
+    // that come with TRX, then higher for the folders that load later.
+    int32_t tier;
     // The gates of the manifest, or nullptr.
     char *gates;
     // Why the mod cannot load, or nullptr.
     char *error;
     char *parse_error;
+    char *failure;
     INJECT2_MOD_STATE state;
     char *reason;
     INJECT2_MOD_STATE level_state;
     char *level_reason;
     VECTOR *warned; // char *
+    // The paths of the shader files that the game dropped, and why.
+    VECTOR *failed_shaders; // char *
+    char *shader_failure;
     uint64_t size;
     uint64_t mtime;
     MOD_MANIFEST manifest;
@@ -51,6 +64,8 @@ static VECTOR *m_Mods = nullptr; // M_MOD
 static char *m_DirsKey = nullptr;
 static VECTOR *m_OptionRows = nullptr; // INJECT2_OPTION_ROW
 static VECTOR *m_Statuses = nullptr; // INJECT2_MOD_STATUS
+static VECTOR *m_Scripts = nullptr; // INJECT2_MOD_SCRIPT
+static VECTOR *m_Shaders = nullptr; // INJECT2_MOD_SHADER
 
 static void M_SetReason(char **const reason, const char *const fmt, ...)
 {
@@ -145,7 +160,8 @@ static char *M_ReadManifest(const char *const path, const bool is_zip)
     return text;
 }
 
-static void M_AddMod(const char *const root, const char *const name)
+static void M_AddMod(
+    const char *const root, const char *const name, const int32_t tier)
 {
     const size_t len = strlen(name);
     const bool is_zip = len > 4 && strcmp(name + len - 4, ".zip") == 0;
@@ -167,7 +183,12 @@ static void M_AddMod(const char *const root, const char *const name)
         goto done;
     }
     char *const label = String_Format("%s/%s", id, M_MANIFEST_NAME);
-    M_MOD mod = { .id = Memory_DupStr(id) };
+    M_MOD mod = {
+        .id = Memory_DupStr(id),
+        .path = Memory_DupStr(path),
+        .is_zip = is_zip,
+        .tier = tier,
+    };
     char *const source = is_zip ? Memory_DupStr(path)
                                 : String_Format("%s/%s", path, M_MANIFEST_NAME);
     FS_GetMeta(source, &mod.size, &mod.mtime);
@@ -208,6 +229,8 @@ static void M_Discover(void)
             for (int32_t i = 0; i < m_Mods->count; i++) {
                 M_MOD *const mod = Vector_Get(m_Mods, i);
                 Memory_FreePointer(&mod->id);
+                Memory_FreePointer(&mod->path);
+                Memory_FreePointer(&mod->failure);
                 Memory_FreePointer(&mod->gates);
                 Memory_FreePointer(&mod->error);
                 Memory_FreePointer(&mod->parse_error);
@@ -220,6 +243,15 @@ static void M_Discover(void)
                 if (mod->warned != nullptr) {
                     Vector_Free(mod->warned);
                 }
+                for (int32_t j = 0; mod->failed_shaders != nullptr
+                     && j < mod->failed_shaders->count;
+                     j++) {
+                    Memory_Free(*(char **)Vector_Get(mod->failed_shaders, j));
+                }
+                if (mod->failed_shaders != nullptr) {
+                    Vector_Free(mod->failed_shaders);
+                }
+                Memory_FreePointer(&mod->shader_failure);
                 Mod_Manifest_Free(&mod->manifest);
             }
             Vector_Free(m_Mods);
@@ -237,7 +269,7 @@ static void M_Discover(void)
             const char *name;
             while ((name = FS_ReadDirectory(handle)) != nullptr) {
                 if (name[0] != '.') {
-                    M_AddMod(root, name);
+                    M_AddMod(root, name, dirs->count - 1 - d);
                 }
             }
             FS_CloseDirectory(handle);
@@ -633,6 +665,20 @@ static const char *M_DescribeRequired(const char *const id)
     return nullptr;
 }
 
+// Returns the path of a file of a mod with the case that the file has on
+// disk. Returns the path with the case of the name when the file does not
+// exist.
+static char *M_ResolveFile(const M_MOD *const mod, const char *const name)
+{
+    char *const joined = String_Format("%s/%s", mod->path, name);
+    char *const resolved = GamePath_ResolveCase(joined);
+    if (resolved == nullptr) {
+        return joined;
+    }
+    Memory_Free(joined);
+    return resolved;
+}
+
 // Returns the reason that a mod cannot load, or nullptr. A mod that names an
 // option of another mod only finds it while that mod is installed.
 static char *M_FindError(const M_MOD *const mod)
@@ -640,9 +686,44 @@ static char *M_FindError(const M_MOD *const mod)
     if (mod->parse_error != nullptr) {
         return Memory_DupStr(mod->parse_error);
     }
+    if (mod->failure != nullptr) {
+        return Memory_DupStr(mod->failure);
+    }
     const char *const failure = Inject2_Pack_GetFailure(mod->id);
     if (failure != nullptr) {
         return Memory_DupStr(failure);
+    }
+    for (int32_t i = 0; i < mod->manifest.count; i++) {
+        const MOD_CALL *const call = &mod->manifest.calls[i];
+        if (call->verb != MOD_VERB_SCRIPT && call->verb != MOD_VERB_SHADER) {
+            continue;
+        }
+        const bool is_script = call->verb == MOD_VERB_SCRIPT;
+        const char *const file = Mod_Call_Get(call, "file")->text;
+        if (mod->is_zip) {
+            return String_Format(
+                "%s:%d:%d: a .zip mod cannot have %s", call->file, call->line,
+                call->column, is_script ? "scripts" : "shaders");
+        }
+        if (!is_script
+            && TRX_GL_Hooks_Find(Mod_Call_Get(call, "hook")->text) == nullptr) {
+            return String_Format(
+                "%s:%d:%d: no such shader hook: %s", call->file, call->line,
+                call->column, Mod_Call_Get(call, "hook")->text);
+        }
+        if (!FS_IsSubPath(file)) {
+            return String_Format(
+                "%s:%d:%d: the file is not in the folder of the mod: %s",
+                call->file, call->line, call->column, file);
+        }
+        char *const path = M_ResolveFile(mod, file);
+        const bool exists = FS_Exists(path);
+        Memory_Free(path);
+        if (!exists) {
+            return String_Format(
+                "%s:%d:%d: no such file: %s", call->file, call->line,
+                call->column, file);
+        }
     }
     char *problem = nullptr;
     const MOD_CALL *const call =
@@ -734,6 +815,187 @@ static void M_ValidateAll(void)
     }
 }
 
+static int32_t M_FindIndex(const char *const id)
+{
+    for (int32_t i = 0; i < m_Mods->count; i++) {
+        if (strcmp(((const M_MOD *)Vector_Get(m_Mods, i))->id, id) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// Returns whether the state of a mod that settings do not change lets it run:
+// it did not fail, it is for this game and it is not disabled, and the same
+// holds for the mods it requires.
+static bool M_IsRunnable(const M_MOD *const mod, const int32_t depth)
+{
+    if (depth > m_Mods->count
+        || (mod->state != INJECT2_MOD_LOADED
+            && mod->state != INJECT2_MOD_OFF)) {
+        return false;
+    }
+    for (int32_t i = 0; i < mod->manifest.count; i++) {
+        const MOD_CALL *const call = &mod->manifest.calls[i];
+        if (call->verb != MOD_VERB_REQUIRES) {
+            continue;
+        }
+        const int32_t index = M_FindIndex(Mod_Call_Get(call, "id")->text);
+        if (index < 0 || !M_IsRunnable(Vector_Get(m_Mods, index), depth + 1)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static void M_AddInLoadOrder(
+    const int32_t index, bool *const visited, int32_t *const order,
+    int32_t *const count)
+{
+    if (visited[index]) {
+        return;
+    }
+    visited[index] = true;
+    const M_MOD *const mod = Vector_Get(m_Mods, index);
+    for (int32_t i = 0; i < mod->manifest.count; i++) {
+        const MOD_CALL *const call = &mod->manifest.calls[i];
+        if (call->verb == MOD_VERB_REQUIRES) {
+            const int32_t required =
+                M_FindIndex(Mod_Call_Get(call, "id")->text);
+            if (required >= 0) {
+                M_AddInLoadOrder(required, visited, order, count);
+            }
+        }
+    }
+    order[(*count)++] = index;
+}
+
+static void M_AddScripts(const M_MOD *const mod)
+{
+    if (!M_IsRunnable(mod, 0)) {
+        return;
+    }
+    for (int32_t i = 0; i < mod->manifest.count; i++) {
+        const MOD_CALL *const call = &mod->manifest.calls[i];
+        if (call->verb != MOD_VERB_SCRIPT) {
+            continue;
+        }
+        Vector_Add(
+            m_Scripts,
+            &(INJECT2_MOD_SCRIPT) {
+                .id = Memory_DupStr(mod->id),
+                .dir = Memory_DupStr(mod->path),
+                .path = M_ResolveFile(mod, Mod_Call_Get(call, "file")->text),
+            });
+    }
+}
+
+static int32_t M_GetOrder(const MOD_CALL *const call)
+{
+    const MOD_ARG *const order = Mod_Call_Get(call, "order");
+    return order != nullptr ? (int32_t)order->number : 0;
+}
+
+static bool M_IsShaderDropped(const M_MOD *const mod, const char *const path)
+{
+    for (int32_t i = 0;
+         mod->failed_shaders != nullptr && i < mod->failed_shaders->count;
+         i++) {
+        if (strcmp(*(char **)Vector_Get(mod->failed_shaders, i), path) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void M_AddShaders(const M_MOD *const mod, const char *const hook)
+{
+    if (mod->state != INJECT2_MOD_LOADED || !M_IsRunnable(mod, 0)) {
+        return;
+    }
+    for (int32_t i = 0; i < mod->manifest.count; i++) {
+        const MOD_CALL *const call = &mod->manifest.calls[i];
+        if (call->verb != MOD_VERB_SHADER
+            || strcmp(Mod_Call_Get(call, "hook")->text, hook) != 0
+            || !M_IsEnabled(mod, call)) {
+            continue;
+        }
+        char *const path = M_ResolveFile(mod, Mod_Call_Get(call, "file")->text);
+        if (M_IsShaderDropped(mod, path)) {
+            Memory_Free(path);
+            continue;
+        }
+        const INJECT2_MOD_SHADER shader = {
+            .id = Memory_DupStr(mod->id),
+            .dir = Memory_DupStr(mod->path),
+            .path = path,
+            .order = M_GetOrder(call),
+        };
+        int32_t at = m_Shaders->count;
+        while (at > 0
+               && ((INJECT2_MOD_SHADER *)Vector_Get(m_Shaders, at - 1))->order
+                   > shader.order) {
+            at--;
+        }
+        Vector_Insert(m_Shaders, at, &shader);
+    }
+}
+
+static int M_CompareLoadOrder(const void *const a, const void *const b)
+{
+    const M_MOD *const mod_a = Vector_Get(m_Mods, *(const int32_t *)a);
+    const M_MOD *const mod_b = Vector_Get(m_Mods, *(const int32_t *)b);
+    if (mod_a->tier != mod_b->tier) {
+        return mod_a->tier < mod_b->tier ? -1 : 1;
+    }
+    return strcmp(mod_a->id, mod_b->id);
+}
+
+// Returns the indices of all mods in load order: the mods that come with TRX
+// first, then by folder and id, and each mod after the mods it requires.
+static int32_t *M_GetLoadOrder(int32_t *const count)
+{
+    const int32_t mod_count = m_Mods->count;
+    int32_t *const sorted = Memory_Alloc(sizeof(int32_t) * (mod_count + 1));
+    int32_t *const order = Memory_Alloc(sizeof(int32_t) * (mod_count + 1));
+    bool *const visited = Memory_Alloc(sizeof(bool) * (mod_count + 1));
+    for (int32_t i = 0; i < mod_count; i++) {
+        sorted[i] = i;
+    }
+    qsort(sorted, (size_t)mod_count, sizeof(int32_t), M_CompareLoadOrder);
+    *count = 0;
+    for (int32_t i = 0; i < mod_count; i++) {
+        M_AddInLoadOrder(sorted[i], visited, order, count);
+    }
+    Memory_Free(visited);
+    Memory_Free(sorted);
+    return order;
+}
+
+static bool M_NamesName(const char *const gates, const char *const name)
+{
+    const size_t size = strlen(name);
+    for (const char *at = gates; at != nullptr;) {
+        const char *const start = *at == '!' ? at + 1 : at;
+        if (strncmp(start, name, size) == 0
+            && (start[size] == '\0' || start[size] == '\n'
+                || start[size] == '=')) {
+            return true;
+        }
+        at = strchr(at, '\n');
+        at = at != nullptr ? at + 1 : nullptr;
+    }
+    return false;
+}
+
+// Returns whether the gates name an option by its full name or by the last
+// part of it, as Config_FindOption finds options.
+static bool M_NamesOption(const char *const gates, const char *const name)
+{
+    return M_NamesName(gates, name)
+        || M_NamesName(gates, Config_ResolveOptionName(name));
+}
+
 bool Inject2_Mods_IsGateOpen(const char *const gates)
 {
     return Mod_Gates_AllHold(gates, M_DoesGateHold);
@@ -781,12 +1043,17 @@ void Inject2_Mods_Apply(const GF_LEVEL *const level)
 uint64_t Inject2_Mods_GetChecksum(void)
 {
     M_Discover();
+    M_ValidateAll();
     uint64_t hash = Hash_FNV1a64_Init();
     for (int32_t i = 0; i < m_Mods->count; i++) {
         const M_MOD *const mod = Vector_Get(m_Mods, i);
         hash = Hash_FNV1a64_UpdateString(hash, mod->id);
         hash = Hash_FNV1a64_UpdateU64(hash, mod->size);
         hash = Hash_FNV1a64_UpdateU64(hash, mod->mtime);
+        hash = Hash_FNV1a64_UpdateU32(hash, (uint32_t)mod->state);
+        if (mod->error != nullptr) {
+            hash = Hash_FNV1a64_UpdateString(hash, mod->error);
+        }
         for (int32_t j = 0; j < mod->manifest.count; j++) {
             const MOD_CALL *const call = &mod->manifest.calls[j];
             char *const gate = Mod_Call_GetGate(call);
@@ -851,6 +1118,9 @@ const INJECT2_MOD_STATUS *Inject2_Mods_GetStatuses(int32_t *const count)
         const M_MOD *const mod = Vector_Get(m_Mods, i);
         const bool is_level = mod->state == INJECT2_MOD_LOADED;
         const char *reason = is_level ? mod->level_reason : mod->reason;
+        if (is_level && mod->level_state == INJECT2_MOD_LOADED) {
+            reason = mod->shader_failure;
+        }
         Vector_Add(
             m_Statuses,
             &(INJECT2_MOD_STATUS) {
@@ -861,4 +1131,123 @@ const INJECT2_MOD_STATUS *Inject2_Mods_GetStatuses(int32_t *const count)
     }
     *count = m_Statuses->count;
     return Vector_GetData(m_Statuses);
+}
+
+const INJECT2_MOD_SCRIPT *Inject2_Mods_GetScripts(int32_t *const count)
+{
+    Inject2_Pack_Init();
+    M_Discover();
+    M_ValidateAll();
+    if (m_Scripts == nullptr) {
+        m_Scripts = Vector_Create(sizeof(INJECT2_MOD_SCRIPT));
+    }
+    for (int32_t i = 0; i < m_Scripts->count; i++) {
+        INJECT2_MOD_SCRIPT *const script = Vector_Get(m_Scripts, i);
+        Memory_FreePointer(&script->id);
+        Memory_FreePointer(&script->dir);
+        Memory_FreePointer(&script->path);
+    }
+    Vector_Clear(m_Scripts);
+
+    int32_t mod_count = 0;
+    int32_t *const order = M_GetLoadOrder(&mod_count);
+    for (int32_t i = 0; i < mod_count; i++) {
+        M_AddScripts(Vector_Get(m_Mods, order[i]));
+    }
+    Memory_Free(order);
+    *count = m_Scripts->count;
+    return Vector_GetData(m_Scripts);
+}
+
+const INJECT2_MOD_SHADER *Inject2_Mods_GetShaders(
+    const char *const hook, int32_t *const count)
+{
+    Inject2_Pack_Init();
+    M_Discover();
+    M_ValidateAll();
+    if (m_Shaders == nullptr) {
+        m_Shaders = Vector_Create(sizeof(INJECT2_MOD_SHADER));
+    }
+    for (int32_t i = 0; i < m_Shaders->count; i++) {
+        INJECT2_MOD_SHADER *const shader = Vector_Get(m_Shaders, i);
+        Memory_FreePointer(&shader->id);
+        Memory_FreePointer(&shader->dir);
+        Memory_FreePointer(&shader->path);
+    }
+    Vector_Clear(m_Shaders);
+
+    int32_t mod_count = 0;
+    int32_t *const order = M_GetLoadOrder(&mod_count);
+    for (int32_t i = 0; i < mod_count; i++) {
+        M_AddShaders(Vector_Get(m_Mods, order[i]), hook);
+    }
+    Memory_Free(order);
+    *count = m_Shaders->count;
+    return Vector_GetData(m_Shaders);
+}
+
+bool Inject2_Mods_IsShaderGate(const char *const option_name)
+{
+    for (int32_t i = 0; m_Mods != nullptr && i < m_Mods->count; i++) {
+        const M_MOD *const mod = Vector_Get(m_Mods, i);
+        bool has_shaders = false;
+        for (int32_t j = 0; j < mod->manifest.count; j++) {
+            const MOD_CALL *const call = &mod->manifest.calls[j];
+            if (call->verb != MOD_VERB_SHADER) {
+                continue;
+            }
+            has_shaders = true;
+            char *const gates = Mod_Call_GetGates(call, nullptr);
+            const bool names =
+                gates != nullptr && M_NamesOption(gates, option_name);
+            Memory_Free(gates);
+            if (names) {
+                return true;
+            }
+        }
+        if (has_shaders && mod->gates != nullptr
+            && M_NamesOption(mod->gates, option_name)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Inject2_Mods_IsRunnable(const char *const id)
+{
+    const int32_t index = m_Mods != nullptr ? M_FindIndex(id) : -1;
+    return index >= 0 && M_IsRunnable(Vector_Get(m_Mods, index), 0);
+}
+
+void Inject2_Mods_SetFailure(const char *const id, const char *const reason)
+{
+    const int32_t index = m_Mods != nullptr ? M_FindIndex(id) : -1;
+    if (index < 0) {
+        return;
+    }
+    M_MOD *const mod = Vector_Get(m_Mods, index);
+    Memory_Free(mod->failure);
+    mod->failure = Memory_DupStr(reason);
+    M_Refresh(mod);
+}
+
+void Inject2_Mods_SetShaderFailure(
+    const char *const id, const char *const path, const char *const reason)
+{
+    const int32_t index = m_Mods != nullptr ? M_FindIndex(id) : -1;
+    if (index < 0) {
+        return;
+    }
+    M_MOD *const mod = Vector_Get(m_Mods, index);
+    LOG_ERROR("mod %s drops a shader: %s", mod->id, reason);
+    if (mod->failed_shaders == nullptr) {
+        mod->failed_shaders = Vector_Create(sizeof(char *));
+    }
+    char *const copy = Memory_DupStr(path);
+    Vector_Add(mod->failed_shaders, &copy);
+    char *const joined = mod->shader_failure == nullptr
+        ? Memory_DupStr(reason)
+        : String_Format("%s; %s", mod->shader_failure, reason);
+    Memory_Free(mod->shader_failure);
+    mod->shader_failure = joined;
 }

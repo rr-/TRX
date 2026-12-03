@@ -56,6 +56,12 @@ order: 3
    look for mods in `injections` folders, and `trx.path.resolve` does not
    take `injection_file`. See [Injections and mods](INJECTIONS.md).
 
+7. **`trx.inject.declare` is gone**
+   A script cannot add injections to the levels any more. Put the script and
+   its content in one mod, name the script with `script("init.lua")` in the
+   `mod.txt`, and list the id of the mod in `injections`. See
+   [Injections and mods](INJECTIONS.md).
+
 ### Version 1.11 to 1.12
 
 1. **`display_time` no longer counts the fades**

@@ -18,6 +18,7 @@ typedef struct {
 } M_SHADER_FILE_CACHE_ENTRY;
 
 static VECTOR *m_ShaderFileCache = nullptr; // M_SHADER_FILE_CACHE_ENTRY
+static TRX_GL_INCLUDE_FILTER m_IncludeFilter = nullptr;
 
 static const char *M_LoadFileCached(const char *const path)
 {
@@ -60,7 +61,40 @@ __attribute__((destructor)) static void M_ShutdownCache(void)
     m_ShaderFileCache = nullptr;
 }
 
-static RESULT M_PreprocessIncludes(
+static char *M_Preprocess(
+    const char *const content, const GLenum type, const char *const defines)
+{
+    ASSERT(content != nullptr);
+
+    const char *const version_ogl33c = "#version 330 core\n";
+    const char *stage_define = "";
+    if (type == GL_VERTEX_SHADER) {
+        stage_define = "#define VERTEX\n";
+    } else if (type == GL_GEOMETRY_SHADER) {
+        stage_define = "#define GEOMETRY\n";
+    } else if (type == GL_FRAGMENT_SHADER) {
+        stage_define = "#define FRAGMENT\n";
+    }
+
+    const size_t bufsize = strlen(version_ogl33c) + strlen(stage_define)
+        + (defines != nullptr ? strlen(defines) : 0) + strlen(content) + 1;
+
+    char *const processed_content = Memory_Alloc(bufsize);
+    strcpy(processed_content, version_ogl33c);
+    strcat(processed_content, stage_define);
+    if (defines != nullptr) {
+        strcat(processed_content, defines);
+    }
+    strcat(processed_content, content);
+    return processed_content;
+}
+
+void TRX_GL_Program_SetIncludeFilter(const TRX_GL_INCLUDE_FILTER filter)
+{
+    m_IncludeFilter = filter;
+}
+
+RESULT TRX_GL_Program_ExpandIncludes(
     const char *src, const char *dir, char **out_result)
 {
     ASSERT(src != nullptr);
@@ -111,6 +145,12 @@ static RESULT M_PreprocessIncludes(
         char filename[512];
         strncpy(filename, start_quote + 1, end_quote - start_quote - 1);
         filename[end_quote - start_quote - 1] = '\0';
+        if (!FS_IsSubPath(filename)) {
+            Memory_FreePointer(&result);
+            return FAIL(
+                "%s: a #include cannot leave the folder of the shader",
+                filename);
+        }
 
         // Build relative path
         char full_path[1024];
@@ -122,12 +162,18 @@ static RESULT M_PreprocessIncludes(
             return FAIL("%s: the included shader could not be read", full_path);
         }
 
+        char *const replaced = m_IncludeFilter != nullptr
+            ? m_IncludeFilter(filename, include_src)
+            : nullptr;
+
         // Handle nested includes
         char *include_dir = FS_GetParentDirectory(full_path);
         char *processed_include = nullptr;
-        const RESULT included = M_PreprocessIncludes(
-            include_src, include_dir ? include_dir : dir, &processed_include);
+        const RESULT included = TRX_GL_Program_ExpandIncludes(
+            replaced != nullptr ? replaced : include_src,
+            include_dir ? include_dir : dir, &processed_include);
         Memory_FreePointer(&include_dir);
+        Memory_Free(replaced);
         if (!IS_OK(included)) {
             Memory_FreePointer(&result);
             return included;
@@ -153,34 +199,6 @@ static RESULT M_PreprocessIncludes(
     result[used] = '\0';
     *out_result = result;
     return OK;
-}
-
-static char *M_Preprocess(
-    const char *const content, const GLenum type, const char *const defines)
-{
-    ASSERT(content != nullptr);
-
-    const char *const version_ogl33c = "#version 330 core\n";
-    const char *stage_define = "";
-    if (type == GL_VERTEX_SHADER) {
-        stage_define = "#define VERTEX\n";
-    } else if (type == GL_GEOMETRY_SHADER) {
-        stage_define = "#define GEOMETRY\n";
-    } else if (type == GL_FRAGMENT_SHADER) {
-        stage_define = "#define FRAGMENT\n";
-    }
-
-    const size_t bufsize = strlen(version_ogl33c) + strlen(stage_define)
-        + (defines != nullptr ? strlen(defines) : 0) + strlen(content) + 1;
-
-    char *const processed_content = Memory_Alloc(bufsize);
-    strcpy(processed_content, version_ogl33c);
-    strcat(processed_content, stage_define);
-    if (defines != nullptr) {
-        strcat(processed_content, defines);
-    }
-    strcat(processed_content, content);
-    return processed_content;
 }
 
 RESULT TRX_GL_Program_Init(TRX_GL_PROGRAM *const program)
@@ -232,7 +250,7 @@ RESULT TRX_GL_Program_AttachShader(
 
     char *shader_dir = FS_GetParentDirectory(program->path);
     const RESULT preprocessed =
-        M_PreprocessIncludes(content, shader_dir, &processed_content);
+        TRX_GL_Program_ExpandIncludes(content, shader_dir, &processed_content);
     Memory_FreePointer(&shader_dir);
     MUST(preprocessed, "%s", program->path);
     ASSERT(processed_content != nullptr);

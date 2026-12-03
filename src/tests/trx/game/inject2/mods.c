@@ -1,6 +1,7 @@
 #include <harness/harness.h>
 
 #include <trx/config/registry.h>
+#include <trx/core/filesystem.h>
 #include <trx/core/memory.h>
 #include <trx/core/vector.h>
 #include <trx/game/game_flow/types.h>
@@ -22,6 +23,8 @@
 typedef struct {
     const char *id;
     const char *text;
+    // The text of the init.lua of the mod, or nullptr for none.
+    const char *script;
 } M_MOD_FILE;
 
 static const M_MOD_FILE m_Files[] = {
@@ -32,12 +35,34 @@ static const M_MOD_FILE m_Files[] = {
     { "disabled", "id(\"disabled\")\ndisabled(\"off for now\")\n" },
     { "unknown", "id(\"unknown\")\nwhen(nope.x)\nrequires(\"absent\")\n" },
     { "packfail", "id(\"packfail\")\n" },
+    { "r_base", "id(\"r_base\")\n" },
+    { "r_dep", "id(\"r_dep\")\nrequires(\"r_base\")\n" },
     { "enum_on", "id(\"enum_on\")\nwhen(opt.mode=flat)\n" },
     { "enum_off", "id(\"enum_off\")\nwhen(opt.mode=ring)\n" },
     { "enum_unless", "id(\"enum_unless\")\nunless(opt.mode=flat)\n" },
     { "enum_bad", "id(\"enum_bad\")\nwhen(opt.mode=cube)\n" },
     { "enum_bool", "id(\"enum_bool\")\nwhen(opt.on=flat)\n" },
     { "bool_enum", "id(\"bool_enum\")\nunless(opt.mode)\n" },
+    { "s_b", "requires(\"s_c\")\nscript(\"init.lua\")\n", "" },
+    { "s_c", "when(opt.off)\nscript(\"init.lua\")\n", "" },
+    { "s_a", "script(\"init.lua\")\n", "" },
+    { "s_dis", "disabled(\"no\")\nscript(\"init.lua\")\n", "" },
+    { "s_other", "game(tr2)\nscript(\"init.lua\")\n", "" },
+    { "s_req", "requires(\"broken\")\nscript(\"init.lua\")\n", "" },
+    { "s_missing", "script(\"nope.lua\")\n" },
+    { "s_up", "script(\"../s_a/init.lua\")\n" },
+    { "g_late", "shader(post_color, \"init.lua\", order=5)\n", "" },
+    { "g_early", "shader(post_color, \"init.lua\", order=-1)\n", "" },
+    { "g_tie", "shader(post_color, \"init.lua\", order=5)\n", "" },
+    { "g_off", "when(opt.off)\nshader(post_color, \"init.lua\")\n", "" },
+    {
+        "g_calls",
+        "shader(post_color, \"init.lua\", when=opt.off)\n"
+        "shader(post_color, \"init.lua\", when=opt.mode=flat)\n",
+        "",
+    },
+    { "g_up", "shader(post_color, \"/g_late/init.lua\")\n", "" },
+    { "g_hook", "shader(pre_color, \"init.lua\")\n", "" },
     { "elsewhere", "id(\"elsewhere\")\nwhen(nope.x)\ngame(tr2)\n" },
     {
         "changes",
@@ -87,6 +112,8 @@ static void M_Cleanup(void)
     for (size_t i = 0; i < sizeof(m_Files) / sizeof(m_Files[0]); i++) {
         snprintf(path, sizeof(path), "%s/%s/mod.txt", m_Root, m_Files[i].id);
         unlink(path);
+        snprintf(path, sizeof(path), "%s/%s/init.lua", m_Root, m_Files[i].id);
+        unlink(path);
         snprintf(path, sizeof(path), "%s/%s", m_Root, m_Files[i].id);
         rmdir(path);
     }
@@ -109,6 +136,13 @@ static void M_Setup(void)
         FILE *fp = fopen(path, "wb");
         fputs(m_Files[i].text, fp);
         fclose(fp);
+        if (m_Files[i].script != nullptr) {
+            snprintf(
+                path, sizeof(path), "%s/%s/init.lua", m_Root, m_Files[i].id);
+            fp = fopen(path, "wb");
+            fputs(m_Files[i].script, fp);
+            fclose(fp);
+        }
     }
     atexit(M_Cleanup);
 }
@@ -248,6 +282,17 @@ bool DynamicEnum_IsValidValue(const void *const token, const char *const value)
     return strstr(m_Seeded, needle) != nullptr;
 }
 
+const char *Config_ResolveOptionName(const char *const option_name)
+{
+    const char *const dot = strrchr(option_name, '.');
+    return dot != nullptr ? dot + 1 : option_name;
+}
+
+char *GamePath_ResolveCase(const char *const path)
+{
+    return FS_Exists(path) ? Memory_DupStr(path) : nullptr;
+}
+
 VECTOR *GamePath_GetSearchDirs(const GAME_DYNAMIC_PATH path)
 {
     M_Setup();
@@ -255,6 +300,10 @@ VECTOR *GamePath_GetSearchDirs(const GAME_DYNAMIC_PATH path)
     char *const root = Memory_DupStr(m_Root);
     Vector_Add(dirs, &root);
     return dirs;
+}
+
+void Inject2_Pack_Init(void)
+{
 }
 
 const char *Inject2_Pack_GetFailure(const char *const mod_id)
@@ -378,6 +427,116 @@ TEST(changes_the_checksum_with_the_value_of_an_enum_gate)
     m_OptionMode.value.as_str = "flat";
     CHECK(flat != ring);
     CHECK(flat == Inject2_Mods_GetChecksum());
+}
+
+TEST(lists_the_scripts_of_runnable_mods_in_load_order)
+{
+    M_Setup();
+    int32_t count = 0;
+    const INJECT2_MOD_SCRIPT *scripts = Inject2_Mods_GetScripts(&count);
+    CHECK_EQ_INT(count, 3);
+    if (count == 3) {
+        CHECK_EQ_STR(scripts[0].id, "s_a");
+        CHECK_EQ_STR(scripts[1].id, "s_c");
+        CHECK_EQ_STR(scripts[2].id, "s_b");
+        char path[160];
+        snprintf(path, sizeof(path), "%s/s_a/init.lua", m_Root);
+        CHECK_EQ_STR(scripts[0].path, path);
+        snprintf(path, sizeof(path), "%s/s_a", m_Root);
+        CHECK_EQ_STR(scripts[0].dir, path);
+    }
+    M_CheckState(
+        "s_missing", INJECT2_MOD_FAILED, "mod.txt:1:1: no such file: nope.lua");
+    M_CheckState(
+        "s_up", INJECT2_MOD_FAILED,
+        "mod.txt:1:1: the file is not in the folder of the mod: "
+        "../s_a/init.lua");
+
+    Inject2_Mods_SetFailure("s_c", "init.lua:1: boom");
+    M_CheckState("s_c", INJECT2_MOD_FAILED, "init.lua:1: boom");
+    scripts = Inject2_Mods_GetScripts(&count);
+    CHECK_EQ_INT(count, 1);
+    if (count == 1) {
+        CHECK_EQ_STR(scripts[0].id, "s_a");
+    }
+}
+
+TEST(runs_no_mod_that_requires_a_mod_whose_script_failed)
+{
+    M_Setup();
+    CHECK(Inject2_Mods_IsRunnable("r_base"));
+    CHECK(Inject2_Mods_IsRunnable("r_dep"));
+    CHECK(!Inject2_Mods_IsRunnable("absent"));
+
+    Inject2_Mods_SetFailure("r_base", "init.lua:1: boom");
+    CHECK(!Inject2_Mods_IsRunnable("r_base"));
+    CHECK(!Inject2_Mods_IsRunnable("r_dep"));
+}
+
+TEST(lists_the_shaders_of_loaded_mods_by_order_then_load_order)
+{
+    M_Setup();
+    int32_t count = 0;
+    const INJECT2_MOD_SHADER *shaders =
+        Inject2_Mods_GetShaders("post_color", &count);
+    CHECK_EQ_INT(count, 4);
+    if (count == 4) {
+        CHECK_EQ_STR(shaders[0].id, "g_early");
+        CHECK_EQ_INT(shaders[0].order, -1);
+        CHECK_EQ_STR(shaders[1].id, "g_calls");
+        CHECK_EQ_INT(shaders[1].order, 0);
+        CHECK_EQ_STR(shaders[2].id, "g_late");
+        CHECK_EQ_STR(shaders[3].id, "g_tie");
+        char path[160];
+        snprintf(path, sizeof(path), "%s/g_late/init.lua", m_Root);
+        CHECK_EQ_STR(shaders[2].path, path);
+        snprintf(path, sizeof(path), "%s/g_late", m_Root);
+        CHECK_EQ_STR(shaders[2].dir, path);
+    }
+    M_CheckState("g_off", INJECT2_MOD_OFF, "option opt.off is off");
+    M_CheckState(
+        "g_hook", INJECT2_MOD_FAILED,
+        "mod.txt:1:1: no such shader hook: "
+        "pre_color");
+
+    m_OptionMode.value.as_str = "ring";
+    shaders = Inject2_Mods_GetShaders("post_color", &count);
+    m_OptionMode.value.as_str = "flat";
+    CHECK_EQ_INT(count, 3);
+    if (count == 3) {
+        CHECK_EQ_STR(shaders[1].id, "g_late");
+    }
+
+    Inject2_Mods_SetFailure("g_late", "late.glsl:1: no");
+    shaders = Inject2_Mods_GetShaders("post_color", &count);
+    CHECK_EQ_INT(count, 3);
+    if (count == 3) {
+        CHECK_EQ_STR(shaders[2].id, "g_tie");
+    }
+    M_CheckState(
+        "g_up", INJECT2_MOD_FAILED,
+        "mod.txt:1:1: the file is not in the folder of the mod: "
+        "/g_late/init.lua");
+
+    char path[160];
+    snprintf(path, sizeof(path), "%s/g_tie/init.lua", m_Root);
+    Inject2_Mods_SetShaderFailure("g_tie", path, "init.lua:1: bad");
+    M_CheckState("g_tie", INJECT2_MOD_LOADED, "init.lua:1: bad");
+    shaders = Inject2_Mods_GetShaders("post_color", &count);
+    CHECK_EQ_INT(count, 2);
+    for (int32_t i = 0; i < count; i++) {
+        CHECK(strcmp(shaders[i].id, "g_tie") != 0);
+    }
+}
+
+TEST(finds_the_settings_that_gate_shaders)
+{
+    M_Setup();
+    M_CheckState("loaded", INJECT2_MOD_LOADED, nullptr);
+    CHECK(Inject2_Mods_IsShaderGate("opt.mode"));
+    CHECK(Inject2_Mods_IsShaderGate("opt.off"));
+    CHECK(!Inject2_Mods_IsShaderGate("opt.on"));
+    CHECK(!Inject2_Mods_IsShaderGate("opt"));
 }
 
 TEST(reports_a_mod_for_other_games)

@@ -7,6 +7,7 @@
 #include <trx/game/game_flow/types.h>
 #include <trx/game/gun/types.h>
 #include <trx/game/gym.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/input/enum.h>
 #include <trx/game/items/actions/ids.h>
 #include <trx/game/items/enum.h>
@@ -359,6 +360,13 @@ static __attribute__((constructor)) void M_Init(void)
     ENUM_MAP(SHELL_MOD_TYPE, MOD_MISC, "misc");
     ENUM_MAP(SHELL_MOD_TYPE, MOD_DIRECT_LEVEL, "direct_level");
     ENUM_MAP(SHELL_MOD_TYPE, MOD_CUSTOM, "custom");
+
+    ENUM_MAP(INJECT2_MOD_STATE, INJECT2_MOD_LOADED, "loaded");
+    ENUM_MAP(INJECT2_MOD_STATE, INJECT2_MOD_FAILED, "failed");
+    ENUM_MAP(INJECT2_MOD_STATE, INJECT2_MOD_SKIPPED, "skipped");
+    ENUM_MAP(INJECT2_MOD_STATE, INJECT2_MOD_DISABLED, "disabled");
+    ENUM_MAP(INJECT2_MOD_STATE, INJECT2_MOD_OFF, "off");
+    ENUM_MAP(INJECT2_MOD_STATE, INJECT2_MOD_OTHER_GAME, "other_game");
 
     ENUM_MAP(SAVEGAME_SLOT_POOL, SAVEGAME_SLOT_POOL_NORMAL, "normal");
     ENUM_MAP(SAVEGAME_SLOT_POOL, SAVEGAME_SLOT_POOL_QUICK, "quick");

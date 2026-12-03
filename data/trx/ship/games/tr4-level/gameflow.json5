@@ -16,6 +16,7 @@
         "lara_animations",
         "sparks_gfx",
         "shadow_sprite",
+        "bfg",
     ],
 
     "levels": [

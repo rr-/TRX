@@ -80,3 +80,8 @@ void TRX_GL_Renderer_SetPaletteLut(const void *rgba, int32_t size);
 // looking at; the texture is written in full, at its own size.
 void TRX_GL_Renderer_CompositeToTexture(
     const TRX_GL_TEXTURE *texture, int32_t width, int32_t height);
+
+// Builds the program that draws the framebuffers to the window again, so that
+// a change of the include filter of the shaders takes effect. When the build
+// fails, the program in use stays.
+RESULT TRX_GL_Renderer_RebuildProgram(void);

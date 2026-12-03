@@ -22,6 +22,11 @@ bool FS_IsAbsolute(const char *path);
 // Return true if path is not absolute.
 bool FS_IsRelative(const char *path);
 
+// Return true if path names a place inside the directory that it is relative
+// to: it is not empty, it does not start at a root or a drive, and no part of
+// it is "..".
+bool FS_IsSubPath(const char *path);
+
 // Return true when path points to an existing file.
 bool FS_Exists(const char *path);
 

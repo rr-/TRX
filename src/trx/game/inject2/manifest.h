@@ -17,6 +17,8 @@
 // only for a section that has disabled(...).
 // requires("id") makes the mod load after the mod of that id in a level that
 // loads both.
+// script("init.lua") names a Lua script of the mod that runs once at startup.
+// It comes before the first level(...) of the mod or of its game section.
 // game(tr1) opens a game scope: the calls after it, up to the next game(...),
 // apply only in that game. The calls before the first game(...) apply in every
 // game. The calls of a game scope before its first level(...) apply to every
@@ -49,6 +51,8 @@ typedef enum {
     MOD_VERB_ID,
     MOD_VERB_TITLE,
     MOD_VERB_REQUIRES,
+    MOD_VERB_SCRIPT,
+    MOD_VERB_SHADER,
     MOD_VERB_LEVEL,
     MOD_VERB_GAME,
     MOD_VERB_DISABLED,

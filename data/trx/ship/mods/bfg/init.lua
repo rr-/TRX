@@ -3,7 +3,7 @@
 -- The script defines the weapon, pickup, ammunition, and projectile before the
 -- game loads a level or save.
 --
--- The models come from the bfg folder. The script refers to them by name, so it
+-- The models come from the mod. The script refers to them by name, so it
 -- does not depend on object slots. The same file works for every game.
 
 local inventory_ring = require("common.ui.ring")
@@ -548,10 +548,6 @@ local base = find_base()
 if base == nil then
   return
 end
-
-trx.inject.declare(function()
-  return { "bfg" }
-end)
 
 trx.locale.declare({
   ["objects/dash:bfg_item/name"] = "BFG9000|bfg|bfg9000",

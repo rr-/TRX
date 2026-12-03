@@ -24,6 +24,7 @@
         "sparks_gfx",
         "inv_background",
         "binoculars",
+        "bfg",
     ],
 
     "levels": [

@@ -139,7 +139,11 @@ TEST(reports_a_value_of_the_wrong_type)
         "mod.txt:1:7: expected a string for file");
     CHECK_EQ_STR(
         M_Error("trigger(1, 2, 3, item=\"m\")\n"),
-        "mod.txt:1:23: expected a name for item");
+        "mod.txt:1:23: expected a name for item, written without quotes: m");
+    CHECK_EQ_STR(
+        M_Error("shader(\"post_color\", \"a.glsl\")\n"),
+        "mod.txt:1:8: expected a name for hook, written without quotes: "
+        "post_color");
 }
 
 TEST(reports_a_missing_argument)
@@ -574,6 +578,22 @@ TEST(finds_no_missing_option_when_all_exist)
     CHECK_NULL(Mod_Manifest_FindBadGate(&manifest, M_Check, &problem));
     CHECK_NULL(problem);
     Mod_Manifest_Free(&manifest);
+}
+
+TEST(reads_a_script_before_the_first_level)
+{
+    MOD_MANIFEST manifest;
+    CHECK(IS_OK(Mod_Manifest_ParseWithIncludes(
+        "level(\"a.phd\", hash=0x1)\n"
+        "game(tr1)\n"
+        "script(\"init.lua\")\n",
+        "mod.txt", nullptr, nullptr, 1, &manifest)));
+    CHECK_EQ_INT(manifest.calls[0].verb, MOD_VERB_SCRIPT);
+    CHECK_EQ_STR(Mod_Call_Get(&manifest.calls[0], "file")->text, "init.lua");
+    Mod_Manifest_Free(&manifest);
+    CHECK_EQ_STR(
+        M_Error("level(\"a.phd\", hash=0x1)\nscript(\"init.lua\")\n"),
+        "mod.txt:2:1: script belongs before the first level");
 }
 
 TEST(rejects_a_level_hash_of_zero)

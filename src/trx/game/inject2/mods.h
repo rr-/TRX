@@ -15,7 +15,8 @@
 void Inject2_Mods_Apply(const GF_LEVEL *level);
 
 // Hashes the mods that are installed: their ids, the sizes and modification
-// times of their files, and the state of the options their calls depend on.
+// times of their files, their states and errors, and the state of the options
+// their calls depend on.
 // The hash changes whenever a mod would change what a level contains.
 uint64_t Inject2_Mods_GetChecksum(void);
 
@@ -76,6 +77,8 @@ typedef enum {
 typedef struct {
     char *id;
     INJECT2_MOD_STATE state;
+    // Says why, for every state but INJECT2_MOD_LOADED. For a mod that loads,
+    // says which shader calls the game dropped, or is nullptr.
     char *reason;
 } INJECT2_MOD_STATUS;
 
@@ -84,3 +87,55 @@ typedef struct {
 // section as of the last Inject2_Mods_Apply. The array and its strings stay
 // valid until the next call to it.
 const INJECT2_MOD_STATUS *Inject2_Mods_GetStatuses(int32_t *count);
+
+typedef struct {
+    char *id;
+    // The folder of the mod, which the relative requires of the script read
+    // from.
+    char *dir;
+    char *path;
+} INJECT2_MOD_SCRIPT;
+
+// Returns the scripts that the installed mods name with script(...), in load
+// order: the mods that come with TRX first, then by folder and id, and each
+// mod after the mods it requires. A mod that failed, is for another game or is
+// disabled has no scripts, and neither has a mod that requires one. Settings
+// do not take away scripts. The array stays valid until the next call to it.
+const INJECT2_MOD_SCRIPT *Inject2_Mods_GetScripts(int32_t *count);
+
+typedef struct {
+    char *id;
+    // The folder of the mod, which the #include lines of the snippet read
+    // from.
+    char *dir;
+    char *path;
+    int32_t order;
+} INJECT2_MOD_SHADER;
+
+// Returns the snippets that the mods add to a shader hook with shader(...):
+// lower order first, then in load order. Only a mod that loads adds
+// snippets, and only with the calls whose when= and unless= hold. The array
+// stays valid until the next call to it. A shader call that
+// Inject2_Mods_SetShaderFailure dropped adds no snippet.
+const INJECT2_MOD_SHADER *Inject2_Mods_GetShaders(
+    const char *hook, int32_t *count);
+
+// Returns whether a mod can run its scripts: it did not fail, it is for this
+// game and it is not disabled, and the same holds for the mods it requires.
+// A script that failed since the last Inject2_Mods_GetScripts counts.
+bool Inject2_Mods_IsRunnable(const char *id);
+
+// Returns whether a setting can add or remove a snippet of a shader hook: the
+// when= or unless= of a shader call, or a when or unless of a mod with
+// shader calls, names it.
+bool Inject2_Mods_IsShaderGate(const char *option_name);
+
+// Makes a mod fail with the reason, such as the error of its script. The mod
+// then does not load.
+void Inject2_Mods_SetFailure(const char *id, const char *reason);
+
+// Drops the shader call of a mod that adds the file at this path, with the
+// reason, such as the error of the compiler. The mod still loads, and its
+// status gives the reason.
+void Inject2_Mods_SetShaderFailure(
+    const char *id, const char *path, const char *reason);

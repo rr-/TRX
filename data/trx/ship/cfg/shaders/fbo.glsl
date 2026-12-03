@@ -18,6 +18,9 @@ uniform int uSupersample;
 uniform int uPaletteLutSize;
 // The part of the texture to draw, as an offset and a size in its UV space.
 uniform vec4 uTexRect;
+// Whether the post_color hook changes the colors, which it does for the scene
+// and not for the interface.
+uniform bool uPostColor;
 
 in vec2 vertTexCoords;
 out vec4 outColor;
@@ -95,6 +98,8 @@ vec4 resolve(vec2 uv)
     return sum / float(uSupersample * uSupersample);
 }
 
+#include "hooks/post_color.glsl"
+
 void main(void) {
     vec2 uv = uTexRect.xy + vertTexCoords * uTexRect.zw;
     outColor = uSupersample > 1 ? resolve(uv) : texture(uTex0, uv);
@@ -112,6 +117,10 @@ void main(void) {
         outColor.rgb = dither(outColor.rgb, texel, DITHER_STEPS_8_BIT);
     } else if (uDitherMode == DITHER_MODE_PS1) {
         outColor.rgb = ditherPS1(outColor.rgb, texel);
+    }
+
+    if (uPostColor) {
+        outColor.rgb = postColor(outColor.rgb, texel);
     }
 }
 

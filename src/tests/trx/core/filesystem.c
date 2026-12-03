@@ -44,3 +44,19 @@ TEST(a_path_that_is_not_there_has_no_stem)
 {
     CHECK_NULL(FS_GetStem(nullptr));
 }
+
+TEST(a_sub_path_stays_inside_its_directory)
+{
+    CHECK(FS_IsSubPath("init.lua"));
+    CHECK(FS_IsSubPath("shaders/tint.glsl"));
+    CHECK(FS_IsSubPath("a..b/c..lua"));
+    CHECK(!FS_IsSubPath(nullptr));
+    CHECK(!FS_IsSubPath(""));
+    CHECK(!FS_IsSubPath("../init.lua"));
+    CHECK(!FS_IsSubPath("a/../../init.lua"));
+    CHECK(!FS_IsSubPath("a\\..\\init.lua"));
+    CHECK(!FS_IsSubPath("a/.."));
+    CHECK(!FS_IsSubPath("/etc/init.lua"));
+    CHECK(!FS_IsSubPath("\\init.lua"));
+    CHECK(!FS_IsSubPath("C:init.lua"));
+}
