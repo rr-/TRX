@@ -1,0 +1,7 @@
+id("undersea_animating_ext")
+requires("luds_diver_animation")
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+item_flag_edit(index=38, type=370, flags=0)
+item_flag_edit(index=39, type=370, flags=0)
+item_flag_edit(index=131, type=370, flags=0)
+obj_link_edit(base_type=370, source_type=119)

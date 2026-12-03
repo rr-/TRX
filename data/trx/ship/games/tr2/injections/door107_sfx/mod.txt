@@ -1,0 +1,7 @@
+id("door107_sfx")
+level("level2.tr2", hash=0x966fd9603c784b59)
+
+anim_sound_fx(frame_num=1, effect_num=64)
+anim_sound_fx(frame_num=63, effect_num=64)
+anim_cmd_edit(type_id=107, anim_index=1, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=107, anim_index=3, raw_count=3, total_count=1)

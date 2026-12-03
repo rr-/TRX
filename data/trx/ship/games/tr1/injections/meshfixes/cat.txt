@@ -1,0 +1,5 @@
+mesh_edit(model_id=static3d(37), mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=0, change=[0, 66, 0]), vertex_edit(index=1, change=[0, 65, 0]), vertex_edit(index=2, change=[0, 65, 0]), vertex_edit(index=3, change=[0, 66, 0]), vertex_edit(index=4, change=[0, 65, 0]), vertex_edit(index=5, change=[0, 66, 0]), vertex_edit(index=6, change=[0, 66, 1]), vertex_edit(index=7, change=[0, 65, -3]), vertex_edit(index=8, change=[0, 66, 0]), vertex_edit(index=9, change=[0, 65, 0]), vertex_edit(index=10, change=[0, 65, 0]), vertex_edit(index=11, change=[0, 66, 0]), vertex_edit(index=12, change=[0, 65, 0]), vertex_edit(index=13, change=[0, 66, 0])], face_effects=[])
+
+object_3d_edit(type_id=30, collidable=1, visible=1, coll_box=[-286, 288, -1932, -6, -239, 239], vis_box=[-350, 352, -1932, -6, -303, 303])
+object_3d_edit(type_id=12, collidable=1, visible=1, coll_box=[-272, 264, -592, -4, -268, 278], vis_box=[-337, 264, -592, -4, -269, 342])
+object_3d_edit(type_id=37, collidable=1, visible=1, coll_box=[-384, 312, -530, -65, -260, 284], vis_box=[-385, 312, -531, -66, -261, 332])

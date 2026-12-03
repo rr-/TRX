@@ -1,0 +1,3 @@
+id("pda_model")
+
+append("content.wad2", slot=82, as=pda_option)

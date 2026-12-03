@@ -1,0 +1,3 @@
+id("house_shower_frames")
+level("house.tr2", hash=0xd50cd63345a50af4)
+cinematic_frame("cinematic_frames.bin")

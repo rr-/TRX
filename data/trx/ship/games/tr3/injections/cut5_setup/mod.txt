@@ -1,0 +1,5 @@
+id("cut5_setup")
+
+append("content.wad2", slot=0, as=lara)
+append("content.wad2", slot=148, as=player_1)
+append("content.wad2", slot=149, as=player_2)

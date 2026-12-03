@@ -1,0 +1,4 @@
+id("explosion")
+
+sprite_sequence("content.wad2", slot=151, as=explosion_1)
+sample("samples/0000.wav", id=explosion_1, volume=32767, chance=0, pitch=0, range=10, characteristics=4)

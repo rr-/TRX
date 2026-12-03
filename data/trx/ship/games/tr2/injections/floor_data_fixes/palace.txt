@@ -1,0 +1,6 @@
+floor_edit(room_index=104, x=3, z=2, fixes=[insert(data=[])])
+floor_edit(room_index=104, x=2, z=2, fixes=[insert(data=[32772, 15872, 32832])])
+floor_edit(room_index=4, x=1, z=4, fixes=[insert(data=[32772, 15872, 32902])])
+floor_edit(room_index=29, x=3, z=6, fixes=[insert(data=[33796, 15872, 36, 25, 24, 32866])])
+floor_edit(room_index=48, x=5, z=4, fixes=[zone_fix(flip_off_ground=[7, 7, 7, 3], flip_off_fly=1, flip_on_ground=[7, 7, 7, 3], flip_on_fly=1)])
+item_pos_edit(index=143, angle=16384, x=50688, y=11008, z=29184, room=126)

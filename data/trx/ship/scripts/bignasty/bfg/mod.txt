@@ -1,0 +1,8 @@
+id("bfg")
+
+append("content.wad2", slot=191, as=dash:bfg_item)
+append("content.wad2", slot=199, as=dash:bfg_ammo_item)
+append("content.wad2", slot=200, as=dash:bfg_held)
+append("content.wad2", slot=309, as=dash:bfg_ball)
+sample("samples/0000.wav", id=dash:bfg_fire, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=dash:bfg_arrive, volume=32767, chance=0, pitch=0, range=10, characteristics=4)

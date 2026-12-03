@@ -1,0 +1,6 @@
+id("detonator_lights")
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+
+anim_effect(frame_num=76, effect_num=23)
+anim_effect(frame_num=100, effect_num=24)
+anim_cmd_edit(type_id=227, anim_index=0, raw_count=6, total_count=2)

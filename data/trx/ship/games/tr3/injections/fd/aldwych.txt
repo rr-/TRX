@@ -1,0 +1,4 @@
+floor_edit(room_index=116, x=1, z=5, fixes=[trig_delete()])
+floor_edit(room_index=87, x=3, z=1, fixes=[portal_overwrite(wall=-1, sky=60, pit=-1)])
+floor_edit(room_index=87, x=3, z=3, fixes=[portal_overwrite(wall=-1, sky=60, pit=-1)])
+item_pos_edit(index=200, angle=16384, x=54784, y=2560, z=38400, room=104)

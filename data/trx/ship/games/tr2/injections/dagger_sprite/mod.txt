@@ -1,0 +1,3 @@
+id("dagger_sprite")
+
+sprite_sequence("content.wad2", slot=175, as=puzzle_item_2)

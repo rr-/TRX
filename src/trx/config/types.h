@@ -97,7 +97,6 @@ typedef struct {
         bool enable_ps1_rain;
         bool enable_rain_splashes;
 
-        bool fix_item_rots;
         bool fix_animated_sprites;
         bool fix_texture_issues;
         bool fix_smoke_emitters;
@@ -244,7 +243,6 @@ typedef struct {
         bool enable_fast_pickups;
         bool enable_multiple_pickups;
         bool enable_continuous_pushblocks;
-        bool restore_ps1_enemies;
         bool enable_ally_targeting;
         bool enable_ally_kill_count;
         bool enable_environment_kill_count;
@@ -294,7 +292,6 @@ typedef struct {
         bool fix_breakable_wall_clip;
         bool fix_wade_sprint;
 
-        bool fix_floor_data_issues;
         bool fix_bridge_collision;
         bool fix_bear_ai;
         bool fix_enemy_route_delay;

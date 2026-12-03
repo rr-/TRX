@@ -3,7 +3,7 @@
 -- The script defines the weapon, pickup, ammunition, and projectile before the
 -- game loads a level or save.
 --
--- The models come from bfg.bin. The script refers to them by name, so it
+-- The models come from the bfg folder. The script refers to them by name, so it
 -- does not depend on object slots. The same file works for every game.
 
 local inventory_ring = require("common.ui.ring")
@@ -550,7 +550,7 @@ if base == nil then
 end
 
 trx.inject.declare(function()
-  return { "bfg.bin" }
+  return { "bfg" }
 end)
 
 trx.locale.declare({

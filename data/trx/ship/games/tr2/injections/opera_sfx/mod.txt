@@ -1,0 +1,9 @@
+id("opera_sfx")
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+
+anim_sound_fx(frame_num=14, effect_num=82)
+anim_sound_fx(frame_num=63, effect_num=83)
+sample("samples/0000.wav", id=82, volume=29490, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=83, volume=29490, chance=0, pitch=0, range=10, characteristics=4)
+anim_cmd_edit(type_id=112, anim_index=2, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=112, anim_index=3, raw_count=3, total_count=1)

@@ -1,0 +1,4 @@
+id("willsden_heli")
+level("willsden.tr2", hash=0x7280225ae26431d1)
+floor_edit(room_index=15, x=7, z=5, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+item_pos_edit(index=22, angle=-32768, x=71168, y=-3584, z=22016, room=10)

@@ -1,0 +1,8 @@
+item_pos_edit(index=44, angle=16384, x=78336, y=1408, z=62976, room=28)
+item_pos_edit(index=93, angle=16384, x=91648, y=2304, z=53760, room=58)
+item_pos_edit(index=94, angle=16384, x=91648, y=2304, z=51712, room=58)
+item_pos_edit(index=127, angle=-16384, x=58880, y=-4992, z=91648, room=66)
+item_pos_edit(index=153, angle=-16384, x=50688, y=-512, z=93696, room=79)
+item_pos_edit(index=159, angle=16384, x=34304, y=-6272, z=84480, room=86)
+item_pos_edit(index=171, angle=-32768, x=39424, y=-5888, z=50048, room=93)
+item_pos_edit(index=180, angle=16384, x=78336, y=-6912, z=61952, room=98)

@@ -1,0 +1,11 @@
+id("city_textures")
+when(visuals.fix_texture_issues)
+level("office.tr2", hash=0x6742b6b4f0475064)
+
+append("content.wad2", slot=350, as=animating_2)
+append("content.wad2", slot=351, as=animating_3)
+append("content.wad2", slot=352, as=animating_4)
+append("content.wad2", slot=353, as=animating_5)
+mesh_edit(model_id=158, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=145, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])
+include("frames.txt")

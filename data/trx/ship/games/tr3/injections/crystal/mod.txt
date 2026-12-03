@@ -1,0 +1,4 @@
+id("crystal")
+
+append("content.wad2", slot=180, as=save_crystal_item)
+append("content.wad2", slot=204, as=save_crystal_option)

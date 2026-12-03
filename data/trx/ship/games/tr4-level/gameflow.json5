@@ -11,11 +11,11 @@
     "convert_dropped_guns": true,
 
     "injections": [
-        "font.bin",
-        "lara_outfits.bin",
-        "lara_animations.bin",
-        "sparks_gfx.bin",
-        "shadow_sprite.bin",
+        "font",
+        "lara_outfits",
+        "lara_animations",
+        "sparks_gfx",
+        "shadow_sprite",
     ],
 
     "levels": [

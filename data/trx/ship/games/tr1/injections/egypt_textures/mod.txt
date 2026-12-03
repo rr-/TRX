@@ -1,0 +1,9 @@
+id("egypt_textures")
+when(visuals.fix_texture_issues)
+level("egypt.phd", hash=0xff9199938b1a9edc)
+
+static("content.wad2", slot=31)
+include("mesh_edits.txt")
+object_3d_edit(type_id=2, collidable=1, visible=1, coll_box=[-324, 32, -878, 21, -50, 50], vis_box=[-525, 192, -879, 33, -50, 50])
+include("texture_edits.txt")
+include("room_edits.txt")

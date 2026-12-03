@@ -1,0 +1,10 @@
+id("coastal_airlock")
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+
+anim_sound_fx(frame_num=1532, effect_num=24)
+anim_sound_fx(frame_num=1575, effect_num=24)
+anim_sound_fx(frame_num=1596, effect_num=24)
+anim_sound_fx(frame_num=1529, effect_num=29)
+anim_sound_fx(frame_num=1550, effect_num=269)
+anim_sound_fx(frame_num=1586, effect_num=269)
+anim_cmd_edit(type_id=13, anim_index=9, raw_count=18, total_count=6)

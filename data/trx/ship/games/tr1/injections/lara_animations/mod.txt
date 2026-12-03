@@ -1,0 +1,11 @@
+id("lara_animations")
+
+append("content.wad2", slot=0, as=lara)
+sample("samples/0000.wav", id=15, volume=27851, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0001.wav", id=15, volume=27851, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0002.wav", id=15, volume=27851, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0003.wav", id=15, volume=27851, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0004.wav", id=17, volume=26213, chance=0, pitch=0, range=10, characteristics=24581)
+sample("samples/0005.wav", id=274, volume=13056, chance=0, pitch=29, range=10, characteristics=9)
+sample("samples/0006.wav", id=274, volume=13056, chance=0, pitch=29, range=10, characteristics=9)
+sample("samples/0007.wav", id=lara_pole_loop, volume=16256, chance=0, pitch=225, range=5, characteristics=4)

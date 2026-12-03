@@ -1,0 +1,5 @@
+id("menu_artefacts_london")
+level("roofs.tr2", hash=0x2fedcfacb48ba688)
+level("sewer.tr2", hash=0x8705b73a912e01a4)
+level("tower.tr2", hash=0x23532ac4743bab2b)
+include("frame_replace.txt")

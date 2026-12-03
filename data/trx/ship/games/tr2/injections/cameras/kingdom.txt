@@ -1,0 +1,7 @@
+floor_edit(room_index=80, x=3, z=1, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])
+floor_edit(room_index=80, x=3, z=2, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])
+floor_edit(room_index=80, x=3, z=3, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])
+floor_edit(room_index=80, x=3, z=4, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])
+floor_edit(room_index=80, x=3, z=5, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])
+floor_edit(room_index=80, x=3, z=6, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])
+floor_edit(room_index=80, x=3, z=7, fixes=[glide_camera(timer=0, glide=8, shift=[0, 0, 0])])

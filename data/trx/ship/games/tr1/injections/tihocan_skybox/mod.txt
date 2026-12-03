@@ -1,0 +1,7 @@
+id("tihocan_skybox")
+level("level7b.phd", hash=0x08af84771f50ca9a)
+
+append("content.wad2", slot=184, as=skybox)
+floor_edit(room_index=17, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])
+floor_edit(room_index=38, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])
+floor_edit(room_index=109, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])

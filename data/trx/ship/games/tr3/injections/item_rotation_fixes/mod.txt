@@ -1,0 +1,7 @@
+id("item_rotation_fixes")
+title("Item rotation fixes")
+option(visuals.fix_item_rots, type=bool, default=true, tab=gameplay_fixes, after=visuals.fix_projectile_brightness)
+when(visuals.fix_item_rots)
+
+level("temple.tr2", hash=0x52b649d7b68ebe82)
+include("temple.txt")

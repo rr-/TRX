@@ -1,0 +1,4 @@
+id("hiss_sfx")
+level("mines.tr2", hash=0xf6bd6fd176243788)
+
+sample("samples/0000.wav", id=158, volume=4864, chance=0, pitch=38, range=4, characteristics=7)

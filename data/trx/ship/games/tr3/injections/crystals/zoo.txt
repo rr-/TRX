@@ -1,0 +1,4 @@
+floor_edit(room_index=0, x=10, z=7, fixes=[trig_item(type=180, room=0, x=46592, y=256, z=43520, angle=0, intensity=-1, flags=15872, name="t:180_r:0_x:46592_y:256_z:43520")])
+floor_edit(room_index=7, x=1, z=3, fixes=[trig_item(type=180, room=7, x=59904, y=-2048, z=29184, angle=0, intensity=-1, flags=15872, name="t:180_r:7_x:59904_y:-2048_z:29184")])
+floor_edit(room_index=133, x=2, z=7, fixes=[trig_item(type=180, room=133, x=91648, y=5120, z=37376, angle=0, intensity=-1, flags=15872, name="t:180_r:133_x:91648_y:5120_z:37376")])
+floor_edit(room_index=54, x=1, z=6, fixes=[trig_item(type=180, room=54, x=68096, y=-3072, z=49664, angle=0, intensity=-1, flags=15872, name="t:180_r:54_x:68096_y:-3072_z:49664")])

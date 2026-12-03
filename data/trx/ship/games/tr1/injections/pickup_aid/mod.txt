@@ -1,0 +1,3 @@
+id("pickup_aid")
+
+sprite_sequence("content.wad2", slot=185, as=pickup_aid)

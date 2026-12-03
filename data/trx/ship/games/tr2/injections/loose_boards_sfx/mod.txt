@@ -1,0 +1,12 @@
+id("loose_boards_sfx")
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+
+anim_sound_fx(frame_num=5, effect_num=148)
+anim_sound_fx(frame_num=13, effect_num=148)
+anim_sound_fx(frame_num=23, effect_num=148)
+anim_sound_fx(frame_num=28, effect_num=148)
+anim_deactivate()
+anim_sound_fx(frame_num=56, effect_num=149)
+anim_sound_fx(frame_num=73, effect_num=149)
+anim_cmd_edit(type_id=57, anim_index=1, raw_count=12, total_count=4)
+anim_cmd_edit(type_id=57, anim_index=4, raw_count=7, total_count=3)

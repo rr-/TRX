@@ -1,0 +1,5 @@
+id("secret_models_og")
+
+append("content.wad2", slot=275, as=secret_1_option)
+append("content.wad2", slot=276, as=secret_2_option)
+append("content.wad2", slot=277, as=secret_3_option)

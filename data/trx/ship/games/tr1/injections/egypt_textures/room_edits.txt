@@ -1,0 +1,6 @@
+reface(room_index=46, face_type=0, target_index=20, source_room=46, source_face_type=0, source_index=17)
+reface(room_index=47, face_type=0, target_index=1, source_room=47, source_face_type=0, source_index=28)
+rotate_face(room_index=47, face_type=0, target_index=1, rotations=3)
+rotate_face(room_index=47, face_type=0, target_index=35, rotations=1)
+move_face(room_index=98, face_type=0, target_index=2, remaps=[remap(index=0, new_vertex_index=18), remap(index=1, new_vertex_index=22)])
+move_vertex(room_index=9, face_type=0, vertex_index=87, dx=0, dy=-27, dz=0, shade_change=0)

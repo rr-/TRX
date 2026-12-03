@@ -1,0 +1,4 @@
+id("infada_meshes")
+
+insert("content.wad2", slot=240)
+insert("content.wad2", slot=244)

@@ -1,0 +1,7 @@
+id("living_deck_goon_sfx")
+level("deck.tr2", hash=0x9554d971eb425294)
+level("living.tr2", hash=0x173f9ece0a95412c)
+
+sample("samples/0000.wav", id=158, volume=32767, chance=0, pitch=0, range=10, characteristics=8196)
+sample("samples/0001.wav", id=159, volume=16383, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0002.wav", id=160, volume=26213, chance=0, pitch=0, range=10, characteristics=24580)

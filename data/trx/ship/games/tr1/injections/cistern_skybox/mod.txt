@@ -1,0 +1,8 @@
+id("cistern_skybox")
+level("level7a.phd", hash=0x8a04723b84d73499)
+
+append("content.wad2", slot=184, as=skybox)
+floor_edit(room_index=3, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])
+floor_edit(room_index=47, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])
+floor_edit(room_index=52, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])
+floor_edit(room_index=74, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])

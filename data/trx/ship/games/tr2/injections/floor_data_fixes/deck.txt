@@ -1,0 +1,2 @@
+vis_portal_edit(base_room=17, link_room=104, portal_index=2, vertex_changes=[[-2048, -5888, -4096], [-2048, -5888, -7168], [-4096, -5888, -7168], [-4096, -5888, -4096]])
+vis_portal_edit(base_room=104, link_room=17, portal_index=2, vertex_changes=[[-6144, -7935, -2048], [-8192, -7935, -2048], [-8192, -7935, -5120], [-6144, -7935, -5120]])

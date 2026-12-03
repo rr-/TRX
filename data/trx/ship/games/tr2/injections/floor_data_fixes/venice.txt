@@ -1,0 +1,3 @@
+floor_edit(room_index=28, x=2, z=2, fixes=[insert(data=[32772, 768, 41014])])
+floor_edit(room_index=11, x=4, z=4, fixes=[insert(data=[2, 515, 32772, 768, 41019])])
+floor_edit(room_index=11, x=4, z=3, fixes=[insert(data=[2, 65027, 32772, 768, 41019])])

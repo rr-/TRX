@@ -1,0 +1,5 @@
+id("hypostyle_jeep")
+when(visuals.fix_texture_issues)
+level("hall.tr4", hash=0xebdcaa92071a0b97)
+mesh_edit(model_id=427, mesh_index=2, centre=[0, 0, 0], coll_radius=0, face_edits=[face_edit(model_id=427, mesh_index=0, face_type=0, face_index=46, target_face_indices=[0, 1])], vertex_edits=[], face_effects=[])
+mesh_edit(model_id=427, mesh_index=4, centre=[0, 0, 0], coll_radius=0, face_edits=[face_edit(model_id=427, mesh_index=0, face_type=0, face_index=46, target_face_indices=[0, 1])], vertex_edits=[], face_effects=[])

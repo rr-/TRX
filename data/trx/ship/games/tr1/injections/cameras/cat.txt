@@ -1,0 +1,8 @@
+floor_edit(room_index=20, x=7, z=1, fixes=[trig_param(action_type=6, old_param=38, new_param=74)])
+floor_edit(room_index=107, x=7, z=1, fixes=[trig_param(action_type=6, old_param=38, new_param=74)])
+floor_edit(room_index=101, x=15, z=8, fixes=[insert(data=[2, 252, 32772, 15872, 1052, 4361, 32953])])
+floor_edit(room_index=101, x=16, z=8, fixes=[insert(data=[2, 252, 32772, 15872, 1052, 37129])])
+floor_edit(room_index=101, x=17, z=8, fixes=[insert(data=[32772, 15872, 1052, 37129])])
+item_pos_edit(index=74, angle=0, x=71168, y=-5504, z=61952, room=10)
+camera_edit(index=0, x=73411, y=-7448, z=49152, room=0, flag=0)
+camera_edit(index=28, x=29568, y=-21248, z=62976, room=101, flag=0)

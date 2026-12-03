@@ -1,0 +1,1 @@
+set_ps1_semi_transparent(room_index=13, face_type=0, target_index=0, semi_transparent=1)

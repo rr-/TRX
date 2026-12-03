@@ -1,0 +1,4 @@
+id("cut3_gunflash")
+
+append("content.wad2", slot=240, as=gun_flash)
+sprite_sequence("content.wad2", slot=236, as=glow)

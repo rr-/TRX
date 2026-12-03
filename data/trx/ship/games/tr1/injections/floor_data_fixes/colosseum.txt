@@ -1,0 +1,2 @@
+floor_edit(room_index=70, x=7, z=1, fixes=[trig_param(action_type=0, old_param=74, new_param=73)])
+floor_edit(room_index=72, x=2, z=12, fixes=[trig_param(action_type=0, old_param=74, new_param=73)])

@@ -1,0 +1,4 @@
+id("water_sfx")
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+
+sample("samples/0000.wav", id=118, volume=3200, chance=0, pitch=50, range=4, characteristics=7)

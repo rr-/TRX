@@ -1,0 +1,2 @@
+floor_edit(room_index=76, x=1, z=1, fixes=[sector_overwrite(fd_index=0, box_index=446, room_below=-1, floor=-32512, room_above=-1, ceiling=-32512)])
+floor_edit(room_index=27, x=11, z=3, fixes=[insert(data=[34052, 15872, 81, 80, 82, 78, 77, 76, 84, 32853])])

@@ -1,0 +1,56 @@
+id("ps1_blend")
+title("PS1 blending")
+
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+include("atlantis.txt")
+
+level("level7a.phd", hash=0x8a04723b84d73499)
+include("cistern.txt")
+
+level("level5.phd", hash=0x3a3751315a95c8c2)
+include("colosseum.txt")
+
+level("cut1.phd", hash=0x0)
+include("cut1.txt")
+
+level("cut3.phd", hash=0x435759a68fafde3a)
+include("cut3.txt")
+
+level("cut4.phd", hash=0xcdea45d25a8213f3)
+include("cut4.txt")
+
+level("level4.phd", hash=0x4009ff97e83332be)
+include("folly.txt")
+
+level("gym.phd", hash=0xc2c4b3d5096bdef2)
+include("gym.txt")
+
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+include("khamoon.txt")
+
+level("level6.phd", hash=0x26af14d7590100d4)
+include("midas.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("mines.txt")
+
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+include("obelisk.txt")
+
+level("level10c.phd", hash=0xefd889d4087838e8)
+include("pyramid.txt")
+
+level("level3b.phd", hash=0xbb9f2772f57e6210)
+include("qualopec.txt")
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+include("sanctuary.txt")
+
+level("level7b.phd", hash=0x08af84771f50ca9a)
+include("tihocan.txt")
+
+level("level3a.phd", hash=0xc69ca16f15263736)
+include("valley.txt")
+
+level("level2.phd", hash=0xe335bfb80af7eeca)
+include("vilcabamba.txt")

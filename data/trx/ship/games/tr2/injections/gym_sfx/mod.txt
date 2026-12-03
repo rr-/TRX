@@ -1,0 +1,10 @@
+id("gym_sfx")
+level("assault.tr2", hash=0xc8b5f11b94ecf107)
+
+anim_sound_fx(frame_num=1, effect_num=64)
+anim_sound_fx(frame_num=63, effect_num=64)
+sample("samples/0000.wav", id=62, volume=26213, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=319, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0002.wav", id=320, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+anim_cmd_edit(type_id=106, anim_index=1, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=106, anim_index=3, raw_count=3, total_count=1)

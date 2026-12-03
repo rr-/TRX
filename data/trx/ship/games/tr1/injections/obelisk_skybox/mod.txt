@@ -1,0 +1,5 @@
+id("obelisk_skybox")
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+
+append("content.wad2", slot=184, as=skybox)
+floor_edit(room_index=59, x=0, z=0, fixes=[room_properties(flags=8, reverb=0, flip_group=255)])

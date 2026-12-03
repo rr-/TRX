@@ -1,0 +1,10 @@
+id("fools_pickup_meshes")
+
+append("content.wad2", slot=154, as=sound_option)
+append("content.wad2", slot=166, as=autos_ammo_option)
+append("content.wad2", slot=169, as=m16_ammo_option)
+append("content.wad2", slot=170, as=grenade_ammo_option)
+append("content.wad2", slot=171, as=small_medipack_option)
+append("content.wad2", slot=172, as=large_medipack_option)
+append("content.wad2", slot=197, as=key_option_1)
+append("content.wad2", slot=200, as=key_option_4)

@@ -1,0 +1,5 @@
+frame_replace(model_id=243, anims=[
+    anim(anim_id=0, frames=[
+        65470, 71, 65272, 65507, 65529, 8, 0, 65378, 0, 49152
+    ])
+])

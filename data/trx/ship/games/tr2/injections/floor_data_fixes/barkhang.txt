@@ -1,0 +1,6 @@
+floor_edit(room_index=96, x=12, z=4, fixes=[insert(data=[2, 1023, 32771, 514])])
+object_3d_edit(type_id=21, collidable=0, visible=1, coll_box=[0, 0, 0, 0, 0, 0], vis_box=[-515, 507, -511, 510, -518, 505])
+object_3d_edit(type_id=22, collidable=0, visible=1, coll_box=[0, 0, 0, 0, 0, 0], vis_box=[-515, 507, -255, 135, -516, 506])
+object_3d_edit(type_id=23, collidable=0, visible=1, coll_box=[0, 0, 0, 0, 0, 0], vis_box=[-515, 507, 0, 135, -516, 506])
+move_vertex(room_index=96, face_type=0, vertex_index=191, dx=0, dy=-512, dz=0, shade_change=0)
+move_vertex(room_index=96, face_type=0, vertex_index=190, dx=0, dy=512, dz=0, shade_change=0)

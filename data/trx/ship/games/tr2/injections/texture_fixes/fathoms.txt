@@ -1,0 +1,11 @@
+mesh_edit(model_id=133, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=120, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])
+
+room_edit_meta(room_index=12, num_vertices=0, num_quads=2, num_triangles=0, num_sprites=0, num_static3_ds=0, num_sectors=0)
+room_edit_meta(room_index=2, num_vertices=0, num_quads=1, num_triangles=0, num_sprites=0, num_static3_ds=0, num_sectors=0)
+move_face(room_index=12, face_type=0, target_index=24, remaps=[remap(index=0, new_vertex_index=49), remap(index=3, new_vertex_index=9)])
+move_face(room_index=2, face_type=0, target_index=454, remaps=[remap(index=2, new_vertex_index=519), remap(index=3, new_vertex_index=526)])
+add_face(room_index=12, face_type=0, source_room=12, source_index=39, vertices=[49, 9, 8, 47])
+add_face(room_index=12, face_type=0, source_room=12, source_index=39, vertices=[10, 36, 47, 8])
+add_face(room_index=2, face_type=0, source_room=2, source_index=454, vertices=[546, 547, 526, 519])
+rotate_face(room_index=11, face_type=0, target_index=47, rotations=3)

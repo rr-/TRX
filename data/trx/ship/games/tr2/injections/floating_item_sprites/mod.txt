@@ -1,0 +1,9 @@
+id("floating_item_sprites")
+
+sprite_sequence("content.wad2", slot=135, as=pistols_item)
+sprite_sequence("content.wad2", slot=136, as=shotgun_item)
+sprite_sequence("content.wad2", slot=137, as=autos_item)
+sprite_sequence("content.wad2", slot=138, as=uzis_item)
+sprite_sequence("content.wad2", slot=139, as=harpoon_gun_item)
+sprite_sequence("content.wad2", slot=140, as=m16_item)
+sprite_sequence("content.wad2", slot=141, as=grenade_gun_item)

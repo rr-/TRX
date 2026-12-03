@@ -1,0 +1,8 @@
+id("patrol")
+title("Patrol routes")
+
+level("area51.tr2", hash=0x0991264cc98d9c24)
+include("area51.txt")
+
+level("compound.tr2", hash=0xcc0bcb6108ab9879)
+include("compound.txt")

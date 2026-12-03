@@ -1,0 +1,46 @@
+id("floor_data_fixes")
+title("Floor data fixes")
+option(gameplay.fix_floor_data_issues, type=bool, default=true, tab=gameplay_fixes, before=visuals.fix_texture_issues)
+when(gameplay.fix_floor_data_issues)
+
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+include("barkhang.txt")
+
+level("catacomb.tr2", hash=0xe1fc193946323023)
+include("catacombs.txt")
+
+level("level1.tr2", hash=0xdc655b3c8a165409)
+include("coldwar.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("deck.txt")
+
+level("floating.tr2", hash=0xc328348feb14fcad)
+include("floating.txt")
+
+level("assault.tr2", hash=0xc8b5f11b94ecf107)
+include("gym.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("living.txt")
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+include("opera.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("palace.txt")
+
+level("skidoo.tr2", hash=0x9352e351d39a3dd0)
+include("tibet.txt")
+
+level("level5.tr2", hash=0x99b696591d9ec154)
+include("vegas.txt")
+
+level("boat.tr2", hash=0x5ba0ee4382f1943f)
+include("venice.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("wreck.txt")
+
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+include("xian.txt")

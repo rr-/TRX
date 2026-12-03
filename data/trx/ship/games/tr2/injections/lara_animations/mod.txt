@@ -1,0 +1,6 @@
+id("lara_animations")
+
+append("content.wad2", slot=0, as=lara)
+sample("samples/0000.wav", id=376, volume=13056, chance=0, pitch=29, range=10, characteristics=8)
+sample("samples/0001.wav", id=376, volume=13056, chance=0, pitch=29, range=10, characteristics=8)
+sample("samples/0002.wav", id=lara_pole_loop, volume=16256, chance=0, pitch=225, range=5, characteristics=7)

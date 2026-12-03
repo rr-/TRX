@@ -1,0 +1,55 @@
+id("floor_data_fixes")
+title("Floor data fixes")
+option(gameplay.fix_floor_data_issues, type=bool, default=true, tab=gameplay_fixes, before=visuals.fix_texture_issues)
+when(gameplay.fix_floor_data_issues)
+
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+include("atlantis.txt")
+
+level("cat.phd", hash=0xef4a4981d796a64f)
+include("cat.txt")
+
+level("level1.phd", hash=0x0c470ce57bae65c2)
+include("caves.txt")
+
+level("level7a.phd", hash=0x8a04723b84d73499)
+include("cistern.txt")
+
+level("level5.phd", hash=0x3a3751315a95c8c2)
+include("colosseum.txt")
+
+level("egypt.phd", hash=0xff9199938b1a9edc)
+include("egypt.txt")
+
+level("level4.phd", hash=0x4009ff97e83332be)
+include("folly.txt")
+
+level("end2.phd", hash=0x5f18a015235d1b08)
+include("hive.txt")
+
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+include("khamoon.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("mines.txt")
+
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+include("obelisk.txt")
+
+level("level10c.phd", hash=0xefd889d4087838e8)
+include("pyramid.txt")
+
+level("level3b.phd", hash=0xbb9f2772f57e6210)
+include("qualopec.txt")
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+include("sanctuary.txt")
+
+level("end.phd", hash=0x2f3c498f490fcbff)
+include("stronghold.txt")
+
+level("level7b.phd", hash=0x08af84771f50ca9a)
+include("tihocan.txt")
+
+level("level3a.phd", hash=0xc69ca16f15263736)
+include("valley.txt")

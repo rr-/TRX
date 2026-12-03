@@ -1,0 +1,7 @@
+id("barkhang_sfx")
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+
+anim_sound_fx(frame_num=39, effect_num=320)
+anim_sound_fx(frame_num=39, effect_num=320)
+anim_cmd_edit(type_id=106, anim_index=1, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=107, anim_index=1, raw_count=3, total_count=1)

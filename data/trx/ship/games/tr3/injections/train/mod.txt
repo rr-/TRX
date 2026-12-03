@@ -1,0 +1,8 @@
+id("train")
+title("Trains")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("undersea.txt")
+
+level("zoo.tr2", hash=0x3eca421b7dbb4a0c)
+include("zoo.txt")

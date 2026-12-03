@@ -1,0 +1,4 @@
+floor_edit(room_index=12, x=4, z=7, fixes=[insert(data=[32872, 18176])])
+move_face(room_index=12, face_type=1, target_index=30, remaps=[remap(index=2, new_vertex_index=104)])
+move_face(room_index=12, face_type=1, target_index=32, remaps=[remap(index=1, new_vertex_index=104)])
+move_face(room_index=12, face_type=1, target_index=33, remaps=[remap(index=1, new_vertex_index=104)])

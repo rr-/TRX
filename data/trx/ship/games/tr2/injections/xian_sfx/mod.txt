@@ -1,0 +1,4 @@
+id("xian_sfx")
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+anim_cmd_edit(type_id=111, anim_index=4, raw_count=0, total_count=0)
+anim_cmd_edit(type_id=112, anim_index=4, raw_count=0, total_count=0)

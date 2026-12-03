@@ -1,0 +1,64 @@
+id("texture_fixes")
+title("Texture fixes")
+when(visuals.fix_texture_issues)
+
+level("sewer.tr2", hash=0x8705b73a912e01a4)
+include("aldwych.txt")
+
+level("area51.tr2", hash=0x0991264cc98d9c24)
+include("area51.txt")
+
+level("chamber.tr2", hash=0xd8fd1842931c349e)
+include("cavern.txt")
+
+level("tonyboss.tr2", hash=0x53edda5cd6b7a641)
+include("caves.txt")
+
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+include("cliff.txt")
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+include("coastal.txt")
+
+level("compound.tr2", hash=0xcc0bcb6108ab9879)
+include("compound.txt")
+
+level("crash.tr2", hash=0xd2f5a36d600dacaf)
+include("crash.txt")
+
+level("quadchas.tr2", hash=0x4629a086ab00cec5)
+include("ganges.txt")
+
+level("tower.tr2", hash=0x23532ac4743bab2b)
+include("luds.txt")
+
+level("rapids.tr2", hash=0x8132a5094de68159)
+include("madubu.txt")
+
+level("nevada.tr2", hash=0xcd2a26898a013bdd)
+include("nevada.txt")
+
+level("triboss.tr2", hash=0x4328263e1895b6b4)
+include("puna.txt")
+
+level("slinc.tr2", hash=0xdf8bd8ec92ef6994)
+include("reunion.txt")
+
+level("scotland.tr2", hash=0xaa5a63ba6adabc80)
+include("scotland.txt")
+
+level("temple.tr2", hash=0x52b649d7b68ebe82)
+include("temple.txt")
+
+level("roofs.tr2", hash=0x2fedcfacb48ba688)
+include("thames.txt")
+
+level("title.tr2", hash=0x1c5ac048b564411b)
+level("title_la.tr2", hash=0x1c5ac048b564411b)
+include("title.txt")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("undersea.txt")
+
+level("willsden.tr2", hash=0x7280225ae26431d1)
+include("willsden.txt")

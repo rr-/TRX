@@ -1,0 +1,5 @@
+texture_edit(page=3, x=192, y=128, width=64, height=64, pixels="textures/overwrite_0000.png")
+texture_edit(page=3, x=0, y=192, width=64, height=64, pixels="textures/overwrite_0001.png")
+texture_edit(page=5, x=192, y=64, width=64, height=64, pixels="textures/overwrite_0002.png")
+texture_edit(page=8, x=72, y=0, width=1, height=96, pixels="textures/overwrite_0003.png")
+texture_edit(page=7, x=0, y=0, width=1, height=96, pixels="textures/overwrite_0004.png")

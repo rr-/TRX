@@ -1,0 +1,5 @@
+id("aldwych_pickup_meshes")
+
+append("content.wad2", slot=182, as=sound_option)
+append("content.wad2", slot=200, as=grenade_ammo_option)
+append("content.wad2", slot=206, as=puzzle_item_2)

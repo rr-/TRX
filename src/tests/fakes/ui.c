@@ -1,7 +1,7 @@
 #include <harness/fake_objects.h>
 #include <fakes/ui.h>
 
-#include <harness/font_bin.h>
+#include <harness/font_mod.h>
 
 #include <trx/core/enum_map.h>
 #include <trx/core/strings.h>
@@ -18,8 +18,8 @@
 
 #define M_DEFAULT_KEY_NAME "\\{keyboard backspace}"
 
-static FONT_BIN m_Fonts[TR_VERSION_COUNT];
-static FONT_BIN *m_Font = nullptr;
+static FONT_MOD m_Fonts[TR_VERSION_COUNT];
+static FONT_MOD *m_Font = nullptr;
 static OBJECT m_Objects[FAKE_OBJ_COUNT];
 static ANIM_FRAME m_Frames[FAKE_OBJ_COUNT];
 static ANIM m_Anims[FAKE_OBJ_COUNT];
@@ -31,13 +31,13 @@ void FakeUI_SetGame(const int32_t tr_version)
 {
     g_TRVersion = tr_version;
 
-    FONT_BIN *const font = &m_Fonts[tr_version - 1];
+    FONT_MOD *const font = &m_Fonts[tr_version - 1];
     if (font->sprite_count == 0) {
         const char *const path = String_FormatStatic(
-            "%s/tr%d/injections/font.bin", TEST_SHIP_GAMES_DIR, tr_version);
+            "%s/tr%d/injections/font", TEST_SHIP_GAMES_DIR, tr_version);
         // Without the font every measurement would come out zero, and a check
         // on whether text fits would pass no matter what.
-        ASSERT(FontBin_Load(path, font));
+        ASSERT(FontMod_Load(path, font));
     }
     m_Font = font;
 
@@ -62,7 +62,7 @@ void FakeUI_SetViewport(const int32_t width, const int32_t height)
 void FakeUI_Shutdown(void)
 {
     for (int32_t i = 0; i < TR_VERSION_COUNT; i++) {
-        FontBin_Free(&m_Fonts[i]);
+        FontMod_Free(&m_Fonts[i]);
     }
     m_Font = nullptr;
     m_KeyName = M_DEFAULT_KEY_NAME;

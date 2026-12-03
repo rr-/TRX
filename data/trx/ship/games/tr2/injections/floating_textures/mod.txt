@@ -1,0 +1,10 @@
+id("floating_textures")
+when(visuals.fix_texture_issues)
+level("floating.tr2", hash=0xc328348feb14fcad)
+
+append("content.wad2", slot=113, as=door_8)
+include("floor_edits.txt")
+include("mesh_edits.txt")
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("vis_portal_edits.txt")

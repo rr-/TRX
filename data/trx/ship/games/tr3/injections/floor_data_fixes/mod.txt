@@ -1,0 +1,25 @@
+id("floor_data_fixes")
+title("Floor data fixes")
+option(gameplay.fix_floor_data_issues, type=bool, default=true, tab=gameplay_fixes, before=visuals.fix_texture_issues)
+when(gameplay.fix_floor_data_issues)
+
+level("antarc.tr2", hash=0x23b5daf2799bca65)
+include("antarc.txt")
+
+level("chamber.tr2", hash=0xd8fd1842931c349e)
+include("cavern.txt")
+
+level("compound.tr2", hash=0xcc0bcb6108ab9879)
+include("compound.txt")
+
+level("house.tr2", hash=0xc20f6a4e5fc8f49b)
+include("gym.txt")
+
+level("jungle.tr2", hash=0x3c0d99d69ab8fcd1)
+include("jungle.txt")
+
+level("tower.tr2", hash=0x23532ac4743bab2b)
+include("luds.txt")
+
+level("roofs.tr2", hash=0x2fedcfacb48ba688)
+include("thames.txt")

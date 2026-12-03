@@ -1,0 +1,3 @@
+id("inv_background")
+
+append("content.wad2", slot=430, as=inv_background)

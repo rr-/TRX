@@ -1,0 +1,3 @@
+id("scion_alignment")
+level("level7b.phd", hash=0x08af84771f50ca9a)
+sprite_edit(id=144, left=-80, top=-160, right=80, bottom=0)

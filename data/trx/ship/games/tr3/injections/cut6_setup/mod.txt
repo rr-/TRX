@@ -1,0 +1,12 @@
+id("cut6_setup")
+level("cut6.tr2", hash=0xcdc6a78ab2652884)
+
+append("content.wad2", slot=0, as=lara)
+append("content.wad2", slot=148, as=player_1)
+append("content.wad2", slot=149, as=player_2)
+append("content.wad2", slot=150, as=player_3)
+append("content.wad2", slot=151, as=player_4)
+append("content.wad2", slot=152, as=player_5)
+include("floor_edits.txt")
+item_pos_edit(index=0, angle=16384, x=11776, y=27136, z=76288, room=1)
+include("mesh_edits.txt")

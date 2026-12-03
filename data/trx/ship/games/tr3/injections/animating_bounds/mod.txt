@@ -1,0 +1,41 @@
+id("animating_bounds")
+title("Animating bounds")
+
+level("sewer.tr2", hash=0x8705b73a912e01a4)
+include("aldwych.txt")
+
+level("area51.tr2", hash=0x0991264cc98d9c24)
+include("area51.txt")
+
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+include("cliff.txt")
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+include("coastal.txt")
+
+level("compound.tr2", hash=0xcc0bcb6108ab9879)
+include("compound.txt")
+
+level("crash.tr2", hash=0xd2f5a36d600dacaf)
+include("crash.txt")
+
+level("quadchas.tr2", hash=0x4629a086ab00cec5)
+include("ganges.txt")
+
+level("tower.tr2", hash=0x23532ac4743bab2b)
+include("luds.txt")
+
+level("mines.tr2", hash=0xf6bd6fd176243788)
+include("mines.txt")
+
+level("nevada.tr2", hash=0xcd2a26898a013bdd)
+include("nevada.txt")
+
+level("stpaul.tr2", hash=0xdcf87f6bbb2c67c7)
+include("stpaul.txt")
+
+level("roofs.tr2", hash=0x2fedcfacb48ba688)
+include("thames.txt")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("undersea.txt")

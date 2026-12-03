@@ -1,0 +1,4 @@
+id("shell_casings")
+
+append("content.wad2", slot=386, as=gun_shell)
+append("content.wad2", slot=387, as=shotgun_shell)

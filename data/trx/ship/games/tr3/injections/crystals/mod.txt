@@ -1,0 +1,21 @@
+id("crystals")
+title("PS1 crystals")
+requires("flames")
+
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+include("cliff.txt")
+
+level("slinc.tr2", hash=0xdf8bd8ec92ef6994)
+include("reunion.txt")
+
+level("scotland.tr2", hash=0xaa5a63ba6adabc80)
+include("scotland.txt")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("undersea.txt")
+
+level("willsden.tr2", hash=0x7280225ae26431d1)
+include("willsden.txt")
+
+level("zoo.tr2", hash=0x3eca421b7dbb4a0c)
+include("zoo.txt")

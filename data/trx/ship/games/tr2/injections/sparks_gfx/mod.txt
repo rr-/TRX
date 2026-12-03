@@ -1,0 +1,3 @@
+id("sparks_gfx")
+
+sprite_sequence("content.wad2", slot=296, as=sparks_gfx)

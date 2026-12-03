@@ -1,0 +1,1 @@
+object_3d_edit(type_id=30, collidable=1, visible=1, coll_box=[-286, 288, -1932, -6, -239, 239], vis_box=[-350, 352, -1932, -6, -303, 303])

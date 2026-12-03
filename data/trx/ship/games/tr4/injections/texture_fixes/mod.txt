@@ -1,0 +1,33 @@
+id("texture_fixes")
+title("Texture fixes")
+when(visuals.fix_texture_issues)
+
+level("alexhub.tr4", hash=0x0eda2e9bc1f87ea6)
+include("alexandria.txt")
+
+level("angkor1.tr4", hash=0x9054633dd5986d94)
+include("angkor.txt")
+
+level("semer2.tr4", hash=0xda06b33a023d3fc5)
+include("guardian.txt")
+
+level("hall.tr4", hash=0xebdcaa92071a0b97)
+include("hypostyle.txt")
+
+level("karnak1.tr4", hash=0x201fed33fa15e372)
+include("karnak.txt")
+
+level("jeepchs2.tr4", hash=0x68c2376d1b8d5fb9)
+include("kv5.txt")
+
+level("ang_race.tr4", hash=0xde99a7ace4f651bc)
+include("race.txt")
+
+level("semer.tr4", hash=0xc06af297e20604c9)
+include("semerkhet.txt")
+
+level("settomb1.tr4", hash=0xe371c83596c87295)
+include("seth.txt")
+
+level("jeepchas.tr4", hash=0x411bf9e9b3b1ae9a)
+include("valley.txt")

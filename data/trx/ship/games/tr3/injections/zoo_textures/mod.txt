@@ -1,0 +1,9 @@
+id("zoo_textures")
+when(visuals.fix_texture_issues)
+level("zoo.tr2", hash=0x3eca421b7dbb4a0c)
+
+static("content.wad2", slot=11)
+static("content.wad2", slot=12)
+include("floor_edits.txt")
+include("mesh_edits.txt")
+include("room_edits.txt")

@@ -1,0 +1,7 @@
+id("vilcabamba_door_sfx")
+level("level2.phd", hash=0xe335bfb80af7eeca)
+
+anim_sound_fx(frame_num=2, effect_num=162)
+anim_sound_fx(frame_num=63, effect_num=162)
+anim_cmd_edit(type_id=59, anim_index=1, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=59, anim_index=2, raw_count=3, total_count=1)

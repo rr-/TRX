@@ -41,7 +41,6 @@ local TABS = {
     "gameplay.remember_gun_status",
     "gameplay.ring_memory_mode",
 
-    "gameplay.restore_ps1_enemies",
     "gameplay.change_pierre_spawn",
     "gameplay.disable_trex_collision",
     "gameplay.enable_enemy_rotation",
@@ -138,11 +137,9 @@ local TABS = {
     "gameplay.projectile_area_damage",
   },
   gameplay_fixes = {
-    "gameplay.fix_floor_data_issues",
     "visuals.fix_texture_issues",
     "visuals.fix_smoke_emitters",
     "visuals.fix_projectile_brightness",
-    "visuals.fix_item_rots",
 
     "visuals.fix_animated_sprites",
     "gameplay.fix_bridge_collision",

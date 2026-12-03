@@ -1,0 +1,3 @@
+id("lara_extra")
+
+append("content.wad2", slot=5, as=lara_extra)

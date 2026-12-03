@@ -1,0 +1,10 @@
+id("diving_textures")
+when(visuals.fix_texture_issues)
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+
+static("content.wad2", slot=9)
+include("mesh_edits.txt")
+object_3d_edit(type_id=10, collidable=1, visible=1, coll_box=[-2260, 2061, -1750, 0, -1216, 1019], vis_box=[-2641, 2061, -1751, 99, -1217, 1159])
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("frames.txt")

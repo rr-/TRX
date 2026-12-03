@@ -2843,7 +2843,7 @@ unit_tests += {
     'fakes/paths.c',
     'fakes/ui_draw.c',
     'fakes/ui_layer.c',
-    'harness/font_bin.c',
+    'harness/font_mod.c',
     'harness/stubs_result.c',
   ],
   'engine': [
@@ -2887,7 +2887,7 @@ unit_tests += {
     'fakes/ui.c',
     'fakes/paths.c',
     'fakes/ui_draw.c',
-    'harness/font_bin.c',
+    'harness/font_mod.c',
   ],
   'engine': [
     'config/common.c',

@@ -1,0 +1,7 @@
+id("skate_kid_sfx")
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+
+anim_deactivate()
+anim_sound_fx(frame_num=307, effect_num=134)
+anim_sound_fx(frame_num=323, effect_num=135)
+anim_cmd_edit(type_id=30, anim_index=13, raw_count=7, total_count=3)

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // The shipped games directory, passed in by the build so the font metrics can
-// be read from each game's font.bin.
+// be read from each game's font mod.
 #ifndef TEST_SHIP_GAMES_DIR
     #error TEST_SHIP_GAMES_DIR must be defined
 #endif

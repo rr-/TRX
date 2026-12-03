@@ -1,0 +1,7 @@
+id("door61_sfx")
+level("end.phd", hash=0x2f3c498f490fcbff)
+
+anim_sound_fx(frame_num=2, effect_num=64)
+anim_sound_fx(frame_num=64, effect_num=64)
+anim_cmd_edit(type_id=61, anim_index=1, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=61, anim_index=3, raw_count=3, total_count=1)

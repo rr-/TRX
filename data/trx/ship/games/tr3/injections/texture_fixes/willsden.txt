@@ -1,0 +1,6 @@
+mesh_edit(model_id=158, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=145, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])
+
+rotate_face(room_index=52, face_type=0, target_index=6, rotations=2)
+reface(room_index=11, face_type=0, target_index=10, source_room=8, source_face_type=0, source_index=22)
+reface(room_index=11, face_type=1, target_index=43, source_room=11, source_face_type=1, source_index=14)

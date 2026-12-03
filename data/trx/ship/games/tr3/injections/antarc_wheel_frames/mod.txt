@@ -1,0 +1,3 @@
+id("antarc_wheel_frames")
+level("antarc.tr2", hash=0x23b5daf2799bca65)
+include("frame_replace.txt")

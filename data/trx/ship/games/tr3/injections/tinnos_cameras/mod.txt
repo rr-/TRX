@@ -1,0 +1,3 @@
+id("tinnos_cameras")
+level("city.tr2", hash=0x0774c80c12e4414d)
+floor_edit(room_index=44, x=14, z=5, fixes=[glide_camera(timer=6, glide=4, shift=[0, -1280, 0])])

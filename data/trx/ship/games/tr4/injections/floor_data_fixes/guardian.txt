@@ -1,0 +1,5 @@
+floor_edit(room_index=62, x=1, z=1, fixes=[sector_overwrite(fd_index=0, box_index=222, room_below=-1, floor=-32512, room_above=-1, ceiling=-32512)])
+floor_edit(room_index=70, x=1, z=1, fixes=[sector_overwrite(fd_index=0, box_index=237, room_below=-1, floor=-32512, room_above=-1, ceiling=-32512)])
+floor_edit(room_index=71, x=1, z=1, fixes=[sector_overwrite(fd_index=0, box_index=238, room_below=-1, floor=-32512, room_above=-1, ceiling=-32512)])
+floor_edit(room_index=72, x=1, z=1, fixes=[sector_overwrite(fd_index=0, box_index=237, room_below=-1, floor=-32512, room_above=-1, ceiling=-32512)])
+floor_edit(room_index=73, x=1, z=1, fixes=[sector_overwrite(fd_index=0, box_index=238, room_below=-1, floor=-32512, room_above=-1, ceiling=-32512)])

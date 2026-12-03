@@ -1,0 +1,4 @@
+id("alarm_sfx")
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+
+sample("samples/0000.wav", id=alarm_1, volume=9728, chance=0, pitch=199, range=11, characteristics=4)

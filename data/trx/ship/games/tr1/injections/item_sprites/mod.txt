@@ -1,0 +1,5 @@
+id("item_sprites")
+
+sprite_sequence("content.wad2", slot=88, as=pistols_ammo_item)
+sprite_sequence("content.wad2", slot=143, as=scion_item_1)
+sprite_sequence("content.wad2", slot=144, as=scion_item_2)

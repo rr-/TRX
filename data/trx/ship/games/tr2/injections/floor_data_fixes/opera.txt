@@ -1,0 +1,2 @@
+floor_edit(room_index=44, x=8, z=4, fixes=[trig_param(action_type=0, old_param=204, new_param=203)])
+floor_edit(room_index=136, x=0, z=0, fixes=[room_properties(flags=65, reverb=0, flip_group=255)])

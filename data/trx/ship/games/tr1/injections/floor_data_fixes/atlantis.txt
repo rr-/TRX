@@ -1,0 +1,1 @@
+floor_edit(room_index=59, x=1, z=1, fixes=[music_one_shot()])

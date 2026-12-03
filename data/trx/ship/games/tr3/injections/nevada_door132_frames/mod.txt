@@ -1,0 +1,3 @@
+id("nevada_door132_frames")
+level("nevada.tr2", hash=0xcd2a26898a013bdd)
+include("frame_replace.txt")

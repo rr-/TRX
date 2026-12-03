@@ -1,0 +1,13 @@
+mesh_edit(model_id=81, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=71, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])
+
+texture_edit(page=4, x=0, y=0, width=1, height=96, pixels="gym/textures/overwrite_0000.png")
+room_edit_meta(room_index=11, num_vertices=1, num_quads=0, num_triangles=0, num_sprites=0, num_static3_ds=0, num_sectors=0)
+reface(room_index=9, face_type=1, target_index=0, source_room=9, source_face_type=0, source_index=11)
+reface(room_index=9, face_type=1, target_index=1, source_room=9, source_face_type=0, source_index=11)
+rotate_face(room_index=9, face_type=1, target_index=1, rotations=1)
+move_face(room_index=11, face_type=0, target_index=72, remaps=[remap(index=2, new_vertex_index=74), remap(index=3, new_vertex_index=134)])
+add_vertex(room_index=11, face_type=0, x=7168, y=2560, z=3072, lighting=4146)
+move_face(room_index=11, face_type=0, target_index=120, remaps=[remap(index=2, new_vertex_index=132), remap(index=3, new_vertex_index=290)])
+move_face(room_index=11, face_type=0, target_index=158, remaps=[remap(index=2, new_vertex_index=228), remap(index=3, new_vertex_index=169)])
+move_face(room_index=11, face_type=0, target_index=135, remaps=[remap(index=2, new_vertex_index=144), remap(index=3, new_vertex_index=210)])

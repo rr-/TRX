@@ -1,0 +1,11 @@
+id("vegas_textures")
+when(visuals.fix_texture_issues)
+level("level5.tr2", hash=0x99b696591d9ec154)
+
+append("content.wad2", slot=260, as=winston)
+static("content.wad2", slot=4)
+include("mesh_edits.txt")
+texture_edit(page=12, x=48, y=72, width=24, height=24, pixels="textures/overwrite_0000.png")
+texture_edit(page=12, x=72, y=72, width=24, height=24, pixels="textures/overwrite_0001.png")
+rotate_face(room_index=4, face_type=0, target_index=64, rotations=1)
+include("frames.txt")

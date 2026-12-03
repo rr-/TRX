@@ -1,0 +1,3 @@
+id("coastal_wheel_frames")
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+include("frame_replace.txt")

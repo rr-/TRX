@@ -1,0 +1,1 @@
+floor_edit(room_index=93, x=5, z=2, fixes=[portal_overwrite(wall=87, sky=-1, pit=-1)])

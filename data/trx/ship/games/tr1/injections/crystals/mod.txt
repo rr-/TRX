@@ -1,0 +1,14 @@
+id("crystals")
+title("PS1 crystals")
+
+level("cat.phd", hash=0xef4a4981d796a64f)
+include("cat.txt")
+
+level("egypt.phd", hash=0xff9199938b1a9edc)
+include("egypt.txt")
+
+level("end2.phd", hash=0x5f18a015235d1b08)
+include("hive.txt")
+
+level("end.phd", hash=0x2f3c498f490fcbff)
+include("stronghold.txt")

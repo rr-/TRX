@@ -1,0 +1,68 @@
+id("crystals")
+title("PS1 crystals")
+
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+include("barkhang.txt")
+
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+include("bartoli.txt")
+
+level("catacomb.tr2", hash=0xe1fc193946323023)
+include("catacombs.txt")
+
+level("level1.tr2", hash=0xdc655b3c8a165409)
+include("coldwar.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("deck.txt")
+
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+include("diving.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+include("fathoms.txt")
+
+level("floating.tr2", hash=0xc328348feb14fcad)
+include("floating.txt")
+
+level("level2.tr2", hash=0x966fd9603c784b59)
+include("fools.txt")
+
+level("level3.tr2", hash=0x420da5a4438588de)
+include("furnace.txt")
+
+level("level4.tr2", hash=0x309d0b996b16dbb4)
+include("kingdom.txt")
+
+level("xian.tr2", hash=0xb17fa3d0d3eb1e39)
+include("lair.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("living.txt")
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+include("opera.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("palace.txt")
+
+level("rig.tr2", hash=0xc95c9398df45ac65)
+include("rig.txt")
+
+level("skidoo.tr2", hash=0x9352e351d39a3dd0)
+include("tibet.txt")
+
+level("level5.tr2", hash=0x99b696591d9ec154)
+include("vegas.txt")
+
+level("boat.tr2", hash=0x5ba0ee4382f1943f)
+include("venice.txt")
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+include("wall.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("wreck.txt")
+
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+include("xian.txt")

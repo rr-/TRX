@@ -1,0 +1,8 @@
+id("undersea_pickup_meshes")
+
+append("content.wad2", slot=182, as=sound_option)
+append("content.wad2", slot=200, as=grenade_ammo_option)
+append("content.wad2", slot=205, as=puzzle_item_1)
+append("content.wad2", slot=208, as=puzzle_item_4)
+append("content.wad2", slot=209, as=puzzle_option_1)
+append("content.wad2", slot=212, as=puzzle_option_4)

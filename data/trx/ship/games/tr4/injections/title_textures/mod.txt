@@ -1,0 +1,9 @@
+id("title_textures")
+when(visuals.fix_texture_issues)
+level("title.tr4", hash=0xf03dc9420f527f45)
+
+append("content.wad2", slot=459, as=skybox)
+include("floor_edits.txt")
+include("mesh_edits.txt")
+texture_edit(page=13, x=0, y=0, width=256, height=256, pixels="textures/overwrite_0000.png")
+reface(room_index=30, face_type=0, target_index=14, source_room=30, source_face_type=0, source_index=1)

@@ -1,0 +1,8 @@
+id("animating_bounds")
+title("Animating bounds")
+
+level("settomb2.tr4", hash=0x7078394c30157ccc)
+include("burial.txt")
+
+level("semer2.tr4", hash=0xda06b33a023d3fc5)
+include("guardian.txt")

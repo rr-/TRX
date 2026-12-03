@@ -1,0 +1,7 @@
+id("tinnos_textures")
+when(visuals.fix_texture_issues)
+level("city.tr2", hash=0x0774c80c12e4414d)
+
+append("content.wad2", slot=128, as=switch_type_button)
+mesh_edit(model_id=158, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=145, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])

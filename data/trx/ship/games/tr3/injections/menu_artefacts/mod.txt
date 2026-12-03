@@ -1,0 +1,6 @@
+id("menu_artefacts")
+level("antarc.tr2", hash=0x23b5daf2799bca65)
+level("chamber.tr2", hash=0xd8fd1842931c349e)
+level("office.tr2", hash=0x6742b6b4f0475064)
+level("stpaul.tr2", hash=0xdcf87f6bbb2c67c7)
+include("frame_replace.txt")

@@ -1,0 +1,7 @@
+id("portcullis_sfx")
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+level("xian.tr2", hash=0xb17fa3d0d3eb1e39)
+
+sample("samples/0000.wav", id=82, volume=29490, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=83, volume=29490, chance=0, pitch=0, range=10, characteristics=4)

@@ -1,0 +1,4 @@
+id("scion_collision")
+level("level10c.phd", hash=0xefd889d4087838e8)
+mesh_edit(model_id=145, mesh_index=0, centre=[0, 0, 0], coll_radius=193, face_edits=[], vertex_edits=[], face_effects=[])
+include("frame_replace.txt")

@@ -1,0 +1,2 @@
+obj_type_edit(base_type=36, target_type=266)
+obj_type_edit(base_type=37, target_type=265)

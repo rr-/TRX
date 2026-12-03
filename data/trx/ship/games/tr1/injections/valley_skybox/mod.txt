@@ -1,0 +1,5 @@
+id("valley_skybox")
+level("level3a.phd", hash=0xc69ca16f15263736)
+
+append("content.wad2", slot=184, as=skybox)
+include("floor_edits.txt")

@@ -1,0 +1,5 @@
+id("shimmy_sfx")
+when(audio.enable_ps1_sfx)
+
+sample("samples/0000.wav", id=28, volume=32767, chance=0, pitch=0, range=10, characteristics=24584)
+sample("samples/0001.wav", id=28, volume=32767, chance=0, pitch=0, range=10, characteristics=24584)

@@ -1,0 +1,20 @@
+id("cameras")
+title("Camera fixes")
+
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+include("barkhang.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("deck.txt")
+
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+include("diving.txt")
+
+level("level4.tr2", hash=0x309d0b996b16dbb4)
+include("kingdom.txt")
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+include("wall.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("wreck.txt")

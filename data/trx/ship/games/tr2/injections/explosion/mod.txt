@@ -1,0 +1,3 @@
+id("explosion")
+
+sprite_sequence("content.wad2", slot=229, as=explosion_1)

@@ -1,0 +1,9 @@
+id("khamoon_mummy")
+title("PS1 mummy in City of Khamoon")
+option(gameplay.restore_ps1_enemies, type=bool, default=false, tab=gameplay_general, before=gameplay.change_pierre_spawn)
+when(gameplay.restore_ps1_enemies)
+
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+create_item(atlantean_ground, name=khamoon_ps1_mummy, room=25, x=43520, y=-4096, z=34304, flags=0x100)
+trigger(room=20, x=3, z=8, item=khamoon_ps1_mummy)
+trigger(room=29, x=3, z=8, item=khamoon_ps1_mummy)

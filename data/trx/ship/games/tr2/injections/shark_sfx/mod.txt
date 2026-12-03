@@ -1,0 +1,11 @@
+id("shark_sfx")
+level("level1.tr2", hash=0xdc655b3c8a165409)
+
+anim_sound_fx(frame_num=44, effect_num=350)
+anim_sound_fx(frame_num=52, effect_num=350)
+anim_sound_fx(frame_num=439, effect_num=350)
+anim_sound_fx(frame_num=474, effect_num=350)
+anim_cmd_edit(type_id=25, anim_index=2, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=25, anim_index=3, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=25, anim_index=16, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=25, anim_index=19, raw_count=3, total_count=1)

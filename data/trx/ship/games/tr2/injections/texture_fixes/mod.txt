@@ -1,0 +1,43 @@
+id("texture_fixes")
+title("Texture fixes")
+when(visuals.fix_texture_issues)
+
+level("catacomb.tr2", hash=0xe1fc193946323023)
+include("catacombs.txt")
+
+level("cut2.tr2", hash=0xb595d0db8a4c7b1f)
+include("cut2.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("deck.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+include("fathoms.txt")
+
+level("level2.tr2", hash=0x966fd9603c784b59)
+include("fools.txt")
+
+level("level3.tr2", hash=0x420da5a4438588de)
+include("furnace.txt")
+
+level("level4.tr2", hash=0x309d0b996b16dbb4)
+include("kingdom.txt")
+
+level("xian.tr2", hash=0xb17fa3d0d3eb1e39)
+include("lair.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("living.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("palace.txt")
+
+level("title.tr2", hash=0x1c5ac048b564411b)
+level("title_gm.tr2", hash=0x1c5ac048b564411b)
+include("title.txt")
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+include("wall.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("wreck.txt")

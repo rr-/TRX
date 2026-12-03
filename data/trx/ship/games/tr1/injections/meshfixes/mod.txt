@@ -1,0 +1,20 @@
+id("meshfixes")
+title("Mesh fixes")
+
+level("cat.phd", hash=0xef4a4981d796a64f)
+include("cat.txt")
+
+level("egypt.phd", hash=0xff9199938b1a9edc)
+include("egypt.txt")
+
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+include("khamoon.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("mines.txt")
+
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+include("obelisk.txt")
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+include("sanctuary.txt")

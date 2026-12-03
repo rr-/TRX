@@ -1,0 +1,5 @@
+id("madubu_spike_sfx")
+level("rapids.tr2", hash=0x8132a5094de68159)
+
+anim_sound_fx(frame_num=1, effect_num=34)
+anim_cmd_edit(type_id=87, anim_index=0, raw_count=3, total_count=1)

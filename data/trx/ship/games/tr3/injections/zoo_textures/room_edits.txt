@@ -1,0 +1,3 @@
+reface(room_index=97, face_type=0, target_index=21, source_room=53, source_face_type=0, source_index=117)
+reface(room_index=97, face_type=0, target_index=54, source_room=53, source_face_type=0, source_index=117)
+reface(room_index=97, face_type=0, target_index=23, source_room=16, source_face_type=0, source_index=97)

@@ -1,0 +1,8 @@
+id("flames")
+title("Flames")
+
+level("slinc.tr2", hash=0xdf8bd8ec92ef6994)
+include("reunion.txt")
+
+level("city.tr2", hash=0x0774c80c12e4414d)
+include("tinnos.txt")

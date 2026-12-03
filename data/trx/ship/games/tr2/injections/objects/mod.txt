@@ -1,0 +1,8 @@
+id("objects")
+title("Objects")
+
+level("level1.tr2", hash=0xdc655b3c8a165409)
+include("coldwar.txt")
+
+level("level3.tr2", hash=0x420da5a4438588de)
+include("furnace.txt")

@@ -1,0 +1,4 @@
+id("wreck_goon_sfx")
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+
+sample("samples/0000.wav", id=160, volume=26213, chance=0, pitch=0, range=10, characteristics=24580)

@@ -1,0 +1,1 @@
+floor_edit(room_index=22, x=1, z=8, fixes=[trig_item(type=269, room=22, x=50688, y=-7296, z=28160, angle=0, intensity=-1, flags=0, name="t:269_r:22_x:50688_y:-7296_z:28160")])

@@ -1,0 +1,11 @@
+id("cameras")
+title("Camera fixes")
+
+level("cat.phd", hash=0xef4a4981d796a64f)
+include("cat.txt")
+
+level("egypt.phd", hash=0xff9199938b1a9edc)
+include("egypt.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("mines.txt")

@@ -1,0 +1,12 @@
+id("xian_textures")
+when(visuals.fix_texture_issues)
+requires("floor_data_fixes")
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+
+static("content.wad2", slot=30)
+static("content.wad2", slot=31)
+static("content.wad2", slot=32)
+include("mesh_edits.txt")
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("frames.txt")

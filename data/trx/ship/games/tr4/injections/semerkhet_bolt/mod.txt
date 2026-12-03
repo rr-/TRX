@@ -1,0 +1,3 @@
+id("semerkhet_bolt")
+
+append("content.wad2", slot=360, as=crossbow_bolt)

@@ -1,0 +1,5 @@
+id("sanctuary_scion")
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+
+anim_effect(frame_num=143, effect_num=4)
+anim_cmd_edit(type_id=5, anim_index=2, raw_count=3, total_count=1)

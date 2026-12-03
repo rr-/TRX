@@ -1,0 +1,6 @@
+id("diving_sfx")
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+
+sample("samples/0000.wav", id=224, volume=22936, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=225, volume=32767, chance=0, pitch=0, range=10, characteristics=8196)
+sample("samples/0002.wav", id=226, volume=19660, chance=0, pitch=0, range=10, characteristics=8196)

@@ -1,0 +1,8 @@
+id("lara_feet_sfx")
+level("gym.phd", hash=0xc2c4b3d5096bdef2)
+
+sample("samples/0000.wav", id=lara_footstep, volume=13106, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0001.wav", id=lara_footstep, volume=13106, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0002.wav", id=lara_footstep, volume=13106, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0003.wav", id=lara_footstep, volume=13106, chance=0, pitch=0, range=10, characteristics=24593)
+sample("samples/0004.wav", id=lara_land, volume=13106, chance=0, pitch=0, range=10, characteristics=8196)

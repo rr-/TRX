@@ -1,0 +1,6 @@
+id("crystal")
+title("Save crystal")
+
+insert("content.wad2", slot=83)
+append("content.wad2", slot=328, as=save_crystal_option)
+sample("samples/0000.wav", id=save_crystal, volume=16384, chance=0, pitch=38, range=10, characteristics=4)

@@ -1,0 +1,10 @@
+id("scuba_sfx")
+level("deck.tr2", hash=0x9554d971eb425294)
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+level("living.tr2", hash=0x173f9ece0a95412c)
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+level("rig.tr2", hash=0xc95c9398df45ac65)
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+
+anim_sound_fx(frame_num=419, effect_num=192)
+anim_cmd_edit(type_id=29, anim_index=16, raw_count=3, total_count=1)

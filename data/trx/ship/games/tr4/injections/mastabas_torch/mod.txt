@@ -1,0 +1,3 @@
+id("mastabas_torch")
+
+append("content.wad2", slot=29, as=torch_anim)

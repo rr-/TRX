@@ -1,0 +1,8 @@
+id("opera_textures")
+when(visuals.fix_texture_issues)
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+
+append("content.wad2", slot=76, as=propeller_1)
+include("mesh_edits.txt")
+include("room_edits.txt")
+include("frames.txt")

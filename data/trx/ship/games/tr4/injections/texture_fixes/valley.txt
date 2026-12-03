@@ -1,0 +1,2 @@
+reface(room_index=25, face_type=1, target_index=1, source_room=28, source_face_type=1, source_index=32)
+rotate_face(room_index=25, face_type=1, target_index=1, rotations=2)

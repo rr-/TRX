@@ -1,0 +1,5 @@
+id("cut2_setup")
+
+append("content.wad2", slot=124, as=player_2)
+append("content.wad2", slot=126, as=player_4)
+append("content.wad2", slot=127, as=player_5)

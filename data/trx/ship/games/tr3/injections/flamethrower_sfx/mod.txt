@@ -1,0 +1,8 @@
+id("flamethrower_sfx")
+when(audio.enable_ps1_sfx)
+level("chamber.tr2", hash=0xd8fd1842931c349e)
+level("city.tr2", hash=0x0774c80c12e4414d)
+level("mines.tr2", hash=0xf6bd6fd176243788)
+level("scotland.tr2", hash=0xaa5a63ba6adabc80)
+
+sample("samples/0000.wav", id=flame_thrower_loop, volume=26112, chance=0, pitch=218, range=10, characteristics=7)

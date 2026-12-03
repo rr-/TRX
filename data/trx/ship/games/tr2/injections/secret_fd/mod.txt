@@ -1,0 +1,20 @@
+id("secret_fd")
+title("Secret floor data")
+
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+include("bartoli.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("deck.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+include("fathoms.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("living.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("palace.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("wreck.txt")

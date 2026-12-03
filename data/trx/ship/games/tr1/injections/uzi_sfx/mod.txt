@@ -1,0 +1,4 @@
+id("uzi_sfx")
+when(audio.enable_ps1_sfx)
+
+sample("samples/0000.wav", id=lara_uzi_fire, volume=32767, chance=0, pitch=0, range=10, characteristics=5)

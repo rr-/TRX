@@ -1,0 +1,10 @@
+id("inventory_models")
+
+append("content.wad2", slot=375, as=compass_option)
+append("content.wad2", slot=536, as=passport_option)
+append("content.wad2", slot=537, as=passport_closed)
+append("content.wad2", slot=538, as=graphics_option)
+append("content.wad2", slot=539, as=sound_option)
+append("content.wad2", slot=540, as=controls_option)
+append("content.wad2", slot=541, as=pda_option)
+sample("samples/0000.wav", id=menu_passport, volume=9728, chance=0, pitch=50, range=10, characteristics=4)

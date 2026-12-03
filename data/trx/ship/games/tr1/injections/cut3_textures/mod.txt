@@ -1,0 +1,9 @@
+id("cut3_textures")
+when(visuals.fix_texture_issues)
+level("cut3.phd", hash=0x435759a68fafde3a)
+
+static("content.wad2", slot=17)
+static("content.wad2", slot=18)
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("frames.txt")

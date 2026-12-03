@@ -1,0 +1,4 @@
+floor_edit(room_index=12, x=3, z=12, fixes=[music_one_shot()])
+floor_edit(room_index=32, x=2, z=8, fixes=[music_one_shot()])
+floor_edit(room_index=52, x=7, z=5, fixes=[music_one_shot()])
+floor_edit(room_index=66, x=7, z=5, fixes=[insert(data=[33284, 15872, 34, 60, 37888])])

@@ -1,0 +1,5 @@
+id("coastal_spike_sfx")
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+
+anim_sound_fx(frame_num=1, effect_num=259)
+anim_cmd_edit(type_id=87, anim_index=0, raw_count=3, total_count=1)

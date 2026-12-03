@@ -1,0 +1,9 @@
+id("coldwar_textures")
+when(visuals.fix_texture_issues)
+level("level1.tr2", hash=0xdc655b3c8a165409)
+
+append("content.wad2", slot=72, as=smashable_1)
+append("content.wad2", slot=254, as=skybox)
+mesh_edit(model_id=133, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=120, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])
+reface(room_index=6, face_type=0, target_index=38, source_room=5, source_face_type=0, source_index=56)

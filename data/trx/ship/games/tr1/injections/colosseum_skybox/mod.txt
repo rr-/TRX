@@ -1,0 +1,5 @@
+id("colosseum_skybox")
+level("level5.phd", hash=0x3a3751315a95c8c2)
+
+append("content.wad2", slot=184, as=skybox)
+include("floor_edits.txt")

@@ -1,0 +1,5 @@
+id("binoculars")
+
+append("content.wad2", slot=431, as=binoculars_option)
+append("content.wad2", slot=432, as=binocular_gfx)
+include("mesh_edits.txt")

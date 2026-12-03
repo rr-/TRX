@@ -1,0 +1,5 @@
+id("misc_sprites")
+
+sprite_sequence("content.wad2", slot=159, as=blood_pink)
+sprite_sequence("content.wad2", slot=250, as=snowflake)
+sprite_sequence("content.wad2", slot=257, as=shadow)

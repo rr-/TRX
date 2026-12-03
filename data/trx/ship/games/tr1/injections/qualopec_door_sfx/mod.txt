@@ -1,0 +1,9 @@
+id("qualopec_door_sfx")
+level("level3b.phd", hash=0xbb9f2772f57e6210)
+
+anim_sound_fx(frame_num=64, effect_num=82)
+anim_sound_fx(frame_num=64, effect_num=82)
+anim_sound_fx(frame_num=64, effect_num=82)
+anim_cmd_edit(type_id=57, anim_index=3, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=58, anim_index=3, raw_count=3, total_count=1)
+anim_cmd_edit(type_id=59, anim_index=3, raw_count=3, total_count=1)

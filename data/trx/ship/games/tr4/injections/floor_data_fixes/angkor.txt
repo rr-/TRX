@@ -1,0 +1,3 @@
+floor_edit(room_index=64, x=1, z=2, fixes=[portal_overwrite(wall=-1, sky=-1, pit=69)])
+vis_portal_edit(base_room=60, link_room=64, portal_index=2, vertex_changes=[[0, 0, -1024], [0, 0, 0], [0, 0, 0], [0, 0, -1024]])
+vis_portal_edit(base_room=64, link_room=60, portal_index=2, vertex_changes=[[0, 0, -1024], [0, 0, -1024], [0, 0, 0], [0, 0, 0]])

@@ -1,0 +1,3 @@
+id("seaweed_collision")
+level("living.tr2", hash=0x173f9ece0a95412c)
+object_3d_edit(type_id=16, collidable=0, visible=1, coll_box=[0, 0, 0, 0, 0, 0], vis_box=[-515, 507, 0, 763, -516, 506])

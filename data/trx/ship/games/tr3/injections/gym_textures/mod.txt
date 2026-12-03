@@ -1,0 +1,13 @@
+id("gym_textures")
+when(visuals.fix_texture_issues)
+level("house.tr2", hash=0xc20f6a4e5fc8f49b)
+
+append("content.wad2", slot=138, as=door_8)
+append("content.wad2", slot=360, as=winston)
+static("content.wad2", slot=15)
+floor_edit(room_index=20, x=1, z=7, fixes=[sector_overwrite(fd_index=0, box_index=214, room_below=-1, floor=-512, room_above=40, ceiling=-4096)])
+floor_edit(room_index=20, x=1, z=7, fixes=[insert(data=[32770, 511])])
+include("mesh_edits.txt")
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("frames.txt")

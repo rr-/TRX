@@ -1,0 +1,3 @@
+id("henchman_jeep")
+level("train.tr4", hash=0x736b64324dd0b97c)
+obj_type_edit(base_type=34, target_type=542)

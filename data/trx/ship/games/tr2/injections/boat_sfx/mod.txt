@@ -1,0 +1,4 @@
+id("boat_sfx")
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+
+sample("samples/0000.wav", id=282, volume=26213, chance=0, pitch=0, range=10, characteristics=4)

@@ -1,0 +1,3 @@
+item_pos_edit(index=52, angle=16384, x=61952, y=4992, z=83456, room=58)
+item_pos_edit(index=71, angle=16384, x=49664, y=-9984, z=90624, room=68)
+item_pos_edit(index=80, angle=-16384, x=76288, y=-6912, z=52736, room=89)

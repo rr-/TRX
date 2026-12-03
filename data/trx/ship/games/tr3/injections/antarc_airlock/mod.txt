@@ -1,0 +1,8 @@
+id("antarc_airlock")
+level("antarc.tr2", hash=0x23b5daf2799bca65)
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+
+anim_sound_fx(frame_num=1529, effect_num=323)
+anim_sound_fx(frame_num=1565, effect_num=323)
+anim_sound_fx(frame_num=1591, effect_num=323)
+anim_cmd_edit(type_id=13, anim_index=9, raw_count=9, total_count=3)

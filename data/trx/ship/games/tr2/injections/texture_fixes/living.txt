@@ -1,0 +1,130 @@
+mesh_edit(model_id=133, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])], face_effects=[])
+mesh_edit(model_id=120, mesh_index=0, centre=[0, 0, 0], coll_radius=0, face_edits=[], vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])], face_effects=[])
+
+move_vertex(room_index=70, face_type=0, vertex_index=108, dx=0, dy=256, dz=0, shade_change=0)
+move_vertex(room_index=70, face_type=0, vertex_index=110, dx=0, dy=256, dz=0, shade_change=0)
+reface(room_index=43, face_type=0, target_index=58, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=62, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=66, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=82, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=84, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=86, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=103, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=105, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=107, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=124, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=126, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=128, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=142, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=144, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=159, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=161, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=163, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=177, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=179, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=43, face_type=0, target_index=181, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=0, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=1, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=2, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=3, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=4, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=5, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=6, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=7, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=8, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=9, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=10, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=11, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=12, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=13, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=14, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=15, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=16, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=21, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=22, source_room=42, source_face_type=0, source_index=1)
+reface(room_index=44, face_type=0, target_index=23, source_room=42, source_face_type=0, source_index=1)
+
+frame_replace(model_id=103, anims=[
+    anim(anim_id=0, frames=[
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152
+    ]),
+    anim(anim_id=1, frames=[
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023
+    ]),
+    anim(anim_id=2, frames=[
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023
+    ]),
+    anim(anim_id=3, frames=[
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012,
+        467, 512, 1, 64969, 495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969,
+        495, 49152, 7, 65023, 65477, 61, 64926, 65012, 467, 512, 1, 64969, 495, 49152, 7, 65023,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0,
+        65477, 61, 64926, 65012, 461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012,
+        461, 512, 1, 64969, 495, 49152, 49152, 0, 65477, 61, 64926, 65012, 461, 512, 1, 64969,
+        495, 49152, 49152, 0
+    ])
+])

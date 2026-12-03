@@ -1,0 +1,3 @@
+id("luds_diver_animation")
+
+append("content.wad2", slot=119, as=propeller_2)

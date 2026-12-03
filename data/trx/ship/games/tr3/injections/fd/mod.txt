@@ -1,0 +1,17 @@
+id("fd")
+title("Floor data")
+
+level("sewer.tr2", hash=0x8705b73a912e01a4)
+include("aldwych.txt")
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+include("coastal.txt")
+
+level("scotland.tr2", hash=0xaa5a63ba6adabc80)
+include("scotland.txt")
+
+level("city.tr2", hash=0x0774c80c12e4414d)
+include("tinnos.txt")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("undersea.txt")

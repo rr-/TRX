@@ -1,0 +1,1 @@
+camera_edit(index=7, x=53760, y=-7296, z=28160, room=3, flag=0)

@@ -1,0 +1,4 @@
+id("font")
+
+sprite_sequence("content.wad2", slot=500, as=alphabet)
+sprite_sequence("content.wad2", slot=501, as=alphabet_small)

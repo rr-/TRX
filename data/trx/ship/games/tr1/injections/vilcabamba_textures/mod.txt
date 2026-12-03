@@ -1,0 +1,9 @@
+id("vilcabamba_textures")
+when(visuals.fix_texture_issues)
+level("level2.phd", hash=0xe335bfb80af7eeca)
+
+static("content.wad2", slot=30)
+include("mesh_edits.txt")
+include("texture_edits.txt")
+include("room_edit_meta.txt")
+include("room_edits.txt")

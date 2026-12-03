@@ -1,0 +1,3 @@
+id("door60_frames")
+level("level7b.phd", hash=0x08af84771f50ca9a)
+frame_edit(model_id=60, anim_index=1, packed_yz=0, packed_xy=12)

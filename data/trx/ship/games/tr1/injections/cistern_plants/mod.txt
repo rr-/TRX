@@ -1,0 +1,4 @@
+id("cistern_plants")
+unless(visuals.fix_animated_sprites)
+
+sprite_sequence("content.wad2", slot=0, kind=static2d)

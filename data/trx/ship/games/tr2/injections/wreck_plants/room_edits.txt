@@ -1,0 +1,8 @@
+add_vertex(room_index=41, face_type=0, x=7553, y=5029, z=5451, lighting=4096)
+add_sprite(room_index=41, face_type=0, id=0, vertex=382, frame=1)
+add_vertex(room_index=41, face_type=0, x=8539, y=5037, z=4743, lighting=4096)
+add_sprite(room_index=41, face_type=0, id=0, vertex=383, frame=0)
+add_vertex(room_index=41, face_type=0, x=7777, y=4786, z=3787, lighting=4096)
+add_sprite(room_index=41, face_type=0, id=0, vertex=384, frame=3)
+add_vertex(room_index=41, face_type=0, x=7531, y=4691, z=3405, lighting=4096)
+add_sprite(room_index=41, face_type=0, id=0, vertex=385, frame=3)

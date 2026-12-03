@@ -1,0 +1,2 @@
+floor_edit(room_index=25, x=5, z=1, fixes=[music_one_shot()])
+floor_edit(room_index=25, x=3, z=1, fixes=[trig_param(action_type=8, old_param=17, new_param=5)])

@@ -1,0 +1,8 @@
+id("sprite_alignment")
+sprite_edit(id=84, left=-144, top=-84, right=144, bottom=28)
+sprite_edit(id=85, left=-240, top=-96, right=240, bottom=0)
+sprite_edit(id=86, left=-152, top=-130, right=152, bottom=14)
+sprite_edit(id=87, left=-128, top=-88, right=128, bottom=24)
+sprite_edit(id=89, left=-136, top=-96, right=136, bottom=0)
+sprite_edit(id=90, left=-120, top=-104, right=120, bottom=8)
+sprite_edit(id=93, left=-88, top=-88, right=88, bottom=22)

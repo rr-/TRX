@@ -1,0 +1,5 @@
+id("controls_models")
+
+append("content.wad2", slot=1, as=controls_option_saturn)
+append("content.wad2", slot=2, as=controls_option_keys)
+append("content.wad2", slot=3, as=controls_option_ps1)

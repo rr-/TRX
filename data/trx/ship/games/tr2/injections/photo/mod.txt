@@ -1,0 +1,7 @@
+id("photo")
+level("cut1.tr2", hash=0xb49e25efab2f6af4)
+level("cut2.tr2", hash=0xb595d0db8a4c7b1f)
+level("cut3.tr2", hash=0xc5e5cff952a6d539)
+level("cut4.tr2", hash=0xf61ffbc4fcd735c9)
+
+sample("samples/0000.wav", id=menu_lara_home, volume=29490, chance=0, pitch=0, range=10, characteristics=4)

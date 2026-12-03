@@ -1,0 +1,4 @@
+floor_edit(room_index=1, x=9, z=12, fixes=[trig_delete()])
+floor_edit(room_index=32, x=1, z=3, fixes=[trig_delete()])
+floor_edit(room_index=61, x=1, z=4, fixes=[trig_delete()])
+floor_edit(room_index=62, x=1, z=2, fixes=[trig_delete()])

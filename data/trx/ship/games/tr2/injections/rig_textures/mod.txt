@@ -1,0 +1,13 @@
+id("rig_textures")
+when(visuals.fix_texture_issues)
+level("rig.tr2", hash=0xc95c9398df45ac65)
+
+append("content.wad2", slot=72, as=smashable_1)
+append("content.wad2", slot=76, as=propeller_1)
+floor_edit(room_index=11, x=2, z=16, fixes=[sector_overwrite(fd_index=0, box_index=55, room_below=-1, floor=-1536, room_above=-1, ceiling=-2560), insert(data=[32771, 768])])
+item_pos_edit(index=79, angle=0, x=34304, y=-5120, z=52736, room=51)
+include("mesh_edits.txt")
+texture_edit(page=1, x=0, y=128, width=64, height=64, pixels="textures/overwrite_0000.png")
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("frames.txt")

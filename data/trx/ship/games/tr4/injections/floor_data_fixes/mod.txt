@@ -1,0 +1,28 @@
+id("floor_data_fixes")
+title("Floor data fixes")
+option(gameplay.fix_floor_data_issues, type=bool, default=true, tab=gameplay_fixes, before=visuals.fix_texture_issues)
+when(gameplay.fix_floor_data_issues)
+
+level("angkor1.tr4", hash=0x9054633dd5986d94)
+include("angkor.txt")
+
+level("settomb2.tr4", hash=0x7078394c30157ccc)
+include("burial.txt")
+
+level("semer2.tr4", hash=0xda06b33a023d3fc5)
+include("guardian.txt")
+
+level("karnak1.tr4", hash=0x201fed33fa15e372)
+include("karnak.txt")
+
+level("lake.tr4", hash=0xa0c6a72a7c9fcdbd)
+include("lake.txt")
+
+level("ang_race.tr4", hash=0xde99a7ace4f651bc)
+include("race.txt")
+
+level("settomb1.tr4", hash=0xe371c83596c87295)
+include("seth.txt")
+
+level("jeepchas.tr4", hash=0x411bf9e9b3b1ae9a)
+include("valley.txt")

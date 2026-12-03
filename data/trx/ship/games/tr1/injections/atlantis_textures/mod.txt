@@ -1,0 +1,13 @@
+id("atlantis_textures")
+when(visuals.fix_texture_issues)
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+
+static("content.wad2", slot=17)
+static("content.wad2", slot=18)
+item_pos_edit(index=69, angle=-16384, x=64064, y=-15616, z=45568, room=48)
+include("mesh_edits.txt")
+texture_edit(page=6, x=144, y=0, width=1, height=96, pixels="textures/overwrite_0000.png")
+texture_edit(page=5, x=128, y=0, width=1, height=96, pixels="textures/overwrite_0001.png")
+include("room_edit_meta.txt")
+include("room_edits.txt")
+include("frames.txt")

@@ -1,0 +1,7 @@
+id("photo")
+level("cut1.phd", hash=0x4119d35ff34482c6)
+level("cut2.phd", hash=0xc978fdca141274ea)
+level("cut3.phd", hash=0x435759a68fafde3a)
+level("cut4.phd", hash=0xcdea45d25a8213f3)
+
+sample("samples/0000.wav", id=menu_lara_home, volume=32767, chance=0, pitch=0, range=10, characteristics=5)

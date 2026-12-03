@@ -1,0 +1,6 @@
+floor_edit(room_index=96, x=6, z=15, fixes=[insert(data=[34820, 15872, 32806])])
+floor_edit(room_index=96, x=7, z=15, fixes=[insert(data=[34820, 15872, 32806])])
+floor_edit(room_index=96, x=8, z=15, fixes=[insert(data=[34820, 15872, 32807])])
+floor_edit(room_index=96, x=9, z=15, fixes=[insert(data=[34820, 15872, 32807])])
+floor_edit(room_index=96, x=10, z=14, fixes=[insert(data=[33540, 15872, 37, 39, 32806])])
+floor_edit(room_index=143, x=5, z=15, fixes=[insert(data=[3, 512, 32772, 768, 41012])])

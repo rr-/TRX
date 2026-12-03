@@ -1,0 +1,10 @@
+id("pipeman_sfx")
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+level("triboss.tr2", hash=0x4328263e1895b6b4)
+
+anim_deactivate()
+anim_sound_fx(frame_num=392, effect_num=244)
+anim_sound_fx(frame_num=409, effect_num=244)
+anim_sound_fx(frame_num=428, effect_num=244)
+anim_sound_fx(frame_num=393, effect_num=246)
+anim_cmd_edit(type_id=21, anim_index=20, raw_count=13, total_count=5)

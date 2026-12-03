@@ -1,0 +1,20 @@
+frame_replace(model_id=244, anims=[
+    anim(anim_id=0, frames=[
+        65467, 85, 65437, 99, 65487, 49, 1, 0, 65523, 49251
+    ])
+])
+frame_replace(model_id=245, anims=[
+    anim(anim_id=0, frames=[
+        65520, 16, 65413, 137, 65525, 11, 2, 9, 0, 49664
+    ])
+])
+frame_replace(model_id=246, anims=[
+    anim(anim_id=0, frames=[
+        65488, 48, 65472, 141, 65488, 48, 0, 65523, 0, 49152
+    ])
+])
+frame_replace(model_id=247, anims=[
+    anim(anim_id=0, frames=[
+        65470, 71, 65443, 142, 65529, 8, 0, 13, 0, 49152
+    ])
+])

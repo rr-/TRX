@@ -1,0 +1,8 @@
+floor_edit(room_index=1, x=9, z=0, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=9, z=2, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=10, z=0, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=11, z=0, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=12, z=0, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=13, z=0, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=13, z=1, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])
+floor_edit(room_index=1, x=13, z=2, fixes=[portal_overwrite(wall=-1, sky=-1, pit=-1)])

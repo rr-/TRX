@@ -15,15 +15,15 @@
     ],
 
     "injections": [
-        "font.bin",
-        "lara_outfits.bin",
-        "lara_animations.bin",
-        "sparks_gfx.bin",
-        "shadow_sprite.bin",
-        "pickup_aid.bin",
-        "inventory_models.bin",
-        "controls_models.bin",
-        "shell_casings.bin",
+        "font",
+        "lara_outfits",
+        "lara_animations",
+        "sparks_gfx",
+        "shadow_sprite",
+        "pickup_aid",
+        "inventory_models",
+        "controls_models",
+        "shell_casings",
     ],
 
     "title": {
@@ -38,7 +38,6 @@
             {"type": "exit_to_title"},
         ],
         "injections": [
-            "title_textures.bin",
         ],
     },
 
@@ -61,8 +60,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "angkor_fd.bin",
-                "angkor_textures.bin",
             ],
         },
 
@@ -82,8 +79,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "race_textures.bin",
-                "race_fd.bin",
             ],
             "unobtainable_kills": 3,
         },
@@ -103,8 +98,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "seth_fd.bin",
-                "seth_textures.bin",
             ],
         },
 
@@ -124,9 +117,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "burial_animating_bounds.bin",
-                "burial_fd.bin",
-                "burial_textures.bin",
             ],
             "unobtainable_kills": 7,
         },
@@ -148,9 +138,7 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "guide_gun.bin",
-                "valley_fd.bin",
-                "valley_textures.bin",
+                "guide_gun",
             ],
         },
 
@@ -174,7 +162,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "kv5_textures.bin",
             ],
             "unobtainable_kills": 1,
         },
@@ -191,8 +178,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "karnak_fd.bin",
-                "karnak_textures.bin",
             ],
         },
 
@@ -208,8 +193,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "hypostyle_jeep.bin",
-                "hypostyle_textures.bin",
             ],
             "unobtainable_kills": 1,
         },
@@ -229,7 +212,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "lake_fd.bin",
             ],
         },
 
@@ -257,8 +239,7 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "semerkhet_bolt.bin",
-                "semerkhet_textures.bin",
+                "semerkhet_bolt",
             ],
             "unobtainable_kills": 8,
             "unobtainable_pickups": 5,
@@ -277,9 +258,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "guardian_animating_bounds.bin",
-                "guardian_fd.bin",
-                "guardian_textures.bin",
             ],
             "unobtainable_pickups": 2,
         },
@@ -305,7 +283,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "henchman_jeep.bin",
             ],
             "unobtainable_kills": 4,
         },
@@ -330,7 +307,6 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "alexandria_textures.bin",
             ],
         },
 
@@ -583,7 +559,7 @@
                 {"type": "level_complete"},
             ],
             "injections": [
-                "mastabas_torch.bin",
+                "mastabas_torch",
             ],
         },
 

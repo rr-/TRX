@@ -1,0 +1,5 @@
+reface(room_index=31, face_type=0, target_index=5, source_room=6, source_face_type=0, source_index=170)
+reface(room_index=42, face_type=0, target_index=103, source_room=42, source_face_type=0, source_index=37)
+reface(room_index=126, face_type=0, target_index=12, source_room=3, source_face_type=0, source_index=67)
+rotate_face(room_index=22, face_type=0, target_index=16, rotations=3)
+rotate_face(room_index=69, face_type=0, target_index=15, rotations=3)

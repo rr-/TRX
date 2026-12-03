@@ -1,0 +1,6 @@
+floor_edit(room_index=13, x=13, z=8, fixes=[trig_item(type=83, room=13, x=51712, y=-28160, z=48128, angle=0, intensity=-1, flags=0, name="t:83_r:13_x:51712_y:-28160_z:48128")])
+floor_edit(room_index=5, x=9, z=16, fixes=[trig_item(type=83, room=5, x=45568, y=-6912, z=54784, angle=0, intensity=-1, flags=0, name="t:83_r:5_x:45568_y:-6912_z:54784")])
+floor_edit(room_index=7, x=5, z=3, fixes=[trig_item(type=83, room=7, x=36352, y=-7296, z=47616, angle=0, intensity=-1, flags=0, name="t:83_r:7_x:36352_y:-7296_z:47616")])
+floor_edit(room_index=23, x=2, z=6, fixes=[trig_item(type=83, room=23, x=25088, y=-16896, z=56832, angle=0, intensity=-1, flags=0, name="t:83_r:23_x:25088_y:-16896_z:56832")])
+floor_edit(room_index=29, x=4, z=1, fixes=[trig_item(type=83, room=29, x=42496, y=-20224, z=62976, angle=0, intensity=-1, flags=0, name="t:83_r:29_x:42496_y:-20224_z:62976")])
+floor_edit(room_index=13, x=1, z=13, fixes=[trig_item(type=83, room=13, x=39424, y=-27136, z=53760, angle=0, intensity=-1, flags=0, name="t:83_r:13_x:39424_y:-27136_z:53760")])

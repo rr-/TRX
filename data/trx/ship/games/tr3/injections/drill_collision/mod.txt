@@ -1,0 +1,3 @@
+id("drill_collision")
+level("mines.tr2", hash=0xf6bd6fd176243788)
+object_3d_edit(type_id=34, collidable=1, visible=1, coll_box=[3, 4, 3, 4, 3, 4], vis_box=[-256, 256, -768, -256, -513, -420])
