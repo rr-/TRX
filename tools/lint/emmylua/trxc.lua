@@ -106,6 +106,7 @@ trxc = {}
 ---@field is_overridden fun(key: string): boolean
 ---@field labels fun(key: string): { value: string, label: string, enabled: boolean }[]
 ---@field list fun(): table<string, any>
+---@field mod_rows fun(): trx.config.DeclaredRow[]
 ---@field off_change fun(id: integer): boolean
 ---@field on_any_change fun(fn: fun())
 ---@field on_change fun(key: string, fn: fun(value: any)): integer

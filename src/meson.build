@@ -180,6 +180,23 @@ trx_lua_embed = custom_target(
   ],
 )
 
+inject2_source_stamp = custom_target(
+  'inject2_source_stamp',
+  input: files(
+    'trx/game/inject2/compile.c',
+    'trx/game/inject2/manifest.c',
+    'trx/game/inject2/wad2.c',
+  ),
+  output: ['inject2_source_stamp.c'],
+  command: [
+    python3,
+    meson.project_source_root() + '/../tools/inject2/source_stamp.py',
+    '--output',
+    '@OUTPUT0@',
+    '@INPUT@',
+  ],
+)
+
 prefix_map = fs.relative_to(meson.current_source_dir() / 'trx', meson.global_build_root())
 common_build_opts = [
   '-Wshadow',
@@ -445,9 +462,17 @@ common_sources = [
   'trx/game/inject/editors/textures.c',
   'trx/game/inject/testers/items.c',
   'trx/game/inject/testers/rooms.c',
+  'trx/game/inject/testers/structure_hash.c',
   'trx/game/inject/testers/textures.c',
   'trx/game/inject/testers/version.c',
   'trx/game/inject/utils.c',
+  'trx/game/inject2/compile.c',
+  'trx/game/inject2/layout_gen.c',
+  'trx/game/inject2/manifest.c',
+  'trx/game/inject2/mods.c',
+  'trx/game/inject2/pack.c',
+  'trx/game/inject2/wad2.c',
+  'trx/game/inject2/zip.c',
   'trx/game/input/backends/controller.c',
   'trx/game/input/backends/internal.c',
   'trx/game/input/backends/keyboard.c',
@@ -521,6 +546,7 @@ common_sources = [
   'trx/game/level/cache.c',
   'trx/game/level/common.c',
   'trx/game/level/context.c',
+  'trx/game/level/dump.c',
   'trx/game/level/finalize/animations.c',
   'trx/game/level/finalize/gameplay_objects.c',
   'trx/game/level/finalize/render_assets.c',
@@ -530,6 +556,7 @@ common_sources = [
   'trx/game/level/format/format_tr3.c',
   'trx/game/level/format/format_tr4.c',
   'trx/game/level/format/pipeline.c',
+  'trx/game/level/identity.c',
   'trx/game/level/pipeline.c',
   'trx/game/level/sections/anims.c',
   'trx/game/level/sections/audio.c',
@@ -1108,7 +1135,12 @@ if host_machine.system() == 'windows'
   ]
 endif
 
-trx_sources = common_sources + [trx_init, trx_resources, trx_lua_embed]
+trx_sources = common_sources + [
+  trx_init,
+  trx_resources,
+  trx_lua_embed,
+  inject2_source_stamp,
+]
 
 executable(
   'TRX',

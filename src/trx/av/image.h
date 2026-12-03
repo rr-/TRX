@@ -30,6 +30,10 @@ IMAGE *Image_Create(int width, int height);
 // reader cannot decode. Caller frees it with Image_Free().
 RESULT Image_CreateFromFile(const char *path, IMAGE **out_image);
 
+// Decodes an image held in memory. The data must stay valid during the call.
+RESULT Image_CreateFromMemory(
+    const uint8_t *data, size_t size, IMAGE **out_image);
+
 // As Image_CreateFromFile, but scales the image to the given size during the
 // read.
 RESULT Image_CreateFromFileInto(

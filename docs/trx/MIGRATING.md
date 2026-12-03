@@ -46,6 +46,14 @@ order: 3
    - `trx.catalog.samples.rib_moving` → `trx.catalog.samples.electric_arcing_loop`
    - `trx.catalog.samples.rib_idle` → nothing
 
+6. **Standalone `.bin` injection files do not load**
+   TRX does not read a `.bin` injection file that sits beside a gameflow any
+   more. A level that lists one logs an error that names the file, and the
+   file does not apply. Make a mod folder with a `mod.txt` for the content of
+   the file, and list the id of the mod in `injections`. Injections that
+   Tomb Editor embeds in a compiled level file still load. See
+   [Injections and mods](INJECTIONS.md).
+
 ### Version 1.11 to 1.12
 
 1. **`display_time` no longer counts the fades**
@@ -920,7 +928,7 @@ themselves.
 1. **Update TR2 detonator box**
    Dynamic light output when using the detonator is no longer hard-coded and now
    uses animation commands. The updated OG asset is available to download 
-   [here](INJECTIONS.md#builder-workflow-keep-the-codebincode-or-bake-into-your-wad).
+   [here](INJECTIONS.md#builder-workflow-keep-the-mod-or-bake-into-your-wad).
 
 ### Version 1.3 to 1.4
 

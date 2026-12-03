@@ -1,6 +1,7 @@
 #include <trx/game/inject/common.h>
 
 #include <trx/config.h>
+#include <trx/config/registry.h>
 #include <trx/core/benchmark.h>
 #include <trx/core/file.h>
 #include <trx/core/memory.h>
@@ -10,6 +11,8 @@
 #include <trx/core/vector.h>
 #include <trx/debug.h>
 #include <trx/game/catalog/manager.h>
+#include <trx/game/inject2/mods.h>
+#include <trx/game/inject2/pack.h>
 #include <trx/game/items.h>
 #include <trx/game/level.h>
 #include <trx/game/paths.h>
@@ -17,7 +20,6 @@
 #include <trx/game/savegame.h>
 #include <trx/version.h>
 
-#include <SDL2/SDL_mutex.h>
 #include <string.h>
 #include <zlib.h>
 
@@ -29,16 +31,12 @@ typedef struct {
     const char *path;
 } M_LOAD_JOB;
 
-// Holds one injection file's decompressed payload, keyed by path.
+// Where a mod that a level section names loads among the injections.
 typedef struct {
-    char *path;
-    char *payload;
-    int32_t size;
-    INJECTION_VERSION version;
-    INJECTION_FILE_TYPE type;
-    bool trxi;
-    bool used;
-} M_PAYLOAD_ENTRY;
+    int32_t slot;
+    bool emitted;
+    bool visiting;
+} M_MOD_PLACE;
 
 static bool (*m_Testers[ITT_NUMBER_OF])(
     const INJECTION_CONTEXT *, const INJECTION *injection) = {};
@@ -60,11 +58,17 @@ static VECTOR *m_RoomMeta = nullptr;
 static LEVEL_CONTEXT_INFO m_CachedInfo = {};
 static uint16_t *m_PaletteMap = nullptr;
 
-// Caches decompressed payloads for the current level. Unused entries are
-// dropped after each load.
-static VECTOR *m_PayloadCache = nullptr;
-static SDL_mutex *m_PayloadCacheMutex = nullptr;
 static size_t m_PaletteMapSize = 0;
+
+// Returns the value of a boolean option that mods declare. A game whose mods
+// do not declare it has no setting for it, and the fallback holds.
+static bool M_IsOptionOn(const char *const name, const bool fallback)
+{
+    const CONFIG_OPTION *const option = Config_FindOption(name);
+    return option != nullptr && option->value.type == TVT_BOOL
+        ? option->value.as_bool
+        : fallback;
+}
 
 static bool M_IsRelevant(
     const INJECTION_CONTEXT *const ctx, const INJECTION_FILE_TYPE type)
@@ -92,10 +96,10 @@ static bool M_IsRelevant(
         return true;
 
     case IFT_FLOOR_DATA:
-        return g_Config.gameplay.fix_floor_data_issues;
+        return M_IsOptionOn("gameplay.fix_floor_data_issues", true);
 
     case IFT_ITEM_POSITION:
-        return g_Config.visuals.fix_item_rots;
+        return M_IsOptionOn("visuals.fix_item_rots", true);
 
     case IFT_TEXTURE_FIX:
         return g_Config.visuals.fix_texture_issues;
@@ -107,15 +111,10 @@ static bool M_IsRelevant(
         return g_Config.audio.enable_ps1_sfx;
 
     case IFT_PS1_ENEMY: {
-        if (!g_Config.gameplay.restore_ps1_enemies) {
+        if (!M_IsOptionOn("gameplay.restore_ps1_enemies", false)) {
             return false;
         }
-        const SAVEGAME_INFO *const info =
-            SG_Manager_GetSavegameInfo(SG_Manager_GetBoundSlot());
-        if (info != nullptr && (info->initial_version == SG_VERSION_LEGACY)) {
-            return false;
-        }
-        return true;
+        return !SG_Manager_IsBoundSlotLegacy();
     }
 
     default:
@@ -342,111 +341,9 @@ static void M_InitialiseBlock(
     File_Skip(file, data_size);
 }
 
-// Returns the cached entry for a path, or nullptr if there is none. The caller
-// must hold the cache lock.
-static M_PAYLOAD_ENTRY *M_GetCachedPayload(const char *const path)
+static void M_ReadFile(INJECTION *const injection, TRX_FILE *const file)
 {
-    if (m_PayloadCache == nullptr || path == nullptr) {
-        return nullptr;
-    }
-    for (int32_t i = 0; i < m_PayloadCache->count; i++) {
-        M_PAYLOAD_ENTRY *const entry = Vector_Get(m_PayloadCache, i);
-        if (strcmp(entry->path, path) == 0) {
-            return entry;
-        }
-    }
-    return nullptr;
-}
-
-static void M_StorePayload(
-    const char *const path, const char *const payload, const int32_t size,
-    const INJECTION_VERSION version, const INJECTION_FILE_TYPE type,
-    const bool trxi)
-{
-    if (path == nullptr) {
-        return;
-    }
-    SDL_LockMutex(m_PayloadCacheMutex);
-    if (M_GetCachedPayload(path) == nullptr) {
-        if (m_PayloadCache == nullptr) {
-            m_PayloadCache = Vector_Create(sizeof(M_PAYLOAD_ENTRY));
-        }
-        const M_PAYLOAD_ENTRY entry = {
-            .path = Memory_DupStr(path),
-            .payload = Memory_Dup(payload, size),
-            .size = size,
-            .version = version,
-            .type = type,
-            .trxi = trxi,
-            .used = true,
-        };
-        Vector_Add(m_PayloadCache, &entry);
-    }
-    SDL_UnlockMutex(m_PayloadCacheMutex);
-}
-
-// Sets up an injection from the cache and reports whether it was found.
-static bool M_LoadFromCache(
-    INJECTION *const injection, const char *const file_name)
-{
-    SDL_LockMutex(m_PayloadCacheMutex);
-    M_PAYLOAD_ENTRY *const entry = M_GetCachedPayload(file_name);
-    if (entry == nullptr) {
-        SDL_UnlockMutex(m_PayloadCacheMutex);
-        return false;
-    }
-    entry->used = true;
-    injection->path = Memory_DupStr(file_name);
-    injection->version = entry->version;
-    injection->type = entry->type;
-    injection->trxi = entry->trxi;
-    injection->relevant = M_IsRelevant(&m_Context, entry->type);
-    if (injection->relevant) {
-        injection->fp = File_OpenBuffer(entry->payload, entry->size);
-        File_SetSoftFailure(injection->fp, true);
-    }
-    SDL_UnlockMutex(m_PayloadCacheMutex);
-    return true;
-}
-
-// Drops entries unused by this load, keeping only the current level's data.
-static void M_PrunePayloadCache(void)
-{
-    if (m_PayloadCache == nullptr) {
-        return;
-    }
-    for (int32_t i = m_PayloadCache->count - 1; i >= 0; i--) {
-        M_PAYLOAD_ENTRY *const entry = Vector_Get(m_PayloadCache, i);
-        if (entry->used) {
-            entry->used = false;
-            continue;
-        }
-        Memory_FreePointer(&entry->path);
-        Memory_FreePointer(&entry->payload);
-        Vector_RemoveAt(m_PayloadCache, i);
-    }
-}
-
-static void M_FreePayloadCache(void)
-{
-    if (m_PayloadCache == nullptr) {
-        return;
-    }
-    for (int32_t i = 0; i < m_PayloadCache->count; i++) {
-        M_PAYLOAD_ENTRY *const entry = Vector_Get(m_PayloadCache, i);
-        Memory_FreePointer(&entry->path);
-        Memory_FreePointer(&entry->payload);
-    }
-    Vector_Free(m_PayloadCache);
-    m_PayloadCache = nullptr;
-}
-
-static void M_ReadFile(
-    INJECTION *const injection, TRX_FILE *const file,
-    const char *const file_name)
-{
-    const char *const inj_name =
-        file_name == nullptr ? M_VIRTUAL_NAME : file_name;
+    const char *const inj_name = M_VIRTUAL_NAME;
     char *payload = nullptr;
     injection->path = Memory_DupStr(inj_name);
     File_SetSoftFailure(file, true);
@@ -508,9 +405,6 @@ static void M_ReadFile(
         goto cleanup;
     }
 
-    M_StorePayload(
-        file_name, payload, uncompressed_size, injection->version,
-        injection->type, injection->trxi);
     injection->fp = File_OpenBuffer(payload, uncompressed_size);
     File_SetSoftFailure(injection->fp, true);
     if (m_Context.mode != INJECTION_MODE_STATS) {
@@ -556,21 +450,42 @@ static void M_InitialiseInjection(INJECTION *const injection)
     File_Seek(injection->fp, 0, FILE_SEEK_SET);
 }
 
+// Sets up an injection from a mod in the pack and reports whether the path
+// names one.
+static bool M_LoadFromPack(
+    INJECTION *const injection, const char *const file_name)
+{
+    const INJECT2_ENTRY *const entry = Inject2_Pack_Find(file_name);
+    if (entry == nullptr) {
+        return false;
+    }
+    injection->path = Memory_DupStr(file_name);
+    injection->version = INJ_CURRENT_VERSION;
+    injection->type = entry->file_type;
+    injection->trxi = true;
+    injection->relevant = M_IsRelevant(&m_Context, entry->file_type)
+        && (entry->when == nullptr || Inject2_Mods_IsGateOpen(entry->when));
+    if (injection->relevant) {
+        injection->fp = File_OpenBuffer((const char *)entry->data, entry->size);
+        File_SetSoftFailure(injection->fp, true);
+    }
+    return true;
+}
+
 static void M_LoadFromFile(
     INJECTION *const injection, const char *const file_name)
 {
-    if (M_LoadFromCache(injection, file_name)) {
+    if (M_LoadFromPack(injection, file_name)) {
         return;
     }
-
-    TRX_FILE *file = nullptr;
-    if (!SHOULD(
-            File_OpenPathInMemory(file_name, &file),
-            "the injection is left out")) {
-        return;
+    if (file_name == nullptr) {
+        LOG_ERROR("an injection that the level lists was not found");
+    } else {
+        LOG_ERROR(
+            "%s is a standalone injection file, which TRX does not read. Put "
+            "its content in a mod folder with a mod.txt instead.",
+            file_name);
     }
-
-    M_ReadFile(injection, file, file_name);
 }
 
 static void M_LoadInjectionJob(void *const user_data)
@@ -629,25 +544,153 @@ static void M_ClearDeclared(void)
     m_DeclaredPaths = nullptr;
 }
 
-// Return the path of an injection loaded by a level.
-static const char *M_GetInjectionPath(
+// Return the unresolved path of an injection that the gameflow or a script
+// lists for the level: the ones listed for all levels, then the ones listed
+// for the level, then the ones scripts declare.
+static const char *M_GetListedPath(
     const GF_LEVEL *const level, const int32_t idx)
 {
-    if (idx < level->injections.count) {
+    const int32_t inherited = level->injections.inherited;
+    if (idx < inherited) {
         return level->injections.data_paths[idx];
     }
-    return Inject_GetDeclaredPath(idx - level->injections.count);
+    return idx < level->injections.count
+        ? level->injections.data_paths[idx]
+        : Inject_GetDeclaredPath(idx - level->injections.count);
+}
+
+// Return the length of the id that a mod path names: the path without its
+// prefix and without the level file of a payload for one level.
+static size_t M_GetModIdLength(const char *const path)
+{
+    const char *const at = strchr(path, '@');
+    return at != nullptr ? (size_t)(at - path) : strlen(path);
+}
+
+// Return whether the path belongs to the mod with the id.
+static bool M_IsPathOfMod(const char *const path, const char *const id)
+{
+    const size_t prefix = strlen(INJECT2_PATH_PREFIX);
+    if (path == nullptr || strncmp(path, INJECT2_PATH_PREFIX, prefix) != 0) {
+        return false;
+    }
+    const char *const name = path + prefix;
+    return M_GetModIdLength(name) == strlen(id)
+        && strncmp(name, id, strlen(id)) == 0;
+}
+
+// Return the index of the listed injection a mod must follow: the last listed
+// injection that one of the mods it requires makes, or -1.
+static int32_t M_FindAnchor(
+    const VECTOR *const level_mods, M_MOD_PLACE *const places,
+    char *const *const listed, const int32_t listed_count, const int32_t mod)
+{
+    const INJECT2_LEVEL_MOD *const level_mod = Vector_Get(level_mods, mod);
+    if (level_mod->requires == nullptr || places[mod].visiting) {
+        return -1;
+    }
+    places[mod].visiting = true;
+    int32_t anchor = -1;
+    char *const lines = Memory_DupStr(level_mod->requires);
+    for (char *id = strtok(lines, "\n"); id != nullptr;
+         id = strtok(nullptr, "\n")) {
+        for (int32_t i = 0; i < listed_count; i++) {
+            if (M_IsPathOfMod(listed[i], id) && i > anchor) {
+                anchor = i;
+            }
+        }
+        for (int32_t i = 0; i < level_mods->count; i++) {
+            const INJECT2_LEVEL_MOD *const other = Vector_Get(level_mods, i);
+            if (i != mod && M_IsPathOfMod(other->path, id)) {
+                const int32_t other_anchor =
+                    M_FindAnchor(level_mods, places, listed, listed_count, i);
+                anchor = MAX(anchor, other_anchor);
+            }
+        }
+    }
+    Memory_Free(lines);
+    places[mod].visiting = false;
+    return anchor;
+}
+
+// Emit a mod after the mods it requires that load at the same place.
+static void M_EmitMod(
+    const VECTOR *const level_mods, M_MOD_PLACE *const places, char **const out,
+    int32_t *const out_count, const int32_t mod)
+{
+    if (places[mod].emitted) {
+        return;
+    }
+    places[mod].emitted = true;
+    const INJECT2_LEVEL_MOD *const level_mod = Vector_Get(level_mods, mod);
+    if (level_mod->requires != nullptr) {
+        char *const lines = Memory_DupStr(level_mod->requires);
+        for (char *id = strtok(lines, "\n"); id != nullptr;
+             id = strtok(nullptr, "\n")) {
+            for (int32_t i = 0; i < level_mods->count; i++) {
+                const INJECT2_LEVEL_MOD *const other =
+                    Vector_Get(level_mods, i);
+                if (i != mod && M_IsPathOfMod(other->path, id)
+                    && places[i].slot == places[mod].slot) {
+                    M_EmitMod(level_mods, places, out, out_count, i);
+                }
+            }
+        }
+        Memory_Free(lines);
+    }
+    out[(*out_count)++] = Inject2_Pack_Resolve(level_mod->path);
+}
+
+// Return the resolved paths of the injections a level loads, in load order:
+// the ones the gameflow lists for all levels, then the mods whose sections name
+// the level, then the rest that the gameflow lists for the level, then the
+// ones scripts declare. A mod that requires another loads after it, wherever
+// the required mod loads.
+static char **M_GetInjectionPaths(
+    const GF_LEVEL *const level, const VECTOR *const level_mods)
+{
+    const int32_t inherited = level->injections.inherited;
+    const int32_t listed_count =
+        level->injections.count + Inject_GetDeclaredCount();
+    const int32_t mod_count = level_mods != nullptr ? level_mods->count : 0;
+
+    // Resolved here, on one thread: the workers that load them only read the
+    // pack.
+    char **const listed = Memory_Alloc(sizeof(char *) * MAX(listed_count, 1));
+    for (int32_t i = 0; i < listed_count; i++) {
+        listed[i] = Inject2_Pack_Resolve(M_GetListedPath(level, i));
+    }
+
+    M_MOD_PLACE *const places =
+        Memory_Alloc(sizeof(M_MOD_PLACE) * MAX(mod_count, 1));
+    for (int32_t i = 0; i < mod_count; i++) {
+        places[i].slot =
+            MAX(M_FindAnchor(level_mods, places, listed, listed_count, i) + 1,
+                inherited);
+    }
+
+    char **const paths =
+        Memory_Alloc(sizeof(char *) * (listed_count + mod_count));
+    int32_t count = 0;
+    for (int32_t slot = 0; slot <= listed_count; slot++) {
+        for (int32_t i = 0; i < mod_count; i++) {
+            if (places[i].slot == slot) {
+                M_EmitMod(level_mods, places, paths, &count, i);
+            }
+        }
+        if (slot < listed_count) {
+            paths[count++] = listed[slot];
+        }
+    }
+    Memory_Free(places);
+    Memory_Free(listed);
+    return paths;
 }
 
 static void M_Shutdown(void)
 {
     Inject_Cleanup();
     M_ClearDeclared();
-    M_FreePayloadCache();
-    if (m_PayloadCacheMutex != nullptr) {
-        SDL_DestroyMutex(m_PayloadCacheMutex);
-        m_PayloadCacheMutex = nullptr;
-    }
 }
 
 void Inject_RegisterTester(
@@ -692,13 +735,11 @@ void Inject_AddDeclaredInjection(const char *const name, const char *const dir)
         Memory_FreePointer(&beside);
     }
     if (own == nullptr) {
-        const char *const path =
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, name);
-        if (path == nullptr) {
+        own = Inject2_Pack_DeferName(name);
+        if (own == nullptr) {
             LOG_WARNING("no injection named '%s' was found", name);
             return;
         }
-        own = Memory_DupStr(path);
     }
     if (m_DeclaredPaths == nullptr) {
         m_DeclaredPaths = Vector_Create(sizeof(char *));
@@ -729,17 +770,25 @@ void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
 {
     m_Context.mode = mode;
     Inject_CollectDeclarations();
-    m_NumInjections = level->injections.count + Inject_GetDeclaredCount();
+    Inject2_Pack_Init();
+    VECTOR *level_mods = Inject2_Pack_FindLevelMods(level->path);
+    m_NumInjections = level->injections.count + Inject_GetDeclaredCount()
+        + (level_mods != nullptr ? level_mods->count : 0);
     if (m_NumInjections == 0) {
-        M_PrunePayloadCache();
         return;
     }
 
-    if (m_PayloadCacheMutex == nullptr) {
-        m_PayloadCacheMutex = SDL_CreateMutex();
-    }
-
     BENCHMARK benchmark = Benchmark_Start();
+
+    char **const paths = M_GetInjectionPaths(level, level_mods);
+    for (int32_t i = 0; level_mods != nullptr && i < level_mods->count; i++) {
+        INJECT2_LEVEL_MOD *const level_mod = Vector_Get(level_mods, i);
+        Memory_Free(level_mod->path);
+        Memory_Free(level_mod->requires);
+    }
+    if (level_mods != nullptr) {
+        Vector_Free(level_mods);
+    }
 
     m_Injections = Memory_Alloc(sizeof(INJECTION) * m_NumInjections);
     if (m_NumInjections > 1) {
@@ -751,7 +800,7 @@ void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
         for (int32_t i = 0; i < m_NumInjections; i++) {
             jobs[i] = (M_LOAD_JOB) {
                 .injection = &m_Injections[i],
-                .path = M_GetInjectionPath(level, i),
+                .path = paths[i],
             };
             ThreadPool_AddJob(pool, M_LoadInjectionJob, &jobs[i]);
         }
@@ -760,13 +809,16 @@ void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
 
         Memory_Free(jobs);
     } else {
-        M_LoadFromFile(&m_Injections[0], M_GetInjectionPath(level, 0));
+        M_LoadFromFile(&m_Injections[0], paths[0]);
     }
+    for (int32_t i = 0; i < m_NumInjections; i++) {
+        Memory_FreePointer(&paths[i]);
+    }
+    Memory_Free(paths);
 
     for (int32_t i = 0; i < m_NumInjections; i++) {
         M_InitialiseInjection(&m_Injections[i]);
     }
-    M_PrunePayloadCache();
 
     if (m_Context.mode != INJECTION_MODE_STATS) {
         Benchmark_End(&benchmark, nullptr);
@@ -779,7 +831,7 @@ void Inject_AppendInjection(TRX_FILE *const file)
         Memory_Realloc(m_Injections, sizeof(INJECTION) * (m_NumInjections + 1));
     INJECTION *const injection = &m_Injections[m_NumInjections++];
     memset(injection, 0, sizeof(INJECTION));
-    M_ReadFile(injection, file, nullptr);
+    M_ReadFile(injection, file);
     M_InitialiseInjection(injection);
 }
 

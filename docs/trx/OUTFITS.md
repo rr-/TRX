@@ -23,7 +23,7 @@ guide to the data and JSON configuration, and some scenario/workflow examples.
 ## Data setup
 
 The skin system uses the following objects. These are provided in the
-`lara_outfits.bin` injection, and are available to download as a separate WAD
+`lara_outfits` injection, and are available to download as a separate WAD
 (see [injections](INJECTIONS.md#common-steps-for-importing-trx-assets-into-your-wad-wadtool)).
 
 #### `O_LARA_SKIN_SWAP_1`...`O_LARA_SKIN_SWAP_32`
@@ -722,7 +722,7 @@ Deleting one is not the same as deleting the other.
 > I don't need to customize Lara's outfit, and I don't mind players freely
 switching outfits.
 
-In this scenario, simply ship your level with `lara_outfits.bin` and the default
+In this scenario, simply ship your level with `lara_outfits` and the default
 `cfg/outfits.json5`.
 
 ***
@@ -759,7 +759,7 @@ entries from the `outfits` section that you do not need.
 
 Download the provided TRX WAD to access the data included in the shipped
 injection. Move each of the relevant objects to your WAD. You can then proceed
-to edit the meshes as required. Ensure that you remove the `lara_outfits.bin`
+to edit the meshes as required. Ensure that you remove the `lara_outfits`
 from your game-flow, otherwise these will override the data in your level.
 
 > I want to customize Lara's braid.

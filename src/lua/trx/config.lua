@@ -359,13 +359,17 @@ end
 ---@field key string The setting.
 ---@field row trx.config.Row The row, as the declaration gave it.
 
----The rows that scripts asked for in the settings menu, in the order the
----settings were declared. The settings menu reads them to place each row.
+---The rows that mods and scripts asked for in the settings menu: the ones the
+---mods declare, then the ones scripts declared in the order they were
+---declared. The settings menu reads them to place each row.
 ---@return trx.config.DeclaredRow[] # The rows.
 function M.declared_rows()
   local result = {}
-  for i, entry in ipairs(declared_rows) do
-    result[i] = { key = entry.key, row = entry.row }
+  for _, entry in ipairs(raw.mod_rows()) do
+    result[#result + 1] = entry
+  end
+  for _, entry in ipairs(declared_rows) do
+    result[#result + 1] = { key = entry.key, row = entry.row }
   end
   return result
 end

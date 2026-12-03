@@ -8,6 +8,7 @@
 #include <trx/core/strings.h>
 #include <trx/core/vector.h>
 #include <trx/game/console/common.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/level/common.h>
 #include <trx/game/lua/common.h>
 #include <trx/game/lua/registry.h>
@@ -746,6 +747,33 @@ static int M_L_ConfigOnAnyChange(lua_State *const L)
     return 0;
 }
 
+// trxc.config.mod_rows(): trx.config.DeclaredRow[]
+static int M_L_ConfigModRows(lua_State *const L)
+{
+    int32_t count = 0;
+    const INJECT2_OPTION_ROW *const rows = Inject2_Mods_GetOptionRows(&count);
+    lua_createtable(L, count, 0);
+    for (int32_t i = 0; i < count; i++) {
+        lua_createtable(L, 0, 2);
+        lua_pushstring(L, rows[i].key);
+        lua_setfield(L, -2, "key");
+        lua_createtable(L, 0, 3);
+        lua_pushstring(L, rows[i].tab);
+        lua_setfield(L, -2, "tab");
+        if (rows[i].before != nullptr) {
+            lua_pushstring(L, rows[i].before);
+            lua_setfield(L, -2, "before");
+        }
+        if (rows[i].after != nullptr) {
+            lua_pushstring(L, rows[i].after);
+            lua_setfield(L, -2, "after");
+        }
+        lua_setfield(L, -2, "row");
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
 static const luaL_Reg m_Module[] = {
     { "get", M_L_ConfigGet },
     { "describe", M_L_ConfigDescribe },
@@ -760,6 +788,7 @@ static const luaL_Reg m_Module[] = {
     { "to_string", M_L_ConfigToString },
     { "list", M_L_ConfigList },
     { "declare", M_L_ConfigDeclare },
+    { "mod_rows", M_L_ConfigModRows },
     { "on_change", M_L_ConfigOnChange },
     { "on_change_lasting", M_L_ConfigOnChangeLasting },
     { "on_any_change", M_L_ConfigOnAnyChange },

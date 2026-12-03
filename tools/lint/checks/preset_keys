@@ -61,6 +61,18 @@ def _declared_config_keys(lua_paths: list[Path]) -> set[str]:
     return declared_keys
 
 
+# A setting a mod declares in its mod.txt:
+#   option(gameplay.fix_floor_data_issues, type=bool, default=true)
+MOD_OPTION_RE = re.compile(r"^option\(\s*([a-zA-Z0-9_.]+)\s*,", re.MULTILINE)
+
+
+def _mod_option_keys(mod_paths: list[Path]) -> set[str]:
+    keys: set[str] = set()
+    for mod_path in mod_paths:
+        keys.update(MOD_OPTION_RE.findall(mod_path.read_text(encoding="utf-8")))
+    return keys
+
+
 def _preset_config_entries(preset_path: Path) -> dict[str, Any]:
     try:
         preset_data = load_json5(preset_path)
@@ -85,11 +97,15 @@ def check():
         yield LintWarning(config_dir / "map.def", "unable to parse config keys")
         return
 
-    # A game adds settings of its own as its script runs, so a preset may name
-    # one that no map*.def knows. The engine's own scripts declare some too.
+    # A game adds settings of its own as its script runs, and a mod declares
+    # its own, so a preset may name one that no map*.def knows. The engine's own scripts declare some too.
     known_keys |= _declared_config_keys(
         sorted(CommonPaths.shipped_data_dir.rglob("*.lua"))
         + sorted((SRC_DIR / "lua").rglob("*.lua"))
+    )
+
+    known_keys |= _mod_option_keys(
+        sorted(CommonPaths.shipped_data_dir.rglob("mod.txt"))
     )
 
     presets_dir = CommonPaths.shipped_data_dir / "cfg/presets"

@@ -462,6 +462,29 @@ unit_tests += {
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
+# The mod.txt parser reads text and has no other dependency.
+unit_tests += {
+  'name': 'trx/game/inject2/manifest',
+  'engine': [
+    'core/result.c',
+    'core/memory.c',
+    'game/inject2/manifest.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+}
+
+# The vanilla .wad2 reader works on bytes in memory.
+unit_tests += {
+  'name': 'trx/game/inject2/wad2',
+  'engine': [
+    'core/result.c',
+    'core/memory.c',
+    'game/inject2/wad2.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_mathlibrary],
+}
+
 # The pathing chunk widens the overlap index of the boxes the level loaded,
 # which are faked here.
 unit_tests += {
@@ -475,6 +498,25 @@ unit_tests += {
     'core/strings/common.c',
     'core/vector.c',
     'game/inject/data/pathing.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+# The object chunk swaps the meshes of the objects the level has and adds the
+# ones it lacks, which are faked here with the object lookups.
+unit_tests += {
+  'name': 'trx/game/inject/data/objects',
+  'engine': [
+    'core/result.c',
+    'core/file.c',
+    'core/filesystem.c',
+    'core/memory.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'game/inject/data/objects.c',
   ],
   'src': ['harness/stubs_result.c'],
   'deps': [dep_pcre2],
@@ -2792,7 +2834,7 @@ unit_tests += {
   'engine': ['game/ui/tween.c'],
 }
 
-# Word wrapping, over the shipped font.bin of a single game: what the wrapper
+# Word wrapping, over the shipped font mod of a single game: what the wrapper
 # decides rests on glyph widths, so a stub font would agree with anything.
 unit_tests += {
   'name': 'trx/game/ui/text',
@@ -2807,6 +2849,8 @@ unit_tests += {
   'engine': [
     'core/enum_map.c',
     'core/handle.c',
+    'core/json/base.c',
+    'core/json/parse.c',
     'core/memory.c',
     'core/strings/case_funcs.c',
     'core/strings/common.c',
@@ -2815,11 +2859,14 @@ unit_tests += {
     'core/vector.c',
     'game/enum.c',
     'game/game_strings/entries.c',
+    'game/inject2/manifest.c',
+    'game/inject2/wad2.c',
+    'game/inject2/zip.c',
     'game/ui/scaler.c',
     'game/ui/text.c',
     'version.c',
   ],
-  'deps': [dep_pcre2, dep_zlib],
+  'deps': [dep_mathlibrary, dep_pcre2, dep_zlib],
   'args': [
     '-DPCRE2_CODE_UNIT_WIDTH=8',
     '-DTEST_SHIP_GAMES_DIR="' + repo_root / 'data/trx/ship/games' + '"',
@@ -2827,7 +2874,7 @@ unit_tests += {
 }
 
 # The UI layout test lays the regions out for real and measures text with the
-# shipped font.bin, which is versioned in this repository, so it needs no
+# shipped font mod, which is versioned in this repository, so it needs no
 # window and no build of the game.
 unit_tests += {
   'name': 'trx/game/ui',
@@ -2875,6 +2922,9 @@ unit_tests += {
     'game/gun/registry.c',
     'game/gun/routines.c',
     'game/catalog/keys.c',
+    'game/inject2/manifest.c',
+    'game/inject2/wad2.c',
+    'game/inject2/zip.c',
     'game/objects/names.c',
     'game/rules.c',
     'game/ui/common.c',

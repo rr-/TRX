@@ -321,8 +321,9 @@ belongs to that game and goes when it does.
   ```
 
 - <a id="config.declared_rows" name="config.declared_rows"></a>[lua]`trx.config.declared_rows()`  
-  The rows that scripts asked for in the settings menu, in the order the
-  settings were declared. The settings menu reads them to place each row.
+  The rows that mods and scripts asked for in the settings menu: the ones the
+  mods declare, then the ones scripts declared in the order they were
+  declared. The settings menu reads them to place each row.
 
   Returns: a list of [trx.config.DeclaredRow](#config.DeclaredRow). The rows.
 

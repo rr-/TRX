@@ -13,11 +13,13 @@
 #include <trx/game/game_buf.h>
 #include <trx/game/game_flow.h>
 #include <trx/game/inject.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/items.h>
 #include <trx/game/items/carrier.h>
 #include <trx/game/level.h>
 #include <trx/game/level/cache.h>
 #include <trx/game/level/format/format.h>
+#include <trx/game/level/identity.h>
 #include <trx/game/lua.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/property.h>
@@ -74,8 +76,7 @@ static uint64_t M_ComputeInputsChecksum(const GF_LEVEL_TABLE *const level_table)
 {
     uint64_t hash = LevelCache_InitChecksum("max_stats_cache", M_CACHE_VERSION);
     hash = Hash_FNV1a64_UpdateU32(hash, (uint32_t)level_table->count);
-    hash = Hash_FNV1a64_UpdateU32(
-        hash, (uint32_t)g_Config.gameplay.restore_ps1_enemies);
+    hash = Hash_FNV1a64_UpdateU64(hash, Inject2_Mods_GetChecksum());
 
     for (int32_t i = 0; i < level_table->count; i++) {
         const GF_LEVEL *const level = GF_GetLevel(GFLT_MAIN, i);
@@ -354,7 +355,9 @@ void Stats_CalculateMaxStats(void)
             Inject_InitLevel(level, INJECTION_MODE_STATS);
             if (IS_OK(loader->probe(loader, file, LEVEL_FORMAT_PROBE_STATS))
                 && !File_HasFailed(file)) {
+                Level_Identity_Compute();
                 Inject_AllInjections();
+                Inject2_Mods_Apply(level);
                 M_SetupStatsFullInitObjects();
 
                 for (int32_t item_num = 0; item_num < Item_GetLevelCount();

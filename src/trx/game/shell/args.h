@@ -7,6 +7,8 @@ typedef struct {
     int32_t engine_version;
 
     bool check_lua_api;
+    // SPIKE: compile the mods in the first directory and compare each with
+    // the .bin of the same name in the second, then exit.
     const SHELL_MOD *mod;
     // The game the player named on the command line, and whether they named
     // one at all. A named game that cannot be played is an error rather than

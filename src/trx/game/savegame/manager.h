@@ -42,6 +42,10 @@ void SG_Manager_UnbindSlot(void);
 // Returns the currently bound slot. If there is none, returns an invalid slot.
 SAVEGAME_SLOT_REF SG_Manager_GetBoundSlot(void);
 
+// Returns whether the currently bound slot holds a savegame in the legacy
+// format. Returns false if there is no bound slot.
+bool SG_Manager_IsBoundSlotLegacy(void);
+
 // Returns the most recently created save slot number. If there is none,
 // returns an invalid slot.
 SAVEGAME_SLOT_REF SG_Manager_GetMostRecentlyCreatedSlot(void);

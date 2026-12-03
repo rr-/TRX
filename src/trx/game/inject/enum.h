@@ -44,7 +44,8 @@ typedef enum {
     ITT_ROOM_META      = 2,
     ITT_TEXTURE_SAMPLE = 3,
     ITT_GAME_VERSION   = 4,
-    ITT_NUMBER_OF      = 5,
+    ITT_STRUCTURE_HASH = 5,
+    ITT_NUMBER_OF      = 6,
 } INJECTION_TEST_TYPE;
 
 typedef enum {

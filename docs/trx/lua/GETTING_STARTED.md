@@ -59,8 +59,8 @@ The engine runs each `init.lua` it finds. A script takes effect when it is
 present. A directory without one does nothing. The scripts that ship with the
 engine run first, so a directory script can use what they have declared.
 
-The engine looks for a file beside the script first. For example,
-`trx.inject.declare` naming `my.bin` finds `scripts/my_scripts/my.bin` before
+The engine looks for a mod folder beside the script first. For example,
+`trx.inject.declare` naming `my_mod` finds `scripts/my_scripts/my_mod` before
 the game's own injections. The script does not need to name its directory.
 
 ### Sharing code between scripts

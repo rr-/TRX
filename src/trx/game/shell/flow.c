@@ -11,6 +11,7 @@
 #include <trx/game/clock.h>
 #include <trx/game/game_flow.h>
 #include <trx/game/game_strings/manager.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/lua.h>
 #include <trx/game/lua/startup.h>
 #include <trx/game/output.h>
@@ -269,6 +270,7 @@ static RESULT M_PrepareSystem(void)
     MUST(
         M_LoadCatalog(CATALOG_ITEM_ACTIONS, "catalog_item_actions.csv", false));
     MUST(Subsystem_LoadAll());
+    Inject2_Mods_DeclareOptions();
 
     if (test_replay_path != nullptr) {
         TestReplay_Start();

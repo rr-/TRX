@@ -3,6 +3,7 @@
 - Fixed Lara using the ladder-to-crouch animation instead of pulling up onto a ledge from a ladder in some cases (regression from 1.3)
 
 **UI**
+- Changed the "Fix floor data issues", "Fix item placement issues" and "Restore PS1 enemies" settings to show only in the games that have such fixes: "Fix item placement issues" no longer shows in TR4, and "Restore PS1 enemies" shows in TR1 only
 - Fixed a Lua error in the TR4 save and load lists (#7083 / TRX1973)
 - Fixed the game closing at start on some computers that are slow to open the game window (TRX2120, regression from 1.12)
 
@@ -36,7 +37,10 @@
 - Added a `pulse_flip_group` game flow level property, which keeps the TR4 pulsing lights dark until a given flip group is flipped (TRX2022)
 - Added `win_item_nums` and `lose_item_nums` properties to the senet spinner, which name the items that winning or losing the game of senet starts (TRX2051)
 - Added a `flash_room_nums` property to the lightning conductor, which names the rooms where its strikes flash the screen (TRX2063)
+- Added mods for injections: a mod is a folder, or a `.zip` file of one, with a `mod.txt` that lists what the mod adds or fixes, and `.wad2` files from WadTool 2 for models, statics and sprites. The injections of the game are mods now. See the injections guide (TRX1609)
+- Added the `option` and `when` statements to the `mod.txt` of a mod, which add a setting of the mod to the settings menu and turn the whole mod on or off with a setting
 - Changed the `reset_hub` game flow sequence event to also make the game forget the state of the levels Lara has left (TRX459)
+- Removed support for standalone `.bin` injection files: a level that lists one logs an error and the file does not apply. Injections that Tomb Editor puts inside a level file still load (TRX1609)
 
 **TR3**
 - Fixed inconsistent texturing and vertex alignment on Lara's holstered Desert Eagle meshes (OG bug) (TRX1964)

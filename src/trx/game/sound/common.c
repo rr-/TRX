@@ -411,11 +411,10 @@ void Sound_SetReverbType(uint8_t reverb_type)
 
 void Sound_ResetSamples(void)
 {
-    if (!Sound_IsInitialised()) {
-        return;
+    if (Sound_IsInitialised()) {
+        IGNORE(Audio_Sample_CloseAll());
+        IGNORE(Audio_Sample_UnloadAll());
     }
-    IGNORE(Audio_Sample_CloseAll());
-    IGNORE(Audio_Sample_UnloadAll());
     M_ClearAllActiveSounds();
     M_ClearSampleMaps();
 }

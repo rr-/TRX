@@ -21,13 +21,13 @@ repos:
     name: Files start with content and end in a single newline
     entry: tools/lint/checks/newlines
     language: python
-    exclude: \.patch$
+    exclude: \.(bin|patch)$
 
   - id: lint-trailing-whitespace
     name: No trailing whitespace
     entry: tools/lint/checks/trailing_whitespace
     language: python
-    exclude: \.(md|patch)$
+    exclude: \.(bin|md|patch)$
 
   - id: lint-const-primitives
     name: No useless const on primitives

@@ -8,6 +8,7 @@
 // reason they are a separate project (see meson.build).
 
 #include <trx/config/file.h>
+#include <trx/game/inject2/mods.h>
 
 RESULT ConfigFile_Read(
     const char *const default_path, const char *const enforced_path)
@@ -45,4 +46,11 @@ RESULT ConfigFile_Write(
 
 void ConfigFile_DumpOptions(JSON_OBJECT *const root_obj)
 {
+}
+
+// The mods that declare settings are the engine's; a test has none.
+const INJECT2_OPTION_ROW *Inject2_Mods_GetOptionRows(int32_t *const count)
+{
+    *count = 0;
+    return nullptr;
 }

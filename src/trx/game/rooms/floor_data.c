@@ -499,6 +499,27 @@ void Room_PopulateSectorData(
 #undef L_TILT
 }
 
+void Room_AddSectorTrigger(SECTOR *const sector, const int16_t *const data)
+{
+    SECTOR parsed = {};
+    M_ReadTrigger(data + 1, data[0], &parsed);
+    if (parsed.trigger == nullptr || parsed.trigger->command == nullptr) {
+        return;
+    }
+    if (sector->trigger == nullptr) {
+        sector->trigger = parsed.trigger;
+        return;
+    }
+
+    // The sector reader keeps one trigger per sector and skips the others, so
+    // the commands join the existing trigger and use its type, mask and timer.
+    TRIGGER_CMD **tail = &sector->trigger->command;
+    while (*tail != nullptr) {
+        tail = &(*tail)->next_cmd;
+    }
+    *tail = parsed.trigger->command;
+}
+
 void Room_ReadTriangulation(
     SURFACE *const surface, const int16_t func_data, const int16_t tilt_data)
 {

@@ -220,6 +220,12 @@ SAVEGAME_SLOT_REF SG_Manager_GetBoundSlot(void)
     return m_BoundSlot;
 }
 
+bool SG_Manager_IsBoundSlotLegacy(void)
+{
+    const SAVEGAME_INFO *const info = SG_Manager_GetSavegameInfo(m_BoundSlot);
+    return info != nullptr && info->initial_version == SG_VERSION_LEGACY;
+}
+
 int32_t SG_Manager_GetLevelNumber(const SAVEGAME_SLOT_REF slot)
 {
     const SAVEGAME_INFO *const info = SG_Manager_GetSavegameInfo(slot);

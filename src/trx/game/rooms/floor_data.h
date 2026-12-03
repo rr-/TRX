@@ -6,6 +6,10 @@ void Room_ParseFloorData(const int16_t *floor_data, int32_t floor_data_size);
 void Room_PopulateSectorData(
     SECTOR *sector, const int16_t *floor_data, int32_t floor_data_size,
     uint16_t start_index, uint16_t null_index);
+// Adds the trigger entry in the given floor data to the sector, keeping the
+// rest of the sector as it is. A sector that has a trigger gets the commands of
+// the entry appended to it.
+void Room_AddSectorTrigger(SECTOR *sector, const int16_t *data);
 void Room_ReadTriangulation(
     SURFACE *surface, int16_t func_data, int16_t tilt_data);
 

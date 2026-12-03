@@ -5,6 +5,8 @@
 #include <trx/game/objects.h>
 #include <trx/game/output.h>
 
+#include <string.h>
+
 static void M_TextureEdits(
     const INJECTION_CONTEXT *const ctx, const INJECTION *const injection,
     const int32_t data_count)
@@ -77,6 +79,21 @@ static void M_SpriteEdits(
     }
 }
 
+static bool M_HasObjectTextures(
+    const int16_t *const textures, const int32_t count)
+{
+    const int32_t object_count = Output_GetObjectTextureCount();
+    for (int32_t i = 0; i < count; i++) {
+        if (textures[i] < 0 || textures[i] >= object_count) {
+            LOG_ERROR(
+                "Animated texture %d is not one of the %d object textures",
+                textures[i], object_count);
+            return false;
+        }
+    }
+    return true;
+}
+
 static void M_AnimTextureEdits(
     const INJECTION_CONTEXT *const ctx, const INJECTION *const injection,
     const int32_t data_count)
@@ -88,11 +105,25 @@ static void M_AnimTextureEdits(
             continue;
         }
 
-        ANIMATED_TEXTURE_RANGE *const range =
-            Output_GetAnimatedTextureRange(range_idx);
+        // The ranges of the level are not loaded while the stats are
+        // counted.
         const size_t range_size = num_textures * sizeof(int16_t);
-        if (range->num_textures == num_textures) {
-            File_ReadData(injection->fp, range->textures, range_size);
+        ANIMATED_TEXTURE_RANGE *const range =
+            ctx->mode == INJECTION_MODE_STATS || range_idx < 0
+            ? nullptr
+            : Output_GetAnimatedTextureRange(range_idx);
+        if (range == nullptr) {
+            if (ctx->mode != INJECTION_MODE_STATS) {
+                LOG_WARNING("Animation range %d does not exist", range_idx);
+            }
+            File_Skip(injection->fp, range_size);
+        } else if (range->num_textures == num_textures) {
+            int16_t *textures = Memory_Alloc(range_size);
+            File_ReadData(injection->fp, textures, range_size);
+            if (M_HasObjectTextures(textures, num_textures)) {
+                memcpy(range->textures, textures, range_size);
+            }
+            Memory_FreePointer(&textures);
         } else {
             LOG_WARNING(
                 "Expected %d textures for animation range %d; got %d",
@@ -120,7 +151,8 @@ static void M_AnimTextureAdds(
             textures[j] =
                 File_ReadS16(injection->fp) + cached_info.textures.object_count;
         }
-        if (ctx->mode != INJECTION_MODE_STATS) {
+        if (ctx->mode != INJECTION_MODE_STATS
+            && M_HasObjectTextures(textures, num_textures)) {
             Output_AddAnimatedTextureRange((int16_t)num_textures, textures);
         }
         Memory_Free(textures);

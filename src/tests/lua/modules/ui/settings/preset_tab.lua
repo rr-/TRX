@@ -176,7 +176,7 @@ test("the question keeps its width as its list scrolls", function()
     "audio.enable_ps1_sfx",
     "visuals.enable_gun_glow",
     "visuals.enable_footprints",
-    "gameplay.restore_ps1_enemies",
+    "gameplay.fix_bear_ai",
   }
   local preset = { title = "Many", settings = {} }
   local before = {}

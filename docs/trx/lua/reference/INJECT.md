@@ -26,20 +26,19 @@ flow.
   The function runs before each level loads its content. It can read the
   current settings and return a different list for each level.
 
-  Return file names, not paths. A file beside the script is searched first.
-  Other files are searched in the same order as game-flow injections: in the
-  mod first, then in the base game. Use [`trx.path.resolve`](PATH.md#path.resolve) to check whether a
-  file exists.
+  Return mod ids, not paths. A mod folder beside the script is searched first.
+  Other mods are searched in the same order as game-flow injections: in the
+  current game first, then in the base game.
 
   Parameters:
-  - <a id="inject.declare.declaration" name="inject.declare.declaration"></a>**`declaration`** (function). Called before each level loads and returns a list of file names.
+  - <a id="inject.declare.declaration" name="inject.declare.declaration"></a>**`declaration`** (function). Called before each level loads and returns a list of mod ids.
 
   Example:
   ```lua
   trx.inject.declare(function()
-    local files = { "mymod_models.bin" }
+    local files = { "mymod_models" }
     if trx.config.get("visuals.enable_ps1_crystals") then
-      files[#files + 1] = "wall_crystals.bin"
+      files[#files + 1] = "wall_crystals"
     end
     return files
   end)

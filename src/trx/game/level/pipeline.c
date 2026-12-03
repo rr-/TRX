@@ -6,9 +6,12 @@
 #include <trx/core/memory.h>
 #include <trx/game/camera.h>
 #include <trx/game/inject.h>
+#include <trx/game/inject2/mods.h>
 #include <trx/game/items/carrier.h>
 #include <trx/game/level.h>
+#include <trx/game/level/dump.h>
 #include <trx/game/level/format/format.h>
+#include <trx/game/level/identity.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/creatures/atlantean.h>
 #include <trx/game/paths.h>
@@ -17,6 +20,7 @@
 #include <trx/game/stats.h>
 #include <trx/version.h>
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -155,7 +159,11 @@ static void M_CompleteSetup(
     // killing mutants. This is to maintain that feature.
     Atlantean_ToggleExplosions(Object_Get(O_EXPLOSION_1)->loaded);
 
+    Level_Identity_Compute();
+    LOG_INFO(
+        "structure hash %016llx", (unsigned long long)Level_Identity_GetHash());
     Inject_AllInjections();
+    Inject2_Mods_Apply(level);
 
     Level_Finalize_LoadAnimFrames(ctx);
     Level_Finalize_LoadAnimCommands(ctx);
@@ -179,6 +187,16 @@ static void M_CompleteSetup(
         M_InitialiseSamplesFromFile(ctx, level->settings.sfx_path);
     }
     SHOULD(Sound_CheckSamples(), "those sounds stay silent");
+
+    const char *const dump_dir = getenv("TRX_DUMP_LEVEL");
+    if (dump_dir != nullptr) {
+        const char *const name = strrchr(level->path, '/');
+        char path[1024];
+        snprintf(
+            path, sizeof(path), "%s/%s.txt", dump_dir,
+            name != nullptr ? name + 1 : level->path);
+        Level_Dump(path);
+    }
 
     Benchmark_End(&benchmark, nullptr);
 }

@@ -24,6 +24,8 @@
 #include <stdint.h>
 #include <string.h>
 
+#define M_AVIO_BUFFER_SIZE 4096
+
 typedef struct {
     struct {
         int32_t x;
@@ -34,7 +36,15 @@ typedef struct {
 } IMAGE_BLIT;
 
 typedef struct {
+    const uint8_t *data;
+    size_t size;
+    size_t pos;
+} M_MEMORY_SOURCE;
+
+typedef struct {
     int error_code;
+    M_MEMORY_SOURCE memory;
+    AVIOContext *avio_ctx;
     AVFormatContext *format_ctx;
     AVCodecContext *codec_ctx;
     const AVCodec *codec;
@@ -59,6 +69,56 @@ static void M_Free(IMAGE_READER_CONTEXT *const ctx)
     if (ctx->format_ctx != nullptr) {
         avformat_close_input(&ctx->format_ctx);
     }
+
+    if (ctx->avio_ctx != nullptr) {
+        av_freep(&ctx->avio_ctx->buffer);
+        avio_context_free(&ctx->avio_ctx);
+    }
+}
+
+static int32_t M_MemoryRead(
+    void *const opaque, uint8_t *const buf, const int32_t buf_size)
+{
+    M_MEMORY_SOURCE *const source = opaque;
+    if (buf_size <= 0) {
+        return 0;
+    }
+    if (source->pos >= source->size) {
+        return AVERROR_EOF;
+    }
+    size_t to_copy = source->size - source->pos;
+    if (to_copy > (size_t)buf_size) {
+        to_copy = (size_t)buf_size;
+    }
+    memcpy(buf, source->data + source->pos, to_copy);
+    source->pos += to_copy;
+    return (int32_t)to_copy;
+}
+
+static int64_t M_MemorySeek(
+    void *const opaque, const int64_t offset, const int32_t whence)
+{
+    M_MEMORY_SOURCE *const source = opaque;
+    if ((whence & AVSEEK_SIZE) != 0) {
+        return (int64_t)source->size;
+    }
+    const int32_t base_whence = whence & ~AVSEEK_FORCE;
+    int64_t base;
+    if (base_whence == SEEK_SET) {
+        base = 0;
+    } else if (base_whence == SEEK_CUR) {
+        base = (int64_t)source->pos;
+    } else if (base_whence == SEEK_END) {
+        base = (int64_t)source->size;
+    } else {
+        return AVERROR(EINVAL);
+    }
+    const int64_t new_pos = base + offset;
+    if (new_pos < 0 || new_pos > (int64_t)source->size) {
+        return AVERROR(EINVAL);
+    }
+    source->pos = (size_t)new_pos;
+    return new_pos;
 }
 
 static RESULT M_Init(const char *const path, IMAGE_READER_CONTEXT *const ctx)
@@ -71,6 +131,15 @@ static RESULT M_Init(const char *const path, IMAGE_READER_CONTEXT *const ctx)
     ctx->packet = nullptr;
 
     int32_t error_code = 0;
+    if (ctx->avio_ctx != nullptr) {
+        ctx->format_ctx = avformat_alloc_context();
+        if (ctx->format_ctx == nullptr) {
+            error_code = AVERROR(ENOMEM);
+            goto finish;
+        }
+        ctx->format_ctx->pb = ctx->avio_ctx;
+        ctx->format_ctx->flags |= AVFMT_FLAG_CUSTOM_IO;
+    }
     error_code = avformat_open_input(&ctx->format_ctx, path, nullptr, nullptr);
 
     if (error_code != 0) {
@@ -159,7 +228,9 @@ static RESULT M_Init(const char *const path, IMAGE_READER_CONTEXT *const ctx)
 finish:
     if (error_code != 0) {
         M_Free(ctx);
-        return FAIL("%s: %s", path, av_err2str(error_code));
+        return FAIL(
+            "%s: %s", path != nullptr ? path : "image in memory",
+            av_err2str(error_code));
     }
 
     return OK;
@@ -324,12 +395,40 @@ IMAGE *Image_Create(const int width, const int height)
     return image;
 }
 
+RESULT Image_CreateFromMemory(
+    const uint8_t *const data, const size_t size, IMAGE **const out_image)
+{
+    ASSERT(data != nullptr);
+    *out_image = nullptr;
+
+    IMAGE_READER_CONTEXT ctx = {
+        .memory = { .data = data, .size = size, .pos = 0 },
+    };
+    ctx.avio_ctx = avio_alloc_context(
+        av_malloc(M_AVIO_BUFFER_SIZE), M_AVIO_BUFFER_SIZE, 0, &ctx.memory,
+        M_MemoryRead, nullptr, M_MemorySeek);
+    if (ctx.avio_ctx == nullptr) {
+        return FAIL("the image reader could not be set up");
+    }
+    const RESULT result = M_Init(nullptr, &ctx);
+    if (!IS_OK(result)) {
+        M_Free(&ctx);
+        return result;
+    }
+
+    *out_image = M_ConstructImage(
+        &ctx, ctx.frame->width, ctx.frame->height, IMAGE_FIT_STRETCH);
+
+    M_Free(&ctx);
+    return OK;
+}
+
 RESULT Image_CreateFromFile(const char *const path, IMAGE **const out_image)
 {
     ASSERT(path != nullptr);
     *out_image = nullptr;
 
-    IMAGE_READER_CONTEXT ctx;
+    IMAGE_READER_CONTEXT ctx = {};
     MUST(M_Init(path, &ctx));
 
     *out_image = M_ConstructImage(
@@ -347,7 +446,7 @@ RESULT Image_CreateFromFileInto(
     ASSERT(path != nullptr);
     *out_image = nullptr;
 
-    IMAGE_READER_CONTEXT ctx;
+    IMAGE_READER_CONTEXT ctx = {};
     MUST(M_Init(path, &ctx));
 
     *out_image = M_ConstructImage(&ctx, target_width, target_height, fit_mode);

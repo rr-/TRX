@@ -61,7 +61,8 @@ static void M_ReadObject(const INJECTION_CHUNK chunk)
     // retained i.e. mesh replacement only.
     uint32_t frame_ofs = File_ReadU32(chunk.injection->fp);
     const int16_t anim_idx = File_ReadS16(chunk.injection->fp);
-    if ((int32_t)frame_ofs != -1) {
+    if ((int32_t)frame_ofs != -1
+        && !(chunk.injection->trxi && anim_idx == -1 && obj->loaded)) {
         if (chunk.injection->trxi) {
             // TRXI object records name a frame ordinal.
             frame_ofs = InjectCanonical_FrameOffset(frame_ofs);

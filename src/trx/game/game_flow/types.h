@@ -90,6 +90,8 @@ typedef struct {
 
 typedef struct {
     int32_t count;
+    // How many of the first paths the level takes from the game-wide list.
+    int32_t inherited;
     char **data_paths;
 } INJECTION_DATA;
 

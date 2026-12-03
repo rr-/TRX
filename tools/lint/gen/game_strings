@@ -495,6 +495,20 @@ def strip_lua_noncode(source: str, *, strip_long_strings: bool = True) -> str:
     return "".join(out)
 
 
+# The option(key, ...) statement of a mod.txt. A mod's setting shows the title
+# and the description of its key.
+RE_MOD_OPTION = re.compile(r"^option\(([a-z0-9_.]+),", flags=re.M)
+
+
+def get_used_mod_option_strings(path: Path) -> Iterable[tuple[int, str]]:
+    """Game string keys of the settings that a mod.txt declares."""
+    source = path.read_text()
+    for match in re.finditer(RE_MOD_OPTION, source):
+        line = source.count("\n", 0, match.start()) + 1
+        yield line, f"settings/{match.group(1)}/title"
+        yield line, f"settings/{match.group(1)}/description"
+
+
 def get_used_lua_strings(path: Path) -> Iterable[tuple[int, str]]:
     """Game string keys named from a Lua script."""
     source = strip_lua_noncode(path.read_text())
@@ -827,6 +841,14 @@ class RunContext:
             )
         )
         self.used_game_strings += list(get_used_mod_strings())
+        self.used_game_strings += sum(
+            [
+                list(get_used_mod_option_strings(path))
+                for path in versioned_files
+                if path.name == "mod.txt"
+            ],
+            [],
+        )
 
         self.object_names_dict = get_objects_map(source_files)
 

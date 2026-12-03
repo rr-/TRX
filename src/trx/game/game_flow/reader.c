@@ -13,6 +13,7 @@
 #include <trx/game/game_flow/common.h>
 #include <trx/game/game_flow/types.h>
 #include <trx/game/game_flow/vars.h>
+#include <trx/game/inject2/pack.h>
 #include <trx/game/lara/skin/storage.h>
 #include <trx/game/level/settings.h>
 #include <trx/game/locale/path.h>
@@ -866,6 +867,13 @@ static RESULT M_LoadSequence(
     return OK;
 }
 
+// Keeps the name for the injection loader to resolve, which looks in the mod
+// pack first and on disk after, so reading a gameflow builds no pack.
+static char *M_ResolveInjection(const char *const name)
+{
+    return Inject2_Pack_DeferName(name);
+}
+
 static RESULT M_LoadLevelInjections(
     const M_CONTEXT *const ctx, GF_LEVEL *const level)
 {
@@ -902,6 +910,7 @@ static RESULT M_LoadLevelInjections(
                 Memory_DupStr(ctx->gf->injections.data_paths[i]);
         }
         base_index = ctx->gf->injections.count;
+        level->injections.inherited = base_index;
     }
 
     if (local_count == 0) {
@@ -912,8 +921,7 @@ static RESULT M_LoadLevelInjections(
     for (int32_t i = 0; i < local_count; i++) {
         const char *str = nullptr;
         MUST(JSON_READ_A(io, i, &str));
-        level->injections.data_paths[base_index + i] = Memory_DupStr(
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, str));
+        level->injections.data_paths[base_index + i] = M_ResolveInjection(str);
     }
     MUST(JSON_POP(io));
     return OK;
@@ -1229,8 +1237,7 @@ static RESULT M_LoadGlobalInjections(const M_CONTEXT *const ctx)
     for (int32_t i = 0; i < ctx->gf->injections.count; i++) {
         const char *str = nullptr;
         MUST(JSON_READ_A(io, i, &str));
-        ctx->gf->injections.data_paths[i] = Memory_DupStr(
-            GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, str));
+        ctx->gf->injections.data_paths[i] = M_ResolveInjection(str);
     }
     MUST(JSON_POP(io));
     return OK;
