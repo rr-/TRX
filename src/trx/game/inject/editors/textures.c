@@ -28,6 +28,11 @@ static void M_TextureEdits(
             continue;
         }
 
+        Inject_Claim((INJECT_CLAIM) {
+            .type = INJECT_CLAIM_TEXTURE,
+            .key = { target_page, target_x, target_y, source_width,
+                     source_height },
+        });
         RGBA_8888 *page =
             &level_info->textures.pages_32[target_page * TEXTURE_PAGE_SIZE];
         for (int32_t y = 0; y < source_height; y++) {

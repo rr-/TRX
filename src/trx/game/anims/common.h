@@ -12,6 +12,8 @@ void Anim_InitialiseRanges(int32_t num_ranges);
 void Anim_InitialiseBones(int32_t num_bones);
 
 void Anim_LoadCommands(const int16_t *data, int32_t data_length);
+// Returns the number of words that follow the type word of a command.
+int32_t Anim_GetCommandPayloadSize(int16_t command_type);
 
 void Anim_InitialiseFrames(int32_t num_frames);
 int32_t Anim_GetTotalFrameCount(

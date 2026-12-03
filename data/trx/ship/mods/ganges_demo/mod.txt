@@ -1,0 +1,21 @@
+id("ganges_demo")
+
+game(tr3)
+
+demo_data("demo_data.bin")
+anim_command_edit(object=0, anim=224, commands=[
+    sound_fx(frame=4, effect=17, environment=water),
+    sound_fx(frame=4, effect=0, environment=land),
+    effect(frame=4, effect=32, fx_type=0x4000),
+    sound_fx(frame=14, effect=17, environment=water),
+    sound_fx(frame=14, effect=0, environment=land),
+    effect(frame=14, effect=32, fx_type=0x8000),
+])
+anim_command_edit(object=0, anim=225, commands=[
+    sound_fx(frame=3, effect=17, environment=water),
+    sound_fx(frame=3, effect=0, environment=land),
+    effect(frame=3, effect=32, fx_type=0x8000),
+    sound_fx(frame=14, effect=17, environment=water),
+    sound_fx(frame=14, effect=0, environment=land),
+    effect(frame=14, effect=32, fx_type=0x4000),
+])

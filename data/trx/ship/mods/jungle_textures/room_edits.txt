@@ -1,0 +1,18 @@
+set_double_sided(room=4, face_type=textured_quad, faces=[
+    107, 109, 111, 132, 134, 152, 154, 158, 175, 177, 197
+], double_sided=0)
+set_double_sided(room=4, face_type=textured_triangle, faces=[99, 117], double_sided=0)
+set_double_sided(room=59, face_type=textured_triangle, faces=[1, 2], double_sided=0)
+rotate_face(room=19, face_type=textured_triangle, face=0, rotations=1)
+rotate_face(room=77, face_type=textured_triangle, face=0, rotations=1)
+reface(room=134, face_type=textured_triangle, target_face=30, source_room=12, source_face_type=textured_quad, source_face=32)
+add_vertex(room=87, x=2048, y=27392, z=1024, lighting=0)
+add_vertex(room=87, x=1024, y=27392, z=1024, lighting=0)
+add_vertex(room=87, x=1024, y=27392, z=2048, lighting=0)
+add_vertex(room=87, x=2048, y=27392, z=2048, lighting=0)
+move_face(room=87, face_type=textured_quad, face=0, remaps=[remap(index=0, new_vertex_index=15), remap(index=1, new_vertex_index=16), remap(index=2, new_vertex_index=17), remap(index=3, new_vertex_index=18)])
+move_face(room=87, face_type=textured_quad, face=1, remaps=[remap(index=2, new_vertex_index=17), remap(index=3, new_vertex_index=16)])
+move_face(room=87, face_type=textured_quad, face=3, remaps=[remap(index=2, new_vertex_index=16), remap(index=3, new_vertex_index=15)])
+move_face(room=87, face_type=textured_quad, face=5, remaps=[remap(index=2, new_vertex_index=18), remap(index=3, new_vertex_index=17)])
+add_static3d(room=121, x=24064, y=26112, z=72192, angle=-32768, intensity=16912, object=13)
+static3d(room=121, static_mesh=0, x=24064, y=25088, z=72192, angle=-32768, intensity=16912)

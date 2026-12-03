@@ -32,6 +32,52 @@ static void M_Shutdown(void)
     }
 }
 
+static int32_t M_AppendPackedAnimFrames(
+    const INJECTION *const injection, const int32_t base_idx,
+    const int32_t data_size)
+{
+    const INJECT_FRAME_LAYOUT layout =
+        (INJECT_FRAME_LAYOUT)File_ReadS32(injection->fp);
+    const int32_t count = File_ReadS32(injection->fp);
+    for (int32_t i = 0; i < count; i++) {
+        const int32_t offset = File_ReadS32(injection->fp);
+        Vector_Add(m_FrameOffsets, (void *)&offset);
+    }
+    for (int32_t i = 0; i < count; i++) {
+        const int32_t rots = File_ReadS32(injection->fp);
+        Vector_Add(m_FrameRotCounts, (void *)&rots);
+    }
+
+    const int32_t size =
+        data_size - (int32_t)(2 + 2 * count) * (int32_t)sizeof(int32_t);
+    if (layout != InjectCanonical_GetFrameLayout(M_GameVersion())) {
+        LOG_ERROR(
+            "%s: animation frames are packed for another game",
+            injection->path);
+        File_Skip(injection->fp, size);
+        return 0;
+    }
+    const int32_t word_count = size / (int32_t)sizeof(int16_t);
+    Level_Section_AppendAnimFrames(base_idx, word_count, injection->fp);
+    return word_count;
+}
+
+static int32_t M_AppendCanonicalAnimFrames(
+    const INJECTION *const injection, const int32_t base_idx,
+    const int32_t data_count)
+{
+    char *data = nullptr;
+    const int32_t size = InjectCanonical_TranscodeAnimFrames(
+        injection->fp, data_count, M_GameVersion(), &data, m_FrameOffsets,
+        m_FrameRotCounts);
+    TRX_FILE *const native = File_OpenBuffer(data, size);
+    const int32_t word_count = size / (int32_t)sizeof(int16_t);
+    Level_Section_AppendAnimFrames(base_idx, word_count, native);
+    File_Close(native);
+    Memory_FreePointer(&data);
+    return word_count;
+}
+
 void InjectCanonical_AppendObjectTextures(
     const INJECTION *const injection, const int32_t base_idx,
     const int16_t base_page_idx, const int32_t data_count)
@@ -84,16 +130,10 @@ int32_t InjectCanonical_AppendAnimFrames(
     m_FrameOffsets = Vector_Create(sizeof(int32_t));
     m_FrameRotCounts = Vector_Create(sizeof(int32_t));
 
-    char *data = nullptr;
-    const int32_t size = InjectCanonical_TranscodeAnimFrames(
-        injection->fp, data_count, M_GameVersion(), &data, m_FrameOffsets,
-        m_FrameRotCounts);
-    TRX_FILE *const native = File_OpenBuffer(data, size);
-    const int32_t word_count = size / (int32_t)sizeof(int16_t);
-    Level_Section_AppendAnimFrames(base_idx, word_count, native);
-    File_Close(native);
-    Memory_FreePointer(&data);
-    return word_count;
+    if (injection->from_pack) {
+        return M_AppendPackedAnimFrames(injection, base_idx, data_size);
+    }
+    return M_AppendCanonicalAnimFrames(injection, base_idx, data_count);
 }
 
 void InjectCanonical_AppendAnims(

@@ -1,0 +1,49 @@
+id("animating_bounds")
+title("Animating bounds")
+
+game(tr3)
+level("sewer.tr2", hash=0x8705b73a912e01a4)
+include("tr3/aldwych.txt")
+
+level("area51.tr2", hash=0x0991264cc98d9c24)
+include("tr3/area51.txt")
+
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+include("tr3/cliff.txt")
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+include("tr3/coastal.txt")
+
+level("compound.tr2", hash=0xcc0bcb6108ab9879)
+include("tr3/compound.txt")
+
+level("crash.tr2", hash=0xd2f5a36d600dacaf)
+include("tr3/crash.txt")
+
+level("quadchas.tr2", hash=0x4629a086ab00cec5)
+include("tr3/ganges.txt")
+
+level("tower.tr2", hash=0x23532ac4743bab2b)
+include("tr3/luds.txt")
+
+level("mines.tr2", hash=0xf6bd6fd176243788)
+include("tr3/mines.txt")
+
+level("nevada.tr2", hash=0xcd2a26898a013bdd)
+include("tr3/nevada.txt")
+
+level("stpaul.tr2", hash=0xdcf87f6bbb2c67c7)
+include("tr3/stpaul.txt")
+
+level("roofs.tr2", hash=0x2fedcfacb48ba688)
+include("tr3/thames.txt")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("tr3/undersea.txt")
+
+game(tr4)
+level("settomb2.tr4", hash=0x7078394c30157ccc)
+include("tr4/burial.txt")
+
+level("semer2.tr4", hash=0xda06b33a023d3fc5)
+include("tr4/guardian.txt")

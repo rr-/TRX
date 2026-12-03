@@ -1,0 +1,11 @@
+id("skate_kid_sfx")
+
+game(tr1)
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+
+anim_command_edit(object=30, anim=13, commands=[
+    deactivate(),
+    sound_fx(frame=1, effect=134),
+    sound_fx(frame=17, effect=135),
+])

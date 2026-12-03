@@ -1,3 +1,0 @@
-id("cut4_textures")
-
-append("content.wad2", slot=97, as=mesh_swap_1)

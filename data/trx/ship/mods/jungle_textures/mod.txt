@@ -1,0 +1,10 @@
+id("jungle_textures")
+when(visuals.fix_texture_issues)
+
+game(tr3)
+
+level("jungle.tr2", hash=0x3c0d99d69ab8fcd1)
+
+static("content.wad2", slot=13)
+include("mesh_edits.txt")
+include("room_edits.txt")

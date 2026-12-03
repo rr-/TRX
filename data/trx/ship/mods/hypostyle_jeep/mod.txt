@@ -1,0 +1,8 @@
+id("hypostyle_jeep")
+when(visuals.fix_texture_issues)
+
+game(tr4)
+
+level("hall.tr4", hash=0xebdcaa92071a0b97)
+mesh_edit(object=427, mesh=2, face_edits=[face_edit(object=427, mesh=0, face_type=textured_quad, source_face=46, target_faces=[0, 1])])
+mesh_edit(object=427, mesh=4, face_edits=[face_edit(object=427, mesh=0, face_type=textured_quad, source_face=46, target_faces=[0, 1])])

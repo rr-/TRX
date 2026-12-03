@@ -462,15 +462,123 @@ unit_tests += {
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
+# The append glue feeds the frames of an injection to the level, which is
+# faked here with the section readers.
+unit_tests += {
+  'name': 'trx/game/inject/canonical_append',
+  'engine': [
+    'core/result.c',
+    'core/file.c',
+    'core/filesystem.c',
+    'core/memory.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'game/inject/canonical.c',
+    'game/inject/canonical_append.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
 # The mod.txt parser reads text and has no other dependency.
 unit_tests += {
   'name': 'trx/game/inject2/manifest',
   'engine': [
     'core/result.c',
     'core/memory.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
     'game/inject2/manifest.c',
   ],
   'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+# The compiler turns a mod.txt into payloads. The tests write mods to a
+# temporary folder and stand in for the catalog.
+unit_tests += {
+  'name': 'trx/game/inject2/compile',
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/hash.c',
+    'core/json/base.c',
+    'core/json/parse.c',
+    'core/json/write.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'game/inject/canonical.c',
+    'game/inject2/compile.c',
+    'game/inject2/layout_gen.c',
+    'game/inject2/manifest.c',
+    'game/inject2/wad2.c',
+    'game/inject2/zip.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_mathlibrary, dep_pcre2, dep_zlib],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+# Compiles every shipped mod for every game against the shipped catalogs, so
+# that an error in the section of any game fails.
+unit_tests += {
+  'name': 'trx/game/inject2',
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/hash.c',
+    'core/json/base.c',
+    'core/json/parse.c',
+    'core/json/write.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'game/inject/canonical.c',
+    'game/inject2/compile.c',
+    'game/inject2/layout_gen.c',
+    'game/inject2/manifest.c',
+    'game/inject2/wad2.c',
+    'game/inject2/zip.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_mathlibrary, dep_pcre2, dep_zlib],
+  'args': [
+    '-DPCRE2_CODE_UNIT_WIDTH=8',
+    '-D_DEFAULT_SOURCE',
+    '-DTEST_SHIP_DIR="' + repo_root / 'data/trx/ship' + '"',
+    '-DTEST_SHIP_MODS_DIR="' + repo_root / 'data/trx/ship/mods' + '"',
+  ],
+}
+
+# Mod discovery and status, over mods that the test writes to a temporary
+# folder. The options, the pack and the level are stubs.
+unit_tests += {
+  'name': 'trx/game/inject2/mods',
+  'engine': [
+    'core/file.c',
+    'core/filesystem.c',
+    'core/hash.c',
+    'core/memory.c',
+    'core/result.c',
+    'core/strings/case_funcs.c',
+    'core/strings/common.c',
+    'core/vector.c',
+    'game/inject2/manifest.c',
+    'game/inject2/mods.c',
+    'game/inject2/zip.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_pcre2, dep_zlib],
+  'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
 # The vanilla .wad2 reader works on bytes in memory.
@@ -521,6 +629,15 @@ unit_tests += {
   'src': ['harness/stubs_result.c'],
   'deps': [dep_pcre2],
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
+}
+
+# The overlap finder sorts the claims of the mods and has no other dependency.
+unit_tests += {
+  'name': 'trx/game/inject/overlap',
+  'engine': [
+    'core/memory.c',
+    'game/inject/overlap.c',
+  ],
 }
 
 # The mesh face edits rotate and add the faces of a mesh, which is faked here
@@ -2869,7 +2986,7 @@ unit_tests += {
   'deps': [dep_mathlibrary, dep_pcre2, dep_zlib],
   'args': [
     '-DPCRE2_CODE_UNIT_WIDTH=8',
-    '-DTEST_SHIP_GAMES_DIR="' + repo_root / 'data/trx/ship/games' + '"',
+    '-DTEST_SHIP_MODS_DIR="' + repo_root / 'data/trx/ship/mods' + '"',
   ],
 }
 
@@ -2942,7 +3059,7 @@ unit_tests += {
   'args': [
     '-DPCRE2_CODE_UNIT_WIDTH=8',
     '-DTEST_SHIP_CFG_DIR="' + repo_root / 'data/trx/ship/cfg' + '"',
-    '-DTEST_SHIP_GAMES_DIR="' + repo_root / 'data/trx/ship/games' + '"',
+    '-DTEST_SHIP_MODS_DIR="' + repo_root / 'data/trx/ship/mods' + '"',
   ],
 }
 

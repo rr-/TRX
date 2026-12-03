@@ -1,0 +1,18 @@
+id("wall_switch_sfx")
+
+game(tr1)
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+
+anim_command_edit(object=55, anim=2, commands=[deactivate()])
+anim_command_edit(object=55, anim=3, commands=[deactivate()])
+
+game(tr2)
+level("deck.tr2", hash=0x9554d971eb425294)
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+level("level1.tr2", hash=0xdc655b3c8a165409)
+level("living.tr2", hash=0x173f9ece0a95412c)
+level("skidoo.tr2", hash=0x9352e351d39a3dd0)
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+
+anim_command_edit(object=104, anim=2, commands=[deactivate()])
+anim_command_edit(object=104, anim=3, commands=[deactivate()])

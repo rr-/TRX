@@ -1,3 +1,0 @@
-id("inv_background")
-
-append("content.wad2", slot=223, as=inv_background)

@@ -1,3 +1,0 @@
-id("lara_extra")
-
-append("content.wad2", slot=12, as=lara_extra)

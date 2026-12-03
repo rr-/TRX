@@ -1,0 +1,17 @@
+id("breakable_tile_sfx")
+
+game(tr2)
+
+level("catacomb.tr2", hash=0xe1fc193946323023)
+level("deck.tr2", hash=0x9554d971eb425294)
+
+sample("samples/0000.wav", id=66, volume=32767, chance=0, pitch=0, range=10, characteristics=24580)
+sample("samples/0001.wav", id=67, volume=32767, chance=0, pitch=0, range=10, characteristics=24580)
+sample("samples/0002.wav", id=68, volume=32767, chance=0, pitch=0, range=10, characteristics=24580)
+anim_command_edit(object=55, anim=1, commands=[sound_fx(frame=1, effect=66), sound_fx(frame=1, effect=66)])
+anim_command_edit(object=55, anim=2, commands=[sound_fx(frame=1, effect=67), sound_fx(frame=1, effect=67)])
+anim_command_edit(object=55, anim=3, commands=[
+    deactivate(),
+    sound_fx(frame=1, effect=68),
+    sound_fx(frame=1, effect=68),
+])

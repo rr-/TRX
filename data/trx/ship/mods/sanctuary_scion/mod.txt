@@ -1,0 +1,7 @@
+id("sanctuary_scion")
+
+game(tr1)
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+
+anim_command_edit(object=5, anim=2, commands=[effect(frame=65, effect=4)])

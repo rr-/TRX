@@ -1,0 +1,6 @@
+id("door58_frames")
+
+game(tr1)
+
+level("level5.phd", hash=0x3a3751315a95c8c2)
+frame_edit(object=58, anim=1, packed_yz=0, packed_xy=12)

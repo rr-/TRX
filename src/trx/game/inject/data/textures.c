@@ -90,6 +90,10 @@ static void M_HandleSpriteSequences(
             if (SHOULD(
                     Inject_GetObject(obj_info, &obj),
                     "sprite sequence stays unchanged")) {
+                Inject_Claim((INJECT_CLAIM) {
+                    .type = INJECT_CLAIM_SLOT,
+                    .key = { INJECT_SLOT_OBJECT, obj_info.id },
+                });
                 obj->mesh_count = num_meshes;
                 obj->mesh_idx = mesh_idx + level_info->textures.sprite_count;
                 obj->loaded = true;
@@ -100,6 +104,10 @@ static void M_HandleSpriteSequences(
                 LOG_WARNING("Invalid static 2D %d", obj_info.id);
                 continue;
             }
+            Inject_Claim((INJECT_CLAIM) {
+                .type = INJECT_CLAIM_SLOT,
+                .key = { INJECT_SLOT_STATIC_2D, obj_info.id },
+            });
             obj->frame_count = ABS(num_meshes);
             obj->texture_idx = mesh_idx + level_info->textures.sprite_count;
             obj->loaded = true;

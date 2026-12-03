@@ -1,0 +1,13 @@
+id("cut4_textures")
+
+game(tr1)
+when(visuals.fix_texture_issues)
+level("cut4.phd", hash=0xcdea45d25a8213f3)
+
+append("tr1/content.wad2", slot=46, as=lightning_emitter)
+include("tr1/floor_edits.txt")
+include("tr1/room_edits.txt")
+include("tr1/frames.txt")
+
+game(tr2)
+append("tr2/content.wad2", slot=97, as=mesh_swap_1)

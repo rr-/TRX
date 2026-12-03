@@ -1,0 +1,11 @@
+id("bartoli_textures")
+when(visuals.fix_texture_issues)
+
+game(tr2)
+
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+
+static("content.wad2", slot=13)
+include("mesh_edits.txt")
+texture_edit(page=4, x=64, y=64, width=64, height=64, pixels="textures/overwrite_0000.png")
+include("room_edits.txt")

@@ -140,9 +140,36 @@ static void M_CommandEdits(
             continue;
         }
 
+        Inject_Claim((INJECT_CLAIM) {
+            .type = INJECT_CLAIM_ANIM_COMMANDS,
+            .key = { obj_info.id, anim_idx },
+        });
         ANIM *const anim = Object_GetAnim(obj, anim_idx);
         anim->command_idx = edit_cmd_idx;
         anim->num_commands = num_anim_cmds;
+
+        // The frames of the sound and effect commands count from the first
+        // frame of the animation.
+        int16_t *data = &Level_Context_GetInfo()->anims.commands[edit_cmd_idx];
+        const int16_t *const end = data + num_raw_cmds;
+        for (int32_t j = 0; j < num_anim_cmds && data < end; j++) {
+            const int16_t type = *data++;
+            if ((type == AC_SOUND_FX || type == AC_EFFECT) && data < end) {
+                const int32_t frame = *data + anim->frame_base;
+                if (frame > anim->frame_end) {
+                    const char *const name = Object_GetName(obj_info.id);
+                    LOG_WARNING(
+                        "%s: object %d (%s) anim %d: command frame %d is "
+                        "past the last frame %d",
+                        injection->path, obj_info.id,
+                        name != nullptr ? name : "?", anim_idx,
+                        frame - anim->frame_base,
+                        anim->frame_end - anim->frame_base);
+                }
+                *data = (int16_t)frame;
+            }
+            data += Anim_GetCommandPayloadSize(type);
+        }
     }
 }
 

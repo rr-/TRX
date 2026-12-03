@@ -1,0 +1,10 @@
+id("inv_background")
+
+game(tr1)
+append("tr1/content.wad2", slot=293, as=inv_background)
+
+game(tr2)
+append("tr2/content.wad2", slot=223, as=inv_background)
+
+game(tr3)
+append("tr3/content.wad2", slot=430, as=inv_background)

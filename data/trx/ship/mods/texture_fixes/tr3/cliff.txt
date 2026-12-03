@@ -1,0 +1,5 @@
+mesh_edit(object=158, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])])
+mesh_edit(object=145, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])])
+
+rotate_face(room=22, face_type=textured_quad, face=94, rotations=2)
+rotate_face(room=23, face_type=textured_quad, face=5, rotations=2)

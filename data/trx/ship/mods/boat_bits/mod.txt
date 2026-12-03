@@ -1,0 +1,5 @@
+id("boat_bits")
+
+game(tr2)
+
+append("content.wad2", slot=221, as=boat_bits)

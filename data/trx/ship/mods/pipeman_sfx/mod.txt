@@ -1,0 +1,14 @@
+id("pipeman_sfx")
+
+game(tr3)
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+level("triboss.tr2", hash=0x4328263e1895b6b4)
+
+anim_command_edit(object=21, anim=20, commands=[
+    deactivate(),
+    sound_fx(frame=2, effect=244),
+    sound_fx(frame=19, effect=244),
+    sound_fx(frame=38, effect=244),
+    sound_fx(frame=3, effect=246),
+])

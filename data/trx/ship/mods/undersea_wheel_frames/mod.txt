@@ -1,0 +1,6 @@
+id("undersea_wheel_frames")
+
+game(tr3)
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("frame_replace.txt")

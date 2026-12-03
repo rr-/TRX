@@ -1,0 +1,5 @@
+id("gun_glow")
+
+game(tr1)
+
+sprite_sequence("content.wad2", slot=186, as=glow)

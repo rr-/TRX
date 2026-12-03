@@ -1,0 +1,10 @@
+id("mines_door_sfx")
+
+game(tr1)
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+
+sample("samples/0000.wav", id=trapdoor_open, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=162, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+anim_command_edit(object=66, anim=1, commands=[sound_fx(frame=1, effect=162)])
+anim_command_edit(object=66, anim=3, commands=[sound_fx(frame=11, effect=161)])

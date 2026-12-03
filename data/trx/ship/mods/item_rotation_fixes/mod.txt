@@ -1,0 +1,130 @@
+id("item_rotation_fixes")
+title("Item rotation fixes")
+option(visuals.fix_item_rots, type=bool, default=true, tab=gameplay_fixes, after=visuals.fix_projectile_brightness)
+when(visuals.fix_item_rots)
+
+game(tr1)
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+include("tr1/atlantis.txt")
+
+level("cat.phd", hash=0xef4a4981d796a64f)
+include("tr1/cat.txt")
+
+level("level1.phd", hash=0x0c470ce57bae65c2)
+include("tr1/caves.txt")
+
+level("level7a.phd", hash=0x8a04723b84d73499)
+include("tr1/cistern.txt")
+
+level("level5.phd", hash=0x3a3751315a95c8c2)
+include("tr1/colosseum.txt")
+
+level("egypt.phd", hash=0xff9199938b1a9edc)
+include("tr1/egypt.txt")
+
+level("level4.phd", hash=0x4009ff97e83332be)
+include("tr1/folly.txt")
+
+level("end2.phd", hash=0x5f18a015235d1b08)
+include("tr1/hive.txt")
+
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+include("tr1/khamoon.txt")
+
+level("level6.phd", hash=0x26af14d7590100d4)
+include("tr1/midas.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("tr1/mines.txt")
+
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+include("tr1/obelisk.txt")
+
+level("level10c.phd", hash=0xefd889d4087838e8)
+include("tr1/pyramid.txt")
+
+level("level3b.phd", hash=0xbb9f2772f57e6210)
+include("tr1/qualopec.txt")
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+include("tr1/sanctuary.txt")
+
+level("end.phd", hash=0x2f3c498f490fcbff)
+include("tr1/stronghold.txt")
+
+level("level7b.phd", hash=0x08af84771f50ca9a)
+include("tr1/tihocan.txt")
+
+level("level3a.phd", hash=0xc69ca16f15263736)
+include("tr1/valley.txt")
+
+level("level2.phd", hash=0xe335bfb80af7eeca)
+include("tr1/vilcabamba.txt")
+
+game(tr2)
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+include("tr2/barkhang.txt")
+
+level("catacomb.tr2", hash=0xe1fc193946323023)
+include("tr2/catacombs.txt")
+
+level("level1.tr2", hash=0xdc655b3c8a165409)
+include("tr2/coldwar.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("tr2/deck.txt")
+
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+include("tr2/diving.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+include("tr2/fathoms.txt")
+
+level("floating.tr2", hash=0xc328348feb14fcad)
+include("tr2/floating.txt")
+
+level("level2.tr2", hash=0x966fd9603c784b59)
+include("tr2/fools.txt")
+
+level("level3.tr2", hash=0x420da5a4438588de)
+include("tr2/furnace.txt")
+
+level("house.tr2", hash=0xd50cd63345a50af4)
+include("tr2/house.txt")
+
+level("level4.tr2", hash=0x309d0b996b16dbb4)
+include("tr2/kingdom.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("tr2/living.txt")
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+include("tr2/opera.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("tr2/palace.txt")
+
+level("rig.tr2", hash=0xc95c9398df45ac65)
+include("tr2/rig.txt")
+
+level("skidoo.tr2", hash=0x9352e351d39a3dd0)
+include("tr2/tibet.txt")
+
+level("level5.tr2", hash=0x99b696591d9ec154)
+include("tr2/vegas.txt")
+
+level("boat.tr2", hash=0x5ba0ee4382f1943f)
+include("tr2/venice.txt")
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+include("tr2/wall.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("tr2/wreck.txt")
+
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+include("tr2/xian.txt")
+
+game(tr3)
+level("temple.tr2", hash=0x52b649d7b68ebe82)
+include("tr3/temple.txt")

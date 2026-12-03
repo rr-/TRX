@@ -1,1 +1,0 @@
-anim_edit(model_id=110, anim_index=0, speed=[200, 0])

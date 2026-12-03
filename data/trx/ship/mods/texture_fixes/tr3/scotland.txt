@@ -1,0 +1,7 @@
+mesh_edit(object=158, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])])
+mesh_edit(object=145, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])])
+
+add_vertex(room=128, x=5120, y=-3328, z=1024, lighting=1060)
+move_face(room=128, face_type=textured_quad, face=30, remaps=[remap(index=2, new_vertex_index=118)])
+move_face(room=128, face_type=textured_quad, face=22, remaps=[remap(index=3, new_vertex_index=118)])
+move_face(room=128, face_type=textured_quad, face=23, remaps=[remap(index=3, new_vertex_index=118)])

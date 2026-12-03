@@ -1,0 +1,20 @@
+id("object_types")
+title("Object types")
+
+game(tr2)
+
+level("level1.tr2", hash=0xdc655b3c8a165409)
+include("tr2/coldwar.txt")
+
+level("level3.tr2", hash=0x420da5a4438588de)
+include("tr2/furnace.txt")
+
+game(tr3)
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+object_type_edit(base_object=25, target_object=429)
+
+game(tr4)
+
+level("train.tr4", hash=0x736b64324dd0b97c)
+object_type_edit(base_object=34, target_object=542)

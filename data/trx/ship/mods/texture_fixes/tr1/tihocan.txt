@@ -1,0 +1,10 @@
+mesh_edit(object=81, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])])
+mesh_edit(object=71, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])])
+
+texture_edit(page=6, x=0, y=96, width=1, height=96, pixels="tr1/tihocan/textures/overwrite_0000.png")
+texture_edit(page=5, x=64, y=0, width=1, height=96, pixels="tr1/tihocan/textures/overwrite_0001.png")
+reface(room=75, face_type=textured_quad, target_face=32, source_room=75, source_face_type=textured_quad, source_face=64)
+reface(room=89, face_type=textured_quad, target_faces=[
+    1, 84
+], source_room=89, source_face_type=textured_quad, source_face=66)
+move_face(room=104, face_type=textured_quad, face=64, remaps=[remap(index=0, new_vertex_index=66), remap(index=3, new_vertex_index=68)])

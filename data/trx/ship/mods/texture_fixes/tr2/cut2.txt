@@ -1,0 +1,4 @@
+reface(room=0, face_type=textured_quad, target_faces=[
+    1, 5, 8, 11, 13, 17, 20, 22, 24, 25, 28, 31, 33, 35, 36, 39, 42, 44, 46, 47, 50, 53, 55, 57, 58,
+    60, 62, 63, 65, 66, 68, 70, 71, 73, 74, 76, 77, 78, 79
+], source_room=0, source_face_type=textured_quad, source_face=0)

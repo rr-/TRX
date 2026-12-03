@@ -1,3 +1,0 @@
-id("cavern_door131_frames")
-level("chamber.tr2", hash=0xd8fd1842931c349e)
-include("frame_replace.txt")

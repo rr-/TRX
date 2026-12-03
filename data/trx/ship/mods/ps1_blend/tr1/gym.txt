@@ -1,0 +1,7 @@
+set_ps1_semi_transparent(room=13, face_type=textured_quad, faces=[
+    90, 95, 99, 103, 107, 145, 148, 150, 152, 154, 184, 187, 189, 191, 193, 226, 229, 231, 233, 235,
+    264, 267, 269, 271, 273
+], semi_transparent=1)
+set_ps1_semi_transparent(room=14, face_type=textured_quad, faces=[
+    1, 9, 14, 19, 24, 32, 37, 39, 41, 43, 48, 53, 55, 57, 59, 64, 69, 71, 73, 75, 80, 85, 87, 89, 91
+], semi_transparent=1)

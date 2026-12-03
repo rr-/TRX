@@ -183,6 +183,7 @@ trx_lua_embed = custom_target(
 inject2_source_stamp = custom_target(
   'inject2_source_stamp',
   input: files(
+    'trx/game/inject/canonical.c',
     'trx/game/inject2/compile.c',
     'trx/game/inject2/manifest.c',
     'trx/game/inject2/wad2.c',
@@ -460,6 +461,7 @@ common_sources = [
   'trx/game/inject/editors/properties.c',
   'trx/game/inject/editors/rooms.c',
   'trx/game/inject/editors/textures.c',
+  'trx/game/inject/overlap.c',
   'trx/game/inject/testers/items.c',
   'trx/game/inject/testers/rooms.c',
   'trx/game/inject/testers/structure_hash.c',

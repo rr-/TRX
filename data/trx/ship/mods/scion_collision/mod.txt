@@ -1,0 +1,7 @@
+id("scion_collision")
+
+game(tr1)
+
+level("level10c.phd", hash=0xefd889d4087838e8)
+mesh_edit(object=145, mesh=0, coll_radius=193)
+include("frame_replace.txt")

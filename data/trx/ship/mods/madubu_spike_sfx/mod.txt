@@ -1,0 +1,7 @@
+id("madubu_spike_sfx")
+
+game(tr3)
+
+level("rapids.tr2", hash=0x8132a5094de68159)
+
+anim_command_edit(object=87, anim=0, commands=[sound_fx(frame=1, effect=34)])

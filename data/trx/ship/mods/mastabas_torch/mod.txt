@@ -1,0 +1,5 @@
+id("mastabas_torch")
+
+game(tr4)
+
+append("content.wad2", slot=29, as=torch_anim)

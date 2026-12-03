@@ -1,0 +1,10 @@
+id("uw_switch_sfx")
+
+game(tr1)
+
+level("end.phd", hash=0x2f3c498f490fcbff)
+level("end2.phd", hash=0x5f18a015235d1b08)
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+
+anim_command_edit(object=56, anim=2, commands=[deactivate()])
+anim_command_edit(object=56, anim=3, commands=[deactivate()])

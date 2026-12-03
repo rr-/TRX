@@ -1,0 +1,9 @@
+id("living_sfx")
+
+game(tr2)
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+
+sample("samples/0000.wav", id=319, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=320, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+anim_command_edit(object=107, anim=1, commands=[sound_fx(frame=0, effect=319)])

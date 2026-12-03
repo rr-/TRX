@@ -1,0 +1,2 @@
+reface(room=25, face_type=textured_triangle, target_face=1, source_room=28, source_face_type=textured_triangle, source_face=32)
+rotate_face(room=25, face_type=textured_triangle, face=1, rotations=2)

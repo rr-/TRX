@@ -1,0 +1,14 @@
+mesh_edit(object=133, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])])
+mesh_edit(object=120, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])])
+
+reface(room=30, face_type=textured_triangle, target_faces=[2, 3], source_room=1, source_face_type=textured_triangle, source_face=0)
+reface(room=30, face_type=textured_triangle, target_face=4, source_room=2, source_face_type=textured_triangle, source_face=1)
+reface(room=59, face_type=textured_quad, target_faces=[
+    200, 201, 206
+], source_room=0, source_face_type=textured_quad, source_face=100)
+rotate_face(room=28, face_type=textured_triangle, face=0, rotations=1)
+rotate_face(room=28, face_type=textured_triangle, face=1, rotations=2)
+rotate_face(room=30, face_type=textured_triangle, faces=[1, 2, 4], rotations=2)
+rotate_face(room=36, face_type=textured_triangle, faces=[2, 9, 24], rotations=1)
+rotate_face(room=36, face_type=textured_triangle, faces=[33, 41, 55], rotations=2)
+rotate_face(room=59, face_type=textured_triangle, face=21, rotations=2)

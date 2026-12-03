@@ -141,12 +141,11 @@ static const M_DYNAMIC_PATH_POLICY m_PathPolicies[GAME_DYNAMIC_PATH_NUMBER_OF] =
         .extensions = m_ImageExtensions,
         .check_exists = true,
     },
-    [GAME_DYNAMIC_PATH_INJECTION_FILE] = {
+    [GAME_DYNAMIC_PATH_MOD] = {
         .patterns = {
-            "%mod_dir%/injections/%rel%",
-            "%base_mod_dir%/injections/%rel%",
-            "%trx_dir%/data/injections/%rel%",
-            "%trx_dir%/%rel%",
+            "%mod_dir%/mods/%rel%",
+            "%base_mod_dir%/mods/%rel%",
+            "%trx_dir%/mods/%rel%",
             nullptr,
         },
         .check_exists = true,
@@ -582,18 +581,14 @@ static char *M_GetBaseDirForDynamicPath(const GAME_DYNAMIC_PATH path)
         Memory_FreePointer(&legacy_data_dir);
         return result;
     }
-    case GAME_DYNAMIC_PATH_INJECTION_FILE: {
-        char *legacy_data_dir = M_GetLegacyDataDir();
-        char *result = M_JoinPath(legacy_data_dir, "injections");
-        Memory_FreePointer(&legacy_data_dir);
-        return result;
-    }
     case GAME_DYNAMIC_PATH_LEVEL_SCRIPT_FILE: {
         char *legacy_data_dir = M_GetLegacyDataDir();
         char *result = M_JoinPath(legacy_data_dir, "scripts");
         Memory_FreePointer(&legacy_data_dir);
         return result;
     }
+    case GAME_DYNAMIC_PATH_MOD:
+        return M_JoinPath(m_Context.trx_dir, "mods");
     case GAME_DYNAMIC_PATH_SHADER_FILE:
         return M_JoinPath(m_Context.trx_dir, "shaders");
     case GAME_DYNAMIC_PATH_FMV_FILE:
@@ -750,7 +745,6 @@ static void M_SeedResolverCaches(void)
     char *legacy_data_dir = M_JoinPath(m_Context.trx_dir, "data");
     char *legacy_levels_dir = M_JoinPath(legacy_data_dir, "levels");
     char *legacy_images_dir = M_JoinPath(legacy_data_dir, "images");
-    char *legacy_injections_dir = M_JoinPath(legacy_data_dir, "injections");
     char *legacy_scripts_dir = M_JoinPath(legacy_data_dir, "scripts");
     char *cuts_dir = M_JoinPath(m_Context.trx_dir, "cuts");
     char *fmv_dir = M_JoinPath(m_Context.trx_dir, "fmv");
@@ -772,7 +766,6 @@ static void M_SeedResolverCaches(void)
         legacy_data_dir,
         legacy_levels_dir,
         legacy_images_dir,
-        legacy_injections_dir,
         legacy_scripts_dir,
         cuts_dir,
         fmv_dir,
@@ -795,7 +788,6 @@ static void M_SeedResolverCaches(void)
     Memory_FreePointer(&base_mod_dir);
     Memory_FreePointer(&current_mod_dir);
     Memory_FreePointer(&legacy_scripts_dir);
-    Memory_FreePointer(&legacy_injections_dir);
     Memory_FreePointer(&legacy_images_dir);
     Memory_FreePointer(&legacy_levels_dir);
     Memory_FreePointer(&legacy_data_dir);
@@ -1094,8 +1086,6 @@ char *GamePath_ExpandVars(const char *const in)
     char *mod_dir = M_GetCurrentModDir();
     char *levels_dir = M_GetBaseDirForDynamicPath(GAME_DYNAMIC_PATH_LEVEL_FILE);
     char *images_dir = M_GetBaseDirForDynamicPath(GAME_DYNAMIC_PATH_IMAGE_FILE);
-    char *injections_dir =
-        M_GetBaseDirForDynamicPath(GAME_DYNAMIC_PATH_INJECTION_FILE);
     char *scripts_dir =
         M_GetBaseDirForDynamicPath(GAME_DYNAMIC_PATH_LEVEL_SCRIPT_FILE);
     char *base_mod_dir = M_GetBaseModDir();
@@ -1109,7 +1099,6 @@ char *GamePath_ExpandVars(const char *const in)
         { "%mod%", mod_id != nullptr ? mod_id : "" },
         { "%levels_dir%", levels_dir },
         { "%images_dir%", images_dir },
-        { "%injections_dir%", injections_dir },
         { "%scripts_dir%", scripts_dir },
         { "%base_mod_dir%", base_mod_dir },
         { "%base_mod%", base_mod_id != nullptr ? base_mod_id : "" },
@@ -1122,7 +1111,6 @@ char *GamePath_ExpandVars(const char *const in)
     Memory_FreePointer(&tr_version);
     Memory_FreePointer(&base_mod_dir);
     Memory_FreePointer(&scripts_dir);
-    Memory_FreePointer(&injections_dir);
     Memory_FreePointer(&images_dir);
     Memory_FreePointer(&levels_dir);
     Memory_FreePointer(&mod_dir);

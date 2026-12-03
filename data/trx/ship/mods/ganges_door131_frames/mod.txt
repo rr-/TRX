@@ -1,0 +1,6 @@
+id("ganges_door131_frames")
+
+game(tr3)
+
+level("quadchas.tr2", hash=0x4629a086ab00cec5)
+include("frame_replace.txt")

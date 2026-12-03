@@ -1,0 +1,11 @@
+id("tibet_textures")
+when(visuals.fix_texture_issues)
+
+game(tr2)
+
+level("skidoo.tr2", hash=0x9352e351d39a3dd0)
+
+append("content.wad2", slot=72, as=smashable_1)
+append("content.wad2", slot=73, as=smashable_2)
+include("mesh_edits.txt")
+include("room_edits.txt")

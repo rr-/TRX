@@ -1,0 +1,8 @@
+id("door110_sfx")
+
+game(tr2)
+
+level("deck.tr2", hash=0x9554d971eb425294)
+
+anim_command_edit(object=110, anim=1, commands=[sound_fx(frame=0, effect=64)])
+anim_command_edit(object=110, anim=3, commands=[sound_fx(frame=0, effect=64)])

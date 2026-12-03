@@ -1,0 +1,10 @@
+id("lara_extra")
+
+game(tr1)
+append("tr1/content.wad2", slot=5, as=lara_extra)
+
+game(tr2)
+append("tr2/content.wad2", slot=12, as=lara_extra)
+
+game(tr3)
+append("tr3/content.wad2", slot=13, as=lara_extra)

@@ -1,0 +1,8 @@
+id("vilcabamba_door_sfx")
+
+game(tr1)
+
+level("level2.phd", hash=0xe335bfb80af7eeca)
+
+anim_command_edit(object=59, anim=1, commands=[sound_fx(frame=1, effect=162)])
+anim_command_edit(object=59, anim=2, commands=[sound_fx(frame=1, effect=162)])

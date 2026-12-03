@@ -1,0 +1,5 @@
+id("india_sky")
+
+game(tr3)
+
+append("content.wad2", slot=355, as=skybox)

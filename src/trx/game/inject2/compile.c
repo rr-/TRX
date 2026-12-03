@@ -1,12 +1,16 @@
 #include <trx/game/inject2/compile.h>
 
 #include <trx/av/image.h>
+#include <trx/core/file.h>
 #include <trx/core/filesystem.h>
 #include <trx/core/hash.h>
 #include <trx/core/json.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/utils.h>
+#include <trx/core/vector.h>
 #include <trx/game/catalog/manager.h>
+#include <trx/game/inject/canonical.h>
 #include <trx/game/inject2/layout.h>
 #include <trx/game/inject2/manifest.h>
 #include <trx/game/inject2/wad2.h>
@@ -14,11 +18,13 @@
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define M_MAX_SYMBOLS 1024
 #define M_TEST_STRUCTURE_HASH 5
 #define M_MAX_HASHED_RECORDS 512
+#define M_CALL_KEY "_call"
 
 typedef struct {
     uint8_t *data;
@@ -29,16 +35,43 @@ typedef struct {
 typedef struct {
     int32_t context;
     int32_t slot;
-    const char *name;
+    char *name;
 } M_SYMBOL;
+
+// A name that the mod mints. payload is the number of the last payload whose
+// symbol table lists the name.
+typedef struct {
+    int32_t context;
+    int32_t slot;
+    char *name;
+    int32_t payload;
+} M_NAME;
+
+// The paths of the files that a compile tried to read, one on each line.
+typedef struct {
+    M_BUF text;
+} M_INPUTS;
 
 typedef struct {
     const char *dir;
     ZIP *zip;
+    // Gets the files that the compile reads, or nullptr.
+    M_INPUTS *inputs;
+    // The symbol table of the payload that is compiling.
     M_SYMBOL symbols[M_MAX_SYMBOLS];
     int32_t symbol_count;
+    // The names that the payloads so far mint, which later payloads can use.
+    M_NAME names[M_MAX_SYMBOLS];
+    int32_t name_count;
+    int32_t payload;
     const INJECT2_WAD2_SLOT *slots;
     int32_t slot_count;
+    // The call that is compiling, which the first error names.
+    const MOD_MANIFEST *manifest;
+    const MOD_CALL *call;
+    char *id;
+    // The game whose calls are compiled.
+    int32_t game;
     char *error;
 } M_CTX;
 
@@ -66,6 +99,60 @@ typedef struct {
     INJECT2_PAYLOAD *items;
     int32_t count;
 } M_PAYLOADS;
+
+typedef struct {
+    // The gates of a call as written, and sorted to compare them.
+    char *text;
+    char *key;
+} M_GATES;
+
+typedef struct {
+    const char *kind;
+    const char *list;
+    const char *field;
+} M_FACE_LIST;
+
+typedef struct {
+    int64_t room;
+    int32_t num_vertices;
+    int32_t num_quads;
+    int32_t num_triangles;
+    int32_t num_sprites;
+    int32_t num_static3ds;
+} M_ROOM_GROWTH;
+
+// The room calls that take a list of faces and write one record per face.
+static const char *const m_FaceTypes[] = {
+    "textured_quad",
+    "textured_triangle",
+    "coloured_quad",
+    "coloured_triangle",
+};
+
+static MOD_VALUE m_ZeroCentre[] = {
+    { .type = MOD_VALUE_INT },
+    { .type = MOD_VALUE_INT },
+    { .type = MOD_VALUE_INT },
+};
+
+// The arguments that mesh_edit takes when a call leaves them out.
+static const char *const m_MeshEditKeys[] = {
+    "centre", "coll_radius", "face_edits", "vertex_edits", "face_effects",
+};
+static const MOD_VALUE m_MeshEditDefaults[] = {
+    { .type = MOD_VALUE_LIST, .count = 3, .items = m_ZeroCentre },
+    { .type = MOD_VALUE_INT },
+    { .type = MOD_VALUE_LIST },
+    { .type = MOD_VALUE_LIST },
+    { .type = MOD_VALUE_LIST },
+};
+
+static const M_FACE_LIST m_FaceLists[] = {
+    { "set_ps1_semi_transparent", "faces", "face" },
+    { "set_double_sided", "faces", "face" },
+    { "rotate_face", "faces", "face" },
+    { "reface", "target_faces", "target_face" },
+};
 
 static void M_Put(M_BUF *const buf, const void *const data, const size_t size)
 {
@@ -106,9 +193,33 @@ static bool M_Fail(M_CTX *const ctx, const char *const fmt, ...)
         char text[512];
         vsnprintf(text, sizeof(text), fmt, va);
         va_end(va);
-        ctx->error = Memory_DupStr(text);
+        ctx->error = ctx->call != nullptr
+            ? String_Format(
+                  "%s:%d:%d: %s", ctx->call->file, ctx->call->line,
+                  ctx->call->column, text)
+            : String_Format("%s: %s", ctx->id, text);
     }
     return false;
+}
+
+static void M_AddInput(const M_CTX *const ctx, const char *const path)
+{
+    if (ctx->inputs == nullptr) {
+        return;
+    }
+    M_BUF *const text = &ctx->inputs->text;
+    const size_t length = strlen(path);
+    for (size_t at = 0; at < text->size;) {
+        const uint8_t *const end =
+            memchr(text->data + at, '\n', text->size - at);
+        const size_t line = (size_t)(end - (text->data + at));
+        if (line == length && memcmp(text->data + at, path, length) == 0) {
+            return;
+        }
+        at += line + 1;
+    }
+    M_Put(text, path, length);
+    M_Put(text, "\n", 1);
 }
 
 // Reads a file of the mod, from its zip or from its folder.
@@ -125,6 +236,7 @@ static bool M_LoadFile(
         return IS_OK(Zip_Read(ctx->zip, rel, out_data, out_size));
     }
     char *const path = String_Format("%s/%s", ctx->dir, rel);
+    M_AddInput(ctx, path);
     const bool ok = IS_OK(FS_Load(path, out_data, out_size));
     Memory_Free(path);
     return ok;
@@ -421,12 +533,44 @@ static bool M_EncodeField(
     return true;
 }
 
+static bool M_HasField(const M_RECORD *const record, const char *const name)
+{
+    for (int32_t i = 0; record != nullptr && i < record->field_count; i++) {
+        if (strcmp(record->fields[i].name, name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool M_CheckKeys(
+    M_CTX *const ctx, const M_RECORD *const record,
+    const M_RECORD *const kind_record, const JSON_OBJECT *const obj)
+{
+    for (const JSON_OBJECT_ELEMENT *e = obj->start; e != nullptr; e = e->next) {
+        if (strcmp(e->name->string, "kind") != 0
+            && strcmp(e->name->string, M_CALL_KEY) != 0
+            && !M_HasField(record, e->name->string)
+            && !M_HasField(kind_record, e->name->string)) {
+            return M_Fail(
+                ctx, "%s: unknown argument %s", record->name, e->name->string);
+        }
+    }
+    return true;
+}
+
 static bool M_EncodeFields(
     M_CTX *const ctx, M_BUF *const buf, const M_RECORD *const record,
     const JSON_OBJECT *const obj)
 {
     for (int32_t i = 0; i < record->field_count; i++) {
         const M_FIELD *const field = &record->fields[i];
+        if (field->name[0] == '\0') {
+            if (!M_PutScalar(ctx, buf, field->type, 0)) {
+                return false;
+            }
+            continue;
+        }
         if (!M_EncodeField(
                 ctx, buf, field, JSON_ObjectGetValue(obj, field->name))) {
             return false;
@@ -460,8 +604,15 @@ static bool M_EncodeRecord(
         return M_Fail(ctx, "%s: expected an object", record->name);
     }
 
+    const int32_t call_index = JSON_ObjectGetInt(obj, M_CALL_KEY, -1);
+    if (call_index >= 0 && ctx->manifest != nullptr
+        && call_index < ctx->manifest->count) {
+        ctx->call = &ctx->manifest->calls[call_index];
+    }
+
     if (record->cases == nullptr) {
-        return M_EncodeFields(ctx, buf, record, obj);
+        return M_CheckKeys(ctx, record, nullptr, obj)
+            && M_EncodeFields(ctx, buf, record, obj);
     }
 
     const char *const kind = JSON_ObjectGetString(obj, "kind", nullptr);
@@ -470,7 +621,8 @@ static bool M_EncodeRecord(
         if (strcmp(c->name, kind) != 0) {
             continue;
         }
-        return M_PutScalar(
+        return M_CheckKeys(ctx, record, c->record, obj)
+            && M_PutScalar(
                    ctx, buf, record->discriminator_type, c->discriminator)
             && M_EncodeFields(ctx, buf, record, obj)
             && M_EncodeFields(ctx, buf, c->record, obj);
@@ -519,6 +671,39 @@ static const INJECT2_BLOCK *M_FindBlock(const char *const name)
     return nullptr;
 }
 
+// Rewrites the body of an anim_frames block in place from the canonical
+// records to the native layout of the game: the frame layout, the frame
+// count, the byte offset and rotation count of each frame, then the native
+// words.
+static void M_PackFrames(
+    M_CTX *const ctx, M_BUF *const body, const uint32_t count)
+{
+    TRX_FILE *const src = File_OpenBuffer((const char *)body->data, body->size);
+    VECTOR *const offsets = Vector_Create(sizeof(int32_t));
+    VECTOR *const rot_counts = Vector_Create(sizeof(int32_t));
+    char *native = nullptr;
+    const int32_t native_size = InjectCanonical_TranscodeAnimFrames(
+        src, (int32_t)count, ctx->game, &native, offsets, rot_counts);
+    File_Close(src);
+
+    M_Free(body);
+    M_PutU32(body, (uint32_t)InjectCanonical_GetFrameLayout(ctx->game));
+    M_PutU32(body, count);
+    for (int32_t i = 0; i < (int32_t)count; i++) {
+        M_PutU32(body, *(const uint32_t *)Vector_Get(offsets, i));
+    }
+    for (int32_t i = 0; i < (int32_t)count; i++) {
+        M_PutU32(body, *(const uint32_t *)Vector_Get(rot_counts, i));
+    }
+    if (native_size > 0) {
+        M_Put(body, native, (size_t)native_size);
+    }
+
+    Memory_FreePointer(&native);
+    Vector_Free(offsets);
+    Vector_Free(rot_counts);
+}
+
 // Writes one block: its type, element count and length, then its records.
 static bool M_EncodeBlock(
     M_CTX *const ctx, M_BUF *const out, const INJECT2_BLOCK *const block,
@@ -551,13 +736,17 @@ static bool M_EncodeBlock(
                     ctx->symbols[ctx->symbol_count++] = (M_SYMBOL) {
                         .context = JSON_ObjectGetInt(sym, "context", -1),
                         .slot = JSON_ObjectGetInt(sym, "slot", -1),
-                        .name = JSON_ObjectGetString(sym, "name", ""),
+                        .name = Memory_DupStr(
+                            JSON_ObjectGetString(sym, "name", "")),
                     };
                 }
             }
         }
     }
 
+    if (ok && strcmp(block->name, "anim_frames") == 0) {
+        M_PackFrames(ctx, &body, (uint32_t)arr->length);
+    }
     if (ok) {
         M_PutU32(out, (uint32_t)block->block_type);
         M_PutU32(out, (uint32_t)arr->length);
@@ -566,6 +755,33 @@ static bool M_EncodeBlock(
     }
     M_Free(&body);
     return ok;
+}
+
+static bool M_HasWadCommands(
+    const INJECT2_WAD2_BLOCK *const blocks, const int32_t count)
+{
+    const INJECT2_BLOCK *const commands = M_FindBlock("anim_commands");
+    for (int32_t i = 0; i < count; i++) {
+        if (blocks[i].chunk_type == commands->chunk_type
+            && blocks[i].block_type == commands->block_type
+            && blocks[i].count != 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool M_HasBlock(const JSON_ARRAY *const blocks, const char *const name)
+{
+    for (const JSON_ARRAY_ELEMENT *e = blocks ? blocks->start : nullptr;
+         e != nullptr; e = e->next) {
+        const JSON_OBJECT *const obj = JSON_ValueAsObject(e->value);
+        if (obj != nullptr && obj->start != nullptr
+            && strcmp(obj->start->name->string, name) == 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Writes the blocks grouped into chunks, the chunks in the order the format
@@ -602,7 +818,16 @@ static bool M_EncodeChunks(
         Memory_FreePointer(&error);
         Memory_FreePointer(&file);
     }
+    if (ok && M_HasWadCommands(wad_blocks, wad_count)
+        && M_HasBlock(blocks, "anim_cmd_edits")) {
+        ok = M_Fail(
+            ctx,
+            "the animation commands of the wad2 file and anim_command_edit"
+            " cannot be in one payload; move one of them to another mod or"
+            " section");
+    }
 
+    const INJECT2_BLOCK *const frames = M_FindBlock("anim_frames");
     for (const INJECT2_CHUNK *chunk = g_Inject2Chunks;
          ok && chunk->chunk_type >= 0; chunk++) {
         M_BUF body = {};
@@ -620,10 +845,17 @@ static bool M_EncodeChunks(
                     if (wad_blocks[i].chunk_type != chunk->chunk_type) {
                         continue;
                     }
+                    M_BUF data = {};
+                    M_Put(&data, wad_blocks[i].data, wad_blocks[i].size);
+                    if (wad_blocks[i].chunk_type == frames->chunk_type
+                        && wad_blocks[i].block_type == frames->block_type) {
+                        M_PackFrames(ctx, &data, wad_blocks[i].count);
+                    }
                     M_PutU32(&body, (uint32_t)wad_blocks[i].block_type);
                     M_PutU32(&body, wad_blocks[i].count);
-                    M_PutU32(&body, (uint32_t)wad_blocks[i].size);
-                    M_Put(&body, wad_blocks[i].data, wad_blocks[i].size);
+                    M_PutU32(&body, (uint32_t)data.size);
+                    M_PutBuf(&body, &data);
+                    M_Free(&data);
                     block_count++;
                 }
                 continue;
@@ -672,7 +904,9 @@ static bool M_ResolveSlot(
     const int32_t slot =
         id == NO_CATALOG_ID ? -1 : Catalog_IDToSlot(context, id, -1);
     if (slot < 0) {
-        return M_Fail(ctx, "the catalog has no slot named %s", arg->text);
+        return M_Fail(
+            ctx, "the catalog of tr%d has no slot named %s", ctx->game,
+            arg->text);
     }
     *out = slot;
     return true;
@@ -693,11 +927,37 @@ static void M_PutNumber(M_BUF *const buf, const int64_t number)
 static bool M_RenderValue(
     M_CTX *ctx, M_BUF *buf, const MOD_VALUE *value, const char *kind);
 
+static bool M_IsFaceTypeKey(const char *const key)
+{
+    return strcmp(key, "face_type") == 0
+        || strcmp(key, "source_face_type") == 0;
+}
+
+static bool M_RenderFaceType(
+    M_CTX *const ctx, M_BUF *const buf, const char *const key,
+    const MOD_VALUE *const value)
+{
+    for (size_t i = 0;
+         value->type == MOD_VALUE_NAME && i < ARRAY_SIZE(m_FaceTypes); i++) {
+        if (strcmp(value->text, m_FaceTypes[i]) == 0) {
+            M_PutNumber(buf, (int64_t)i);
+            return true;
+        }
+    }
+    return M_Fail(
+        ctx,
+        "%s takes textured_quad, textured_triangle, coloured_quad or "
+        "coloured_triangle",
+        key);
+}
+
 // Writes the arguments of a call as the fields of an object, and the name of
-// the call as its kind when kind is not nullptr.
+// the call as its kind when kind is not nullptr. A call_index of 0 or more adds
+// the index of the manifest call as M_CALL_KEY, which errors in the object
+// name.
 static bool M_RenderFields(
     M_CTX *const ctx, M_BUF *const buf, const MOD_VALUE *const call,
-    const char *const kind)
+    const char *const kind, const int32_t call_index)
 {
     bool has_kind = false;
     for (int32_t i = 0; i < call->count; i++) {
@@ -706,7 +966,15 @@ static bool M_RenderFields(
     }
     M_PutText(buf, "{");
     bool first = true;
+    if (call_index >= 0) {
+        M_PutText(buf, M_CALL_KEY ":");
+        M_PutNumber(buf, call_index);
+        first = false;
+    }
     if (kind != nullptr && !has_kind) {
+        if (!first) {
+            M_PutText(buf, ",");
+        }
         M_PutText(buf, "kind:\"");
         M_PutText(buf, kind);
         M_PutText(buf, "\"");
@@ -722,7 +990,11 @@ static bool M_RenderFields(
         first = false;
         M_PutText(buf, call->keys[i]);
         M_PutText(buf, ":");
-        if (!M_RenderValue(ctx, buf, &call->items[i], nullptr)) {
+        if (M_IsFaceTypeKey(call->keys[i])) {
+            if (!M_RenderFaceType(ctx, buf, call->keys[i], &call->items[i])) {
+                return false;
+            }
+        } else if (!M_RenderValue(ctx, buf, &call->items[i], nullptr)) {
             return false;
         }
     }
@@ -772,9 +1044,141 @@ static bool M_RenderValue(
             return ok;
         }
         return M_RenderFields(
-            ctx, buf, value, kind != nullptr ? kind : value->text);
+            ctx, buf, value, kind != nullptr ? kind : value->text, -1);
     }
     return false;
+}
+
+static int32_t M_FindKey(const MOD_VALUE *const call, const char *const key)
+{
+    for (int32_t i = 0; i < call->count; i++) {
+        if (call->keys[i] != nullptr && strcmp(call->keys[i], key) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static MOD_VALUE M_CopyArgs(const MOD_VALUE *const call, const int32_t extra)
+{
+    MOD_VALUE copy = *call;
+    copy.count = call->count + extra;
+    copy.keys = Memory_Alloc(sizeof(char *) * (size_t)copy.count);
+    copy.items = Memory_Alloc(sizeof(MOD_VALUE) * (size_t)copy.count);
+    memcpy(copy.keys, call->keys, sizeof(char *) * (size_t)call->count);
+    memcpy(copy.items, call->items, sizeof(MOD_VALUE) * (size_t)call->count);
+    return copy;
+}
+
+static void M_FreeArgs(MOD_VALUE *const copy)
+{
+    Memory_Free(copy->keys);
+    Memory_Free(copy->items);
+}
+
+static void M_PutRecord(M_BLOCK_TEXT *const block)
+{
+    if (!block->first) {
+        M_PutText(&block->records, ",");
+    }
+    block->first = false;
+}
+
+// Writes a room add_face call with the face type that the number of vertices
+// gives.
+static bool M_RenderRoomAddFace(
+    M_CTX *const ctx, M_BLOCK_TEXT *const block, const MOD_VALUE *const call,
+    const int32_t call_index)
+{
+    if (M_FindKey(call, "face_type") >= 0) {
+        return M_Fail(
+            ctx, "add_face: the number of vertices gives the face type");
+    }
+    const int32_t vertices_idx = M_FindKey(call, "vertices");
+    const MOD_VALUE *const vertices =
+        vertices_idx >= 0 ? &call->items[vertices_idx] : nullptr;
+    if (vertices == nullptr || vertices->type != MOD_VALUE_LIST
+        || (vertices->count != 3 && vertices->count != 4)) {
+        return M_Fail(ctx, "add_face: vertices takes 3 or 4 vertices");
+    }
+    MOD_VALUE face_call = M_CopyArgs(call, 1);
+    face_call.keys[call->count] = "face_type";
+    face_call.items[call->count] = (MOD_VALUE) {
+        .type = MOD_VALUE_NAME,
+        .text = (char *)(vertices->count == 4 ? "textured_quad"
+                                              : "textured_triangle"),
+    };
+    M_PutRecord(block);
+    const bool ok = M_RenderFields(
+        ctx, &block->records, &face_call, "add_face", call_index);
+    M_FreeArgs(&face_call);
+    return ok;
+}
+
+static bool M_RenderMeshEdit(
+    M_CTX *const ctx, M_BLOCK_TEXT *const block, const MOD_VALUE *const call,
+    const int32_t call_index)
+{
+    MOD_VALUE edit = M_CopyArgs(call, ARRAY_SIZE(m_MeshEditKeys));
+    edit.count = call->count;
+    for (size_t i = 0; i < ARRAY_SIZE(m_MeshEditKeys); i++) {
+        if (M_FindKey(call, m_MeshEditKeys[i]) < 0) {
+            edit.keys[edit.count] = (char *)m_MeshEditKeys[i];
+            edit.items[edit.count] = m_MeshEditDefaults[i];
+            edit.count++;
+        }
+    }
+    M_PutRecord(block);
+    const bool ok =
+        M_RenderFields(ctx, &block->records, &edit, nullptr, call_index);
+    M_FreeArgs(&edit);
+    return ok;
+}
+
+static bool M_RenderCall(
+    M_CTX *const ctx, M_BLOCK_TEXT *const block, const MOD_VALUE *const call,
+    const char *const kind, const int32_t call_index)
+{
+    if (kind == nullptr && strcmp(block->name, "mesh_edits") == 0) {
+        return M_RenderMeshEdit(ctx, block, call, call_index);
+    }
+    if (kind != nullptr && strcmp(kind, "add_face") == 0) {
+        return M_RenderRoomAddFace(ctx, block, call, call_index);
+    }
+    const M_FACE_LIST *face_list = nullptr;
+    int32_t list_idx = -1;
+    for (size_t i = 0; kind != nullptr && i < ARRAY_SIZE(m_FaceLists); i++) {
+        if (strcmp(m_FaceLists[i].kind, kind) == 0) {
+            face_list = &m_FaceLists[i];
+            list_idx = M_FindKey(call, face_list->list);
+        }
+    }
+    if (list_idx < 0) {
+        M_PutRecord(block);
+        return M_RenderFields(ctx, &block->records, call, kind, call_index);
+    }
+
+    const MOD_VALUE *const list = &call->items[list_idx];
+    if (M_FindKey(call, face_list->field) >= 0) {
+        return M_Fail(
+            ctx, "%s: give either %s or %s", kind, face_list->field,
+            face_list->list);
+    }
+    if (list->type != MOD_VALUE_LIST || list->count == 0) {
+        return M_Fail(
+            ctx, "%s: %s takes a list of one or more faces", kind,
+            face_list->list);
+    }
+    MOD_VALUE face_call = M_CopyArgs(call, 0);
+    face_call.keys[list_idx] = (char *)face_list->field;
+    bool ok = true;
+    for (int32_t i = 0; ok && i < list->count; i++) {
+        face_call.items[list_idx] = list->items[i];
+        M_PutRecord(block);
+        ok = M_RenderFields(ctx, &block->records, &face_call, kind, call_index);
+    }
+    M_FreeArgs(&face_call);
+    return ok;
 }
 
 // Writes the records of a set_ps1_semi_transparent call that names a file: the
@@ -796,11 +1200,11 @@ static bool M_RenderBlendFile(
             M_PutText(buf, ",");
         }
         *first = false;
-        M_PutText(buf, "{kind:\"set_ps1_semi_transparent\",room_index:");
+        M_PutText(buf, "{kind:\"set_ps1_semi_transparent\",room:");
         M_PutNumber(buf, p[0] | (p[1] << 8));
         M_PutText(buf, ",face_type:");
         M_PutNumber(buf, p[2]);
-        M_PutText(buf, ",target_index:");
+        M_PutText(buf, ",face:");
         M_PutNumber(buf, p[3] | (p[4] << 8));
         M_PutText(buf, ",semi_transparent:1}");
     }
@@ -937,7 +1341,8 @@ static bool M_RenderRecordFile(
 }
 
 // A name with a namespace that has no slot in the catalog is minted when the
-// mod is injected, so it is written as a symbol of the file.
+// mod is injected, so it is written as a symbol of the file. Only the as
+// argument of an append call and of a sample call can introduce such a name.
 static bool M_IsMinted(const CATALOG_CONTEXT context, const MOD_ARG *const arg)
 {
     if (arg == nullptr || arg->text == nullptr
@@ -948,16 +1353,105 @@ static bool M_IsMinted(const CATALOG_CONTEXT context, const MOD_ARG *const arg)
     return id == NO_CATALOG_ID || Catalog_IDToSlot(context, id, -1) < 0;
 }
 
+static const M_NAME *M_FindName(
+    const M_CTX *const ctx, const int32_t context, const char *const name)
+{
+    for (int32_t i = 0; i < ctx->name_count; i++) {
+        if (ctx->names[i].context == context
+            && strcmp(ctx->names[i].name, name) == 0) {
+            return &ctx->names[i];
+        }
+    }
+    return nullptr;
+}
+
+static void M_PutSymbol(
+    M_BUF *const buf, const int32_t context, const int32_t slot,
+    const char *const name)
+{
+    char *const entry = String_Format(
+        "{context:%d,slot:%d,name:\"%s\",flags:0},", context, slot, name);
+    M_PutText(buf, entry);
+    Memory_Free(entry);
+}
+
+// Adds a name that the payload mints to the names of the mod and to the
+// symbols of the payload.
+static bool M_MintName(
+    M_CTX *const ctx, M_BUF *const symbols, const int32_t context,
+    const int32_t slot, const char *const name)
+{
+    if (M_FindName(ctx, context, name) != nullptr) {
+        return M_Fail(ctx, "%s is added twice", name);
+    }
+    if (ctx->name_count >= M_MAX_SYMBOLS) {
+        return M_Fail(ctx, "too many symbols");
+    }
+    ctx->names[ctx->name_count++] = (M_NAME) {
+        .context = context,
+        .slot = slot,
+        .name = Memory_DupStr(name),
+        .payload = ctx->payload,
+    };
+    M_PutSymbol(symbols, context, slot, name);
+    return true;
+}
+
+// Adds to the symbols of the payload each name of an earlier payload that
+// value refers to with symbol(name). A sample name takes the next free sample
+// slot of the payload.
+static void M_PutSymbolRefs(
+    M_CTX *const ctx, M_BUF *const symbols, int32_t *const sample_count,
+    const MOD_VALUE *const value)
+{
+    if (value->type == MOD_VALUE_CALL && strcmp(value->text, "symbol") == 0
+        && value->count == 1 && value->keys[0] == nullptr
+        && (value->items[0].type == MOD_VALUE_NAME
+            || value->items[0].type == MOD_VALUE_STRING)) {
+        for (int32_t i = 0; i < ctx->name_count; i++) {
+            M_NAME *const name = &ctx->names[i];
+            if (name->payload == ctx->payload
+                || strcmp(name->name, value->items[0].text) != 0) {
+                continue;
+            }
+            name->payload = ctx->payload;
+            const int32_t slot =
+                name->context == 0 ? name->slot : (*sample_count)++;
+            M_PutSymbol(symbols, name->context, slot, name->name);
+        }
+        return;
+    }
+    if (value->type == MOD_VALUE_CALL || value->type == MOD_VALUE_LIST) {
+        for (int32_t i = 0; i < value->count; i++) {
+            M_PutSymbolRefs(ctx, symbols, sample_count, &value->items[i]);
+        }
+    }
+}
+
+static void M_DropNames(M_CTX *const ctx, const int32_t count)
+{
+    while (ctx->name_count > count) {
+        Memory_Free(ctx->names[--ctx->name_count].name);
+    }
+}
+
+static void M_ClearSymbols(M_CTX *const ctx)
+{
+    for (int32_t i = 0; i < ctx->symbol_count; i++) {
+        Memory_Free(ctx->symbols[i].name);
+    }
+    ctx->symbol_count = 0;
+}
+
 // Adds a sample to the list, or joins it to the entry before it when that one
 // has the same id and values.
 static bool M_AddSample(
-    M_CTX *const ctx, M_SAMPLES *const list, const int32_t line,
-    const int32_t id, const int64_t params[5], const char *const file)
+    M_CTX *const ctx, M_SAMPLES *const list, const int32_t id,
+    const int64_t params[5], const char *const file)
 {
     if (list->count > 0 && id == list->last_id) {
         if (memcmp(params, list->last_params, sizeof(list->last_params)) != 0) {
-            return M_Fail(
-                ctx, "line %d: sample %d repeats with other values", line, id);
+            return M_Fail(ctx, "sample %d repeats with other values", id);
         }
         // Drops the closing "]}," of the previous entry.
         const size_t length = strlen(list->text);
@@ -1009,15 +1503,53 @@ static bool M_GetInt(
     return true;
 }
 
-// Writes the records of an animation command. Each call becomes the 16-bit
-// words that the command holds in the level: the type, then its payload.
+static bool M_CheckNames(
+    M_CTX *const ctx, const MOD_VALUE *const record,
+    const char *const *const names)
+{
+    for (int32_t i = 0; i < record->count; i++) {
+        if (record->keys[i] == nullptr) {
+            return M_Fail(ctx, "%s: an argument has no name", record->text);
+        }
+        bool known = false;
+        for (int32_t j = 0; names[j] != nullptr; j++) {
+            known |= strcmp(names[j], record->keys[i]) == 0;
+        }
+        if (!known) {
+            return M_Fail(
+                ctx, "%s: unknown argument %s", record->text, record->keys[i]);
+        }
+    }
+    return true;
+}
+
+// Writes the records of an animation command: the 16-bit words that the
+// command holds in the level, the type first, then its payload. Adds the
+// number of words to word_count.
 static bool M_RenderAnimCommand(
     M_CTX *const ctx, M_BUF *const buf, const char *const kind,
-    const MOD_VALUE *const record, bool *const first)
+    const MOD_VALUE *const record, bool *const first, int32_t *const word_count)
 {
+    static const char *const move_names[] = { "x", "y", "z", nullptr };
+    static const char *const jump_names[] = { "fall_speed", "speed", nullptr };
+    static const char *const effect_names[] = {
+        "frame", "effect", "fx_type", "environment", nullptr,
+    };
+    static const char *const no_names[] = { nullptr };
     int64_t words[4] = {};
     int32_t count = 0;
-    bool ok = true;
+    bool is_effect = false;
+    bool ok = M_CheckNames(
+        ctx, record,
+        strcmp(kind, "move_origin") == 0         ? move_names
+            : strcmp(kind, "jump_velocity") == 0 ? jump_names
+            : strcmp(kind, "attack_ready") == 0
+                || strcmp(kind, "deactivate") == 0
+            ? no_names
+            : effect_names);
+    if (!ok) {
+        return false;
+    }
     if (strcmp(kind, "move_origin") == 0) {
         ok = M_GetInt(ctx, record, "x", true, &words[1])
             && M_GetInt(ctx, record, "y", true, &words[2])
@@ -1039,8 +1571,8 @@ static bool M_RenderAnimCommand(
         int64_t effect_num = 0;
         int64_t fx_type = 0;
         int64_t environment = 0;
-        ok = M_GetInt(ctx, record, "frame_num", true, &words[1])
-            && M_GetInt(ctx, record, "effect_num", true, &effect_num)
+        ok = M_GetInt(ctx, record, "frame", true, &words[1])
+            && M_GetInt(ctx, record, "effect", true, &effect_num)
             && M_GetInt(ctx, record, "fx_type", false, &fx_type);
         const MOD_VALUE *const name = M_GetField(record, "environment");
         if (ok && name != nullptr) {
@@ -1054,9 +1586,26 @@ static bool M_RenderAnimCommand(
                 ok = M_Fail(ctx, "environment: unknown %s", name->text);
             }
         }
+        if (ok && words[1] < 0) {
+            ok = M_Fail(
+                ctx,
+                "frame: %lld is negative; the frame counts from the first"
+                " frame of the animation",
+                (long long)words[1]);
+        }
         words[0] = strcmp(kind, "sound_fx") == 0 ? 5 : 6;
         words[2] = effect_num | (environment << 14) | fx_type;
         count = 3;
+        is_effect = true;
+    }
+    for (int32_t i = 1; ok && i < count; i++) {
+        const bool packed = i == 2 && is_effect;
+        const int64_t low = packed ? 0 : INT16_MIN;
+        const int64_t high = packed ? UINT16_MAX : INT16_MAX;
+        if (words[i] < low || words[i] > high) {
+            ok = M_Fail(
+                ctx, "%s: %lld is out of range", kind, (long long)words[i]);
+        }
     }
     for (int32_t i = 0; ok && i < count; i++) {
         if (!*first) {
@@ -1067,6 +1616,81 @@ static bool M_RenderAnimCommand(
         M_PutNumber(buf, words[i]);
         M_PutText(buf, "}");
     }
+    *word_count += count;
+    return ok;
+}
+
+// Writes an anim_command_edit call: its commands go to anim_commands, which
+// it adds to blocks when needed, and the edit gives the number of words and
+// commands that it takes from there.
+static bool M_RenderAnimCommandEdit(
+    M_CTX *const ctx, M_BLOCK_TEXT *const edits, M_BLOCK_TEXT *const blocks,
+    int32_t *const block_count, const MOD_VALUE *const record,
+    const int32_t call_index)
+{
+    static const char *const names[] = {
+        "object",
+        "anim",
+        "commands",
+        nullptr,
+    };
+    static const char *const kinds[] = {
+        "move_origin", "jump_velocity", "attack_ready",
+        "deactivate",  "sound_fx",      "effect",
+    };
+    if (!M_CheckNames(ctx, record, names)) {
+        return false;
+    }
+    const int32_t list_idx = M_FindKey(record, "commands");
+    if (list_idx < 0 || record->items[list_idx].type != MOD_VALUE_LIST) {
+        return M_Fail(ctx, "anim_command_edit: commands takes a list");
+    }
+    const MOD_VALUE *const list = &record->items[list_idx];
+    M_BLOCK_TEXT *commands = nullptr;
+    for (int32_t i = 0; i < *block_count; i++) {
+        if (strcmp(blocks[i].name, "anim_commands") == 0) {
+            commands = &blocks[i];
+        }
+    }
+    if (commands == nullptr && list->count > 0) {
+        commands = &blocks[(*block_count)++];
+        *commands = (M_BLOCK_TEXT) {
+            .name = Memory_DupStr("anim_commands"),
+            .first = true,
+        };
+    }
+    int32_t word_count = 0;
+    for (int32_t i = 0; i < list->count; i++) {
+        const MOD_VALUE *const command = &list->items[i];
+        bool known = false;
+        for (size_t j = 0;
+             command->type == MOD_VALUE_CALL && j < ARRAY_SIZE(kinds); j++) {
+            known |= strcmp(command->text, kinds[j]) == 0;
+        }
+        if (!known) {
+            return M_Fail(
+                ctx,
+                "commands: expected move_origin, jump_velocity,"
+                " attack_ready, deactivate, sound_fx or effect");
+        }
+        if (!M_RenderAnimCommand(
+                ctx, &commands->records, command->text, command,
+                &commands->first, &word_count)) {
+            return false;
+        }
+    }
+
+    MOD_VALUE edit = M_CopyArgs(record, 1);
+    edit.keys[list_idx] = (char *)"raw_count";
+    edit.items[list_idx] =
+        (MOD_VALUE) { .type = MOD_VALUE_INT, .number = word_count };
+    edit.keys[record->count] = (char *)"total_count";
+    edit.items[record->count] =
+        (MOD_VALUE) { .type = MOD_VALUE_INT, .number = list->count };
+    M_PutRecord(edits);
+    const bool ok =
+        M_RenderFields(ctx, &edits->records, &edit, nullptr, call_index);
+    M_FreeArgs(&edit);
     return ok;
 }
 
@@ -1115,24 +1739,29 @@ static bool M_RenderAnimFrame(
     M_CTX *const ctx, M_BLOCK_TEXT *const block, M_FRAME_RUN *const run,
     const MOD_VALUE *const record)
 {
+    static const char *const names[] = {
+        "object", "anim",      "mesh_count", "bounds",
+        "offset", "mesh_rots", nullptr,
+    };
     int64_t model_id = 0;
     int64_t anim_id = 0;
     int64_t mesh_count = 0;
-    if (!M_GetInt(ctx, record, "model_id", true, &model_id)
-        || !M_GetInt(ctx, record, "anim_id", true, &anim_id)
+    if (!M_CheckNames(ctx, record, names)
+        || !M_GetInt(ctx, record, "object", true, &model_id)
+        || !M_GetInt(ctx, record, "anim", true, &anim_id)
         || !M_GetInt(ctx, record, "mesh_count", false, &mesh_count)) {
         return false;
     }
     if (run->block != block || run->model_id != model_id) {
         M_FlushFrames(run);
         char *const text = String_Format(
-            "%s{model_id:%lld,anims:[{anim_id:%lld,frames:[",
+            "%s{object:%lld,anims:[{anim:%lld,frames:[",
             block->first ? "" : ",", (long long)model_id, (long long)anim_id);
         M_PutText(&block->records, text);
         Memory_Free(text);
     } else if (run->anim_id != anim_id) {
         char *const text =
-            String_Format("]},{anim_id:%lld,frames:[", (long long)anim_id);
+            String_Format("]},{anim:%lld,frames:[", (long long)anim_id);
         M_PutText(&block->records, text);
         Memory_Free(text);
     }
@@ -1154,9 +1783,119 @@ static bool M_RenderAnimFrame(
     return M_PutFrameWords(ctx, run, record, "mesh_rots", -1);
 }
 
+static bool M_IsSameText(const char *const a, const char *const b)
+{
+    return a == b || (a != nullptr && b != nullptr && strcmp(a, b) == 0);
+}
+
+static int M_CompareText(const void *const a, const void *const b)
+{
+    return strcmp(*(const char *const *)a, *(const char *const *)b);
+}
+
+// Returns the lines of gates in sorted order.
+static char *M_SortGates(const char *const gates)
+{
+    if (gates == nullptr) {
+        return nullptr;
+    }
+    char *const copy = Memory_DupStr(gates);
+    int32_t count = 1;
+    for (const char *c = copy; *c != '\0'; c++) {
+        count += *c == '\n' ? 1 : 0;
+    }
+    char **const lines = Memory_Alloc(sizeof(char *) * (size_t)count);
+    lines[0] = copy;
+    int32_t line = 1;
+    for (char *c = copy; *c != '\0'; c++) {
+        if (*c == '\n') {
+            *c = '\0';
+            lines[line++] = c + 1;
+        }
+    }
+    qsort(lines, (size_t)count, sizeof(char *), M_CompareText);
+    char *const sorted = Memory_Alloc(strlen(gates) + 1);
+    for (int32_t i = 0; i < count; i++) {
+        if (i > 0) {
+            strcat(sorted, "\n");
+        }
+        strcat(sorted, lines[i]);
+    }
+    Memory_Free(lines);
+    Memory_Free(copy);
+    return sorted;
+}
+
 // Writes the blocks that the calls from..to of a mod.txt name. The calls become
 // a JSON array of blocks, which M_EncodeChunks writes. has_content tells
 // whether a chunk was written.
+static bool M_IsRoomGrowth(const MOD_CALL *const call)
+{
+    return call->verb == MOD_VERB_RECORD && call->kind != nullptr
+        && strcmp(call->block, "room_edits") == 0
+        && (strcmp(call->kind, "add_vertex") == 0
+            || strcmp(call->kind, "add_face") == 0
+            || strcmp(call->kind, "add_sprite") == 0
+            || strcmp(call->kind, "add_static3d") == 0);
+}
+
+// Writes a room_edit_meta record for each room that the calls from..to grow,
+// in the order in which the rooms first grow. The record gives the number of
+// vertices, faces, sprites and statics that the level loader reserves.
+static void M_RenderRoomGrowth(
+    const MOD_MANIFEST *const manifest, const int32_t from, const int32_t to,
+    M_BLOCK_TEXT *const block)
+{
+    M_ROOM_GROWTH *const rooms =
+        Memory_Alloc(sizeof(M_ROOM_GROWTH) * (size_t)(to - from));
+    int32_t room_count = 0;
+    for (int32_t i = from; i < to; i++) {
+        const MOD_CALL *const call = &manifest->calls[i];
+        const MOD_VALUE *const room = M_GetField(&call->record, "room");
+        if (!M_IsRoomGrowth(call) || room == nullptr) {
+            continue;
+        }
+        M_ROOM_GROWTH *growth = nullptr;
+        for (int32_t j = 0; j < room_count; j++) {
+            if (rooms[j].room == room->number) {
+                growth = &rooms[j];
+            }
+        }
+        if (growth == nullptr) {
+            growth = &rooms[room_count++];
+            growth->room = room->number;
+        }
+        if (strcmp(call->kind, "add_vertex") == 0) {
+            growth->num_vertices++;
+        } else if (strcmp(call->kind, "add_sprite") == 0) {
+            growth->num_sprites++;
+        } else if (strcmp(call->kind, "add_static3d") == 0) {
+            growth->num_static3ds++;
+        } else {
+            const MOD_VALUE *const vertices =
+                M_GetField(&call->record, "vertices");
+            if (vertices != nullptr && vertices->count == 4) {
+                growth->num_quads++;
+            } else {
+                growth->num_triangles++;
+            }
+        }
+    }
+    for (int32_t i = 0; i < room_count; i++) {
+        const M_ROOM_GROWTH *const growth = &rooms[i];
+        char *const record = String_Format(
+            "%s{room:%lld,num_vertices:%d,num_quads:%d,num_triangles:%d,"
+            "num_sprites:%d,num_static3ds:%d,num_sectors:0}",
+            block->first ? "" : ",", (long long)growth->room,
+            growth->num_vertices, growth->num_quads, growth->num_triangles,
+            growth->num_sprites, growth->num_static3ds);
+        M_PutText(&block->records, record);
+        Memory_Free(record);
+        block->first = false;
+    }
+    Memory_Free(rooms);
+}
+
 static bool M_EncodeManifest(
     M_CTX *const ctx, M_BUF *const out, const MOD_MANIFEST *const manifest,
     const int32_t from, const int32_t to, bool *const has_content)
@@ -1170,14 +1909,17 @@ static bool M_EncodeManifest(
     INJECT2_WAD2_SLOT *slots = Memory_Alloc(
         sizeof(*slots) * (size_t)(manifest->count > 0 ? manifest->count : 1));
     int32_t slot_count = 0;
-    M_BLOCK_TEXT *blocks = Memory_Alloc(
-        sizeof(*blocks) * (size_t)(manifest->count > 0 ? manifest->count : 1));
+    M_BLOCK_TEXT *blocks =
+        Memory_Alloc(sizeof(*blocks) * (size_t)(manifest->count + 2));
     int32_t block_count = 0;
     M_FRAME_RUN frames = {};
     bool ok = true;
+    ctx->payload++;
 
     for (int32_t i = from; ok && i < to; i++) {
         const MOD_CALL *const call = &manifest->calls[i];
+        ctx->manifest = manifest;
+        ctx->call = call;
         if (call->verb != MOD_VERB_RECORD || call->kind == nullptr
             || strcmp(call->block, "frame_replace") != 0) {
             M_FlushFrames(&frames);
@@ -1189,6 +1931,18 @@ static bool M_EncodeManifest(
                     block = &blocks[j];
                 }
             }
+            if (block == nullptr && strcmp(call->block, "room_edits") == 0) {
+                M_BLOCK_TEXT growth = {
+                    .name = Memory_DupStr("room_edit_meta"),
+                    .first = true,
+                };
+                M_RenderRoomGrowth(manifest, from, to, &growth);
+                if (growth.first) {
+                    Memory_Free(growth.name);
+                } else {
+                    blocks[block_count++] = growth;
+                }
+            }
             if (block == nullptr) {
                 block = &blocks[block_count++];
                 *block = (M_BLOCK_TEXT) {
@@ -1197,10 +1951,10 @@ static bool M_EncodeManifest(
                 };
             }
             const MOD_VALUE *const record = &call->record;
-            if (call->kind != nullptr
-                && strcmp(call->block, "anim_commands") == 0) {
-                ok = M_RenderAnimCommand(
-                    ctx, &block->records, call->kind, record, &block->first);
+            M_PutSymbolRefs(ctx, &symbols, &symbol_sample_count, record);
+            if (strcmp(call->block, "anim_cmd_edits") == 0) {
+                ok = M_RenderAnimCommandEdit(
+                    ctx, block, blocks, &block_count, record, i);
             } else if (
                 call->kind != nullptr
                 && strcmp(call->block, "frame_replace") == 0) {
@@ -1220,14 +1974,7 @@ static bool M_EncodeManifest(
                     ctx, &block->records, call->block, record->items[0].text,
                     &block->first);
             } else {
-                if (!block->first) {
-                    M_PutText(&block->records, ",");
-                }
-                block->first = false;
-                ok = M_RenderFields(ctx, &block->records, record, call->kind);
-            }
-            if (!ok) {
-                M_Fail(ctx, "line %d", call->line);
+                ok = M_RenderCall(ctx, block, record, call->kind, i);
             }
         } else if (
             call->verb == MOD_VERB_INSERT || call->verb == MOD_VERB_APPEND
@@ -1243,11 +1990,12 @@ static bool M_EncodeManifest(
             int32_t target = slot;
             const MOD_ARG *const as = Mod_Call_Get(call, "as");
             const bool minted = M_IsMinted(CATALOG_OBJECTS, as);
-            if (minted) {
-                char *const entry = String_Format(
-                    "{context:0,slot:%d,name:\"%s\",flags:0},", slot, as->text);
-                M_PutText(&symbols, entry);
-                Memory_Free(entry);
+            if (minted && call->verb != MOD_VERB_APPEND) {
+                ok = M_Fail(
+                    ctx, "no object is named %s; only append can add a name",
+                    as->text);
+            } else if (minted) {
+                ok = M_MintName(ctx, &symbols, 0, slot, as->text);
             } else if (as != nullptr) {
                 ok = M_ResolveSlot(ctx, as, CATALOG_OBJECTS, &target);
             }
@@ -1262,9 +2010,7 @@ static bool M_EncodeManifest(
                     kind = INJECT2_WAD2_SPRITE_SEQUENCE_2D;
                 } else if (
                     type != nullptr && strcmp(type->text, "object") != 0) {
-                    ok = M_Fail(
-                        ctx, "line %d: unknown kind %s", call->line,
-                        type->text);
+                    ok = M_Fail(ctx, "unknown kind %s", type->text);
                 }
             }
             slots[slot_count++] =
@@ -1275,27 +2021,37 @@ static bool M_EncodeManifest(
                                       .symbol = minted };
         } else if (call->verb == MOD_VERB_SAMPLE) {
             const char *const file = Mod_Call_Get(call, "file")->text;
-            const MOD_ARG *const name = Mod_Call_Get(call, "id");
-            const bool minted = M_IsMinted(CATALOG_SAMPLES, name);
+            const MOD_ARG *const as = Mod_Call_Get(call, "as");
+            const MOD_ARG *const name =
+                as != nullptr ? as : Mod_Call_Get(call, "id");
+            const bool minted =
+                name != nullptr && M_IsMinted(CATALOG_SAMPLES, name);
             int32_t id = 0;
-            if (minted) {
+            if (name == nullptr
+                || (as != nullptr && Mod_Call_Get(call, "id") != nullptr)) {
+                ok = M_Fail(ctx, "give either id or as to a sample");
+            } else if (minted && as != nullptr) {
+                id = symbol_sample_count++;
+                last_symbol = name->text;
+                ok = M_MintName(ctx, &symbols, 2, id, name->text);
+            } else if (minted) {
                 if (last_symbol != nullptr
                     && strcmp(last_symbol, name->text) == 0) {
                     id = named_samples.last_id;
-                } else {
-                    id = symbol_sample_count++;
-                    last_symbol = name->text;
-                    char *const entry = String_Format(
-                        "{context:2,slot:%d,name:\"%s\",flags:0},", id,
+                } else if (M_FindName(ctx, 2, name->text) != nullptr) {
+                    ok = M_Fail(
+                        ctx, "the samples of %s do not follow each other",
                         name->text);
-                    M_PutText(&symbols, entry);
-                    Memory_Free(entry);
+                } else {
+                    ok = M_Fail(
+                        ctx, "no sample is named %s; only as can add a name",
+                        name->text);
                 }
             } else {
                 ok = M_ResolveSlot(ctx, name, CATALOG_SAMPLES, &id);
             }
             if (ok && (strpbrk(file, "\\\"") != nullptr)) {
-                ok = M_Fail(ctx, "line %d: bad file name", call->line);
+                ok = M_Fail(ctx, "bad file name");
             }
             const int64_t params[5] = {
                 Mod_Call_Get(call, "volume")->number,
@@ -1306,14 +2062,14 @@ static bool M_EncodeManifest(
             };
             if (ok) {
                 ok = M_AddSample(
-                    ctx, minted ? &named_samples : &samples, call->line, id,
-                    params, file);
+                    ctx, minted ? &named_samples : &samples, id, params, file);
             }
         }
     }
     if (ok && wad_file != nullptr && strpbrk(wad_file, "\\\"") != nullptr) {
         ok = M_Fail(ctx, "bad file name");
     }
+    ctx->call = nullptr;
 
     JSON_VALUE *root = nullptr;
     M_FlushFrames(&frames);
@@ -1364,6 +2120,8 @@ static bool M_EncodeManifest(
         ok = M_EncodeChunks(ctx, out, JSON_ValueAsArray(root));
         ctx->slots = nullptr;
         ctx->slot_count = 0;
+        ctx->manifest = nullptr;
+        ctx->call = nullptr;
         uint32_t chunk_count = 0;
         if (ok) {
             memcpy(&chunk_count, out->data + before, 4);
@@ -1378,6 +2136,7 @@ static bool M_EncodeManifest(
         M_Free(&blocks[j].records);
     }
     Memory_Free(blocks);
+    M_ClearSymbols(ctx);
     Memory_Free(slots);
     Memory_Free(samples.text);
     Memory_Free(named_samples.text);
@@ -1427,44 +2186,138 @@ static int32_t M_FindFileType(const char *const name)
     return -1;
 }
 
+// Returns whether a call adds data to a payload.
+static bool M_HasContent(const MOD_CALL *const call)
+{
+    switch (call->verb) {
+    case MOD_VERB_INSERT:
+    case MOD_VERB_APPEND:
+    case MOD_VERB_STATIC:
+    case MOD_VERB_SPRITE_SEQUENCE:
+    case MOD_VERB_SAMPLE:
+    case MOD_VERB_RECORD:
+        return true;
+    default:
+        return false;
+    }
+}
+
+// Fails when a call grows a room that the calls from..before of an earlier
+// run grow. Each run makes its own payload, so the indices of the vertices
+// and faces of the later run would depend on the gates of the earlier one.
+static bool M_CheckGrowthRun(
+    M_CTX *const ctx, const MOD_MANIFEST *const manifest, const int32_t from,
+    const int32_t before, const int32_t index)
+{
+    const MOD_CALL *const call = &manifest->calls[index];
+    const MOD_VALUE *const room =
+        M_IsRoomGrowth(call) ? M_GetField(&call->record, "room") : nullptr;
+    for (int32_t i = from; room != nullptr && i <= before; i++) {
+        const MOD_CALL *const other = &manifest->calls[i];
+        const MOD_VALUE *const other_room = M_IsRoomGrowth(other)
+            ? M_GetField(&other->record, "room")
+            : nullptr;
+        if (other_room != nullptr && other_room->number == room->number) {
+            ctx->call = call;
+            M_Fail(
+                ctx, "room %lld grows under other when= and unless= at %s:%d",
+                (long long)room->number, other->file, other->line);
+            ctx->call = nullptr;
+            return false;
+        }
+    }
+    return true;
+}
+
+// Compiles the calls from..to of a section into one payload for each run of
+// calls with the same gates, so that the payloads keep the order of the calls.
+// The when of a payload is the mod gates in when, followed by the call gates.
+// Each payload starts with prefix.
+static bool M_CompileSection(
+    M_CTX *const ctx, M_PAYLOADS *const payloads,
+    const MOD_MANIFEST *const manifest, const M_GATES *const call_gates,
+    const M_BUF *const prefix, const int32_t from, const int32_t to,
+    const char *const level, const char *const requires, const char *const when)
+{
+    bool ok = true;
+    int32_t start = from;
+    while (ok && start < to) {
+        if (!M_HasContent(&manifest->calls[start])) {
+            start++;
+            continue;
+        }
+        const M_GATES *const gates = &call_gates[start];
+        int32_t end = start + 1;
+        while (end < to
+               && (!M_HasContent(&manifest->calls[end])
+                   || M_IsSameText(call_gates[end].key, gates->key))) {
+            end++;
+        }
+        for (int32_t i = start; ok && i < end; i++) {
+            ok = M_CheckGrowthRun(ctx, manifest, from, start - 1, i);
+        }
+        if (!ok) {
+            break;
+        }
+        M_BUF buf = {};
+        M_PutBuf(&buf, prefix);
+        bool has_content = false;
+        ok = M_EncodeManifest(ctx, &buf, manifest, start, end, &has_content);
+        if (ok && has_content) {
+            char *const joined = gates->text == nullptr ? nullptr
+                : when == nullptr ? Memory_DupStr(gates->text)
+                                  : String_Format("%s\n%s", when, gates->text);
+            M_AddPayload(
+                payloads, M_FindFileType("general"), &buf, level, requires,
+                joined != nullptr ? joined : when);
+            Memory_Free(joined);
+        }
+        M_Free(&buf);
+        start = end;
+    }
+    return ok;
+}
+
 // Compiles the mod.txt of the mod. The calls before the first level header make
 // one payload that always applies. Each run of level headers, with the calls
 // that follow it, makes one payload for each level file that the headers name,
 // which applies when the structure hash of the level is one of theirs.
+// Calls with when= or unless= split a section into further payloads. The
+// names that the calls before the first level header mint are known in every
+// level; those of a level section only in that level.
 static bool M_CompileManifest(
     M_CTX *const ctx, M_PAYLOADS *const payloads, const char *const path)
 {
     char *text = nullptr;
     size_t size = 0;
     if (!M_LoadFile(ctx, "mod.txt", &text, &size)) {
-        return M_Fail(ctx, "cannot read %s/mod.txt", path);
+        return M_Fail(ctx, "cannot read mod.txt");
     }
     char *const terminated = Memory_Alloc(size + 1);
     memcpy(terminated, text, size);
     Memory_FreePointer(&text);
 
     MOD_MANIFEST manifest = {};
+    char *const label = String_Format("%s/mod.txt", ctx->id);
     const RESULT parsed = Mod_Manifest_ParseWithIncludes(
-        terminated, "mod.txt", M_ReadInclude, ctx, &manifest);
+        terminated, label, M_ReadInclude, ctx, ctx->game, &manifest);
     bool ok = IS_OK(parsed);
     if (!ok) {
-        M_Fail(ctx, "%s/%s", path, parsed.msg);
+        M_Fail(ctx, "%s", parsed.msg);
         IGNORE(parsed);
     }
     Memory_Free(terminated);
+    Memory_Free(label);
 
     char *requires = nullptr;
-    const char *when = nullptr;
-    char *unless = nullptr;
+    char *const when = ok ? Mod_Manifest_GetGates(&manifest) : nullptr;
+    M_GATES *const call_gates = Memory_Alloc(
+        sizeof(M_GATES) * (size_t)(manifest.count > 0 ? manifest.count : 1));
+    for (int32_t k = 0; k < manifest.count; k++) {
+        call_gates[k].text = Mod_Call_GetGates(&manifest.calls[k], nullptr);
+        call_gates[k].key = M_SortGates(call_gates[k].text);
+    }
     for (int32_t k = 0; ok && k < manifest.count; k++) {
-        if (manifest.calls[k].verb == MOD_VERB_WHEN) {
-            when = Mod_Call_Get(&manifest.calls[k], "option")->text;
-        } else if (manifest.calls[k].verb == MOD_VERB_UNLESS) {
-            Memory_Free(unless);
-            unless = String_Format(
-                "!%s", Mod_Call_Get(&manifest.calls[k], "option")->text);
-            when = unless;
-        }
         if (manifest.calls[k].verb != MOD_VERB_REQUIRES) {
             continue;
         }
@@ -1476,34 +2329,34 @@ static bool M_CompileManifest(
         requires = joined;
     }
 
+    const bool is_mod_disabled =
+        Mod_Manifest_FindDisabled(
+            &manifest, 0, Mod_Manifest_GetFirstLevel(&manifest))
+        != nullptr;
+    int32_t global_name_count = 0;
     int32_t i = 0;
-    while (ok && i <= manifest.count) {
+    while (ok && !is_mod_disabled && i <= manifest.count) {
         int32_t header_end = i;
         while (header_end < manifest.count
                && manifest.calls[header_end].verb == MOD_VERB_LEVEL) {
             header_end++;
         }
-        int32_t end = header_end;
-        while (end < manifest.count
-               && manifest.calls[end].verb != MOD_VERB_LEVEL) {
-            end++;
-        }
+        const int32_t end = Mod_Manifest_GetSectionEnd(&manifest, i);
 
-        if (header_end == i) {
+        const bool is_disabled = i < manifest.count
+            && Mod_Manifest_FindDisabled(&manifest, i, end) != nullptr;
+        if (ok && header_end == i && !is_disabled) {
             // Content before any header applies to every level.
             M_BUF buf = {};
             M_PutU32(&buf, 0);
-            bool has_content = false;
-            ok = M_EncodeManifest(ctx, &buf, &manifest, i, end, &has_content);
-            if (ok && has_content) {
-                M_AddPayload(
-                    payloads, M_FindFileType("general"), &buf, nullptr,
-                    requires, when);
-            }
+            ok = M_CompileSection(
+                ctx, payloads, &manifest, call_gates, &buf, i, end, nullptr,
+                requires, when);
             M_Free(&buf);
+            global_name_count = ctx->name_count;
         }
 
-        for (int32_t h = i; ok && h < header_end; h++) {
+        for (int32_t h = i; ok && !is_disabled && h < header_end; h++) {
             const char *const file =
                 Mod_Call_Get(&manifest.calls[h], "file")->text;
             bool seen = false;
@@ -1540,14 +2393,10 @@ static bool M_CompileManifest(
                         M_PutU32(&buf, (uint32_t)(hash >> 32));
                     }
                 }
-                bool has_content = false;
-                ok = M_EncodeManifest(
-                    ctx, &buf, &manifest, header_end, end, &has_content);
-                if (ok && has_content) {
-                    M_AddPayload(
-                        payloads, M_FindFileType("general"), &buf, file,
-                        requires, when);
-                }
+                M_DropNames(ctx, global_name_count);
+                ok = M_CompileSection(
+                    ctx, payloads, &manifest, call_gates, &buf, header_end, end,
+                    file, requires, when);
             }
             M_Free(&buf);
         }
@@ -1556,9 +2405,14 @@ static bool M_CompileManifest(
         }
         i = end;
     }
+    for (int32_t k = 0; k < manifest.count; k++) {
+        Memory_Free(call_gates[k].text);
+        Memory_Free(call_gates[k].key);
+    }
+    Memory_Free(call_gates);
     Mod_Manifest_Free(&manifest);
     Memory_Free(requires);
-    Memory_Free(unless);
+    Memory_Free(when);
     return ok;
 }
 
@@ -1629,19 +2483,36 @@ uint64_t Inject2_Compile_GetVersion(void)
 }
 
 RESULT Inject2_Compile(
-    const char *const path, INJECT2_PAYLOAD **const out, int32_t *const count,
-    char **const error)
+    const char *const path, const int32_t game, INJECT2_PAYLOAD **const out,
+    int32_t *const count, char **const error)
+{
+    return Inject2_CompileWithInputs(path, game, out, count, error, nullptr);
+}
+
+RESULT Inject2_CompileWithInputs(
+    const char *const path, const int32_t game, INJECT2_PAYLOAD **const out,
+    int32_t *const count, char **const error, char **const inputs)
 {
     *out = nullptr;
     *count = 0;
+    M_INPUTS listed = {};
     M_CTX *const ctx = Memory_Alloc(sizeof(M_CTX));
     ctx->dir = path;
+    ctx->game = game;
+    ctx->inputs = inputs != nullptr ? &listed : nullptr;
+    const char *const base = strrchr(path, '/');
+    const size_t base_len = strlen(base != nullptr ? base + 1 : path);
+    ctx->id = Memory_DupStr(base != nullptr ? base + 1 : path);
+    if (base_len > 4 && strcmp(ctx->id + base_len - 4, ".zip") == 0) {
+        ctx->id[base_len - 4] = '\0';
+    }
 
     M_PAYLOADS payloads = {};
     bool ok = true;
 
     const size_t path_len = strlen(path);
     if (path_len > 4 && strcmp(path + path_len - 4, ".zip") == 0) {
+        M_AddInput(ctx, path);
         char *zip_data = nullptr;
         size_t zip_size = 0;
         if (!IS_OK(FS_Load(path, &zip_data, &zip_size))
@@ -1662,9 +2533,16 @@ RESULT Inject2_Compile(
         }
     }
 
+    M_DropNames(ctx, 0);
+    M_ClearSymbols(ctx);
     Memory_FreePointer(&ctx->error);
+    Memory_Free(ctx->id);
     Zip_Close(ctx->zip);
     Memory_Free(ctx);
+    if (inputs != nullptr) {
+        M_Put(&listed.text, "", 1);
+        *inputs = (char *)listed.text.data;
+    }
     return ok ? OK : ERR;
 }
 

@@ -1,0 +1,4 @@
+reface(room=97, face_type=textured_quad, target_faces=[
+    21, 54
+], source_room=53, source_face_type=textured_quad, source_face=117)
+reface(room=97, face_type=textured_quad, target_face=23, source_room=16, source_face_type=textured_quad, source_face=97)

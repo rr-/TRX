@@ -1,0 +1,5 @@
+reface(room=31, face_type=textured_quad, target_face=5, source_room=6, source_face_type=textured_quad, source_face=170)
+reface(room=42, face_type=textured_quad, target_face=103, source_room=42, source_face_type=textured_quad, source_face=37)
+reface(room=126, face_type=textured_quad, target_face=12, source_room=3, source_face_type=textured_quad, source_face=67)
+rotate_face(room=22, face_type=textured_quad, face=16, rotations=3)
+rotate_face(room=69, face_type=textured_quad, face=15, rotations=3)

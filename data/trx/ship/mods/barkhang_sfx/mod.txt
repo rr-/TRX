@@ -1,0 +1,8 @@
+id("barkhang_sfx")
+
+game(tr2)
+
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+
+anim_command_edit(object=106, anim=1, commands=[sound_fx(frame=38, effect=320)])
+anim_command_edit(object=107, anim=1, commands=[sound_fx(frame=38, effect=320)])

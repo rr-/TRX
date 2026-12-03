@@ -33,11 +33,11 @@ void FakeUI_SetGame(const int32_t tr_version)
 
     FONT_MOD *const font = &m_Fonts[tr_version - 1];
     if (font->sprite_count == 0) {
-        const char *const path = String_FormatStatic(
-            "%s/tr%d/injections/font", TEST_SHIP_GAMES_DIR, tr_version);
+        const char *const path =
+            String_FormatStatic("%s/font", TEST_SHIP_MODS_DIR);
         // Without the font every measurement would come out zero, and a check
         // on whether text fits would pass no matter what.
-        ASSERT(FontMod_Load(path, font));
+        ASSERT(FontMod_Load(path, tr_version, font));
     }
     m_Font = font;
 

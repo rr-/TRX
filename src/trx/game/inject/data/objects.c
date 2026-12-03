@@ -45,6 +45,10 @@ static void M_ReadObject(const INJECTION_CHUNK chunk)
         return;
     }
 
+    Inject_Claim((INJECT_CLAIM) {
+        .type = INJECT_CLAIM_SLOT,
+        .key = { INJECT_SLOT_OBJECT, obj_info.id },
+    });
     const int16_t num_meshes = File_ReadS16(chunk.injection->fp);
     const int16_t mesh_idx = File_ReadS16(chunk.injection->fp);
     const int32_t bone_idx = File_ReadS32(chunk.injection->fp) / ANIM_BONE_SIZE;
@@ -96,6 +100,10 @@ static void M_ReadStaticObject3D(const INJECTION_CHUNK chunk)
         return;
     }
 
+    Inject_Claim((INJECT_CLAIM) {
+        .type = INJECT_CLAIM_SLOT,
+        .key = { INJECT_SLOT_STATIC_3D, static_id },
+    });
     STATIC_OBJECT_3D *const obj = Object_Get3DStatic(static_id);
     obj->mesh_idx = File_ReadS16(chunk.injection->fp);
     obj->mesh_idx += cached_info.mesh_ptr_count;

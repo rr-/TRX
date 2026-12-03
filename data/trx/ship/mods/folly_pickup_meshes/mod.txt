@@ -1,0 +1,8 @@
+id("folly_pickup_meshes")
+
+game(tr1)
+
+append("content.wad2", slot=133, as=key_option_1)
+append("content.wad2", slot=134, as=key_option_2)
+append("content.wad2", slot=135, as=key_option_3)
+append("content.wad2", slot=136, as=key_option_4)

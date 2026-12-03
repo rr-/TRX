@@ -3,11 +3,14 @@
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/game/camera.h>
+#include <trx/game/game_buf.h>
 #include <trx/game/inject.h>
 #include <trx/game/items.h>
 #include <trx/game/objects/common.h>
 #include <trx/game/pathing.h>
 #include <trx/game/rooms.h>
+
+#include <string.h>
 
 #define NULL_FD_INDEX ((uint16_t)(-1))
 
@@ -405,8 +408,20 @@ static void M_ExtendSectors(
         return;
     }
 
+    const int16_t old_size_x = room->size.x;
+    const int16_t old_size_z = room->size.z;
     room->size.x += x_change;
     room->size.z += z_change;
+    const int32_t sector_count = room->size.x * room->size.z;
+    SECTOR *const sectors =
+        GameBuf_Alloc(sizeof(SECTOR) * sector_count, GBUF_ROOM_SECTORS);
+    memset(sectors, 0, sizeof(SECTOR) * sector_count);
+    for (int32_t x = 0; x < old_size_x; x++) {
+        for (int32_t z = 0; z < old_size_z; z++) {
+            sectors[z + x * room->size.z] = room->sectors[z + x * old_size_z];
+        }
+    }
+    room->sectors = sectors;
 }
 
 static void M_FloorDataEdits(
@@ -490,6 +505,9 @@ static void M_FloorDataEdits(
                 break;
             case FET_EXTEND_SECTORS:
                 M_ExtendSectors(injection, room_num);
+                if (room != nullptr && x < room->size.x && z < room->size.z) {
+                    sector = Room_GetUnitSector(room, x, z);
+                }
                 break;
             default:
                 LOG_WARNING("Unknown floor data edit type: %d", edit_type);

@@ -2,10 +2,10 @@
 
 #include <stdint.h>
 
-// The shipped games directory, passed in by the build so the font metrics can
-// be read from each game's font mod.
-#ifndef TEST_SHIP_GAMES_DIR
-    #error TEST_SHIP_GAMES_DIR must be defined
+// The shipped mods directory, passed in by the build so the font metrics can
+// be read from the font mod.
+#ifndef TEST_SHIP_MODS_DIR
+    #error TEST_SHIP_MODS_DIR must be defined
 #endif
 
 // Point the font metrics at a game's glyph table and set g_TRVersion to match.

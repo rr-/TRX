@@ -1,0 +1,2 @@
+object_type_edit(base_object=36, target_object=266)
+object_type_edit(base_object=37, target_object=265)

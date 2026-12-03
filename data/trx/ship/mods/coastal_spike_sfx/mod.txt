@@ -1,0 +1,7 @@
+id("coastal_spike_sfx")
+
+game(tr3)
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+
+anim_command_edit(object=87, anim=0, commands=[sound_fx(frame=1, effect=259)])

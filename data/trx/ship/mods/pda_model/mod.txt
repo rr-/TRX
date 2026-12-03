@@ -1,0 +1,10 @@
+id("pda_model")
+
+game(tr1)
+append("tr1/content.wad2", slot=82, as=pda_option)
+
+game(tr2)
+append("tr2/content.wad2", slot=134, as=pda_option)
+
+game(tr3)
+append("tr3/content.wad2", slot=159, as=pda_option)

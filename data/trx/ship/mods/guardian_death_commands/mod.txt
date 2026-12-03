@@ -1,0 +1,21 @@
+id("guardian_death_commands")
+
+game(tr2)
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+level("level4.tr2", hash=0x309d0b996b16dbb4)
+level("level5.tr2", hash=0x99b696591d9ec154)
+
+anim_command_edit(object=46, anim=20, commands=[
+    deactivate(),
+    sound_fx(frame=7, effect=295),
+    sound_fx(frame=101, effect=325),
+    sound_fx(frame=141, effect=293),
+    sound_fx(frame=149, effect=294),
+    sound_fx(frame=110, effect=294),
+    sound_fx(frame=112, effect=294),
+    effect(frame=101, effect=1),
+    sound_fx(frame=108, effect=325),
+    effect(frame=108, effect=1),
+    effect(frame=158, effect=4),
+])

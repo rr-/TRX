@@ -1,0 +1,8 @@
+id("door61_sfx")
+
+game(tr1)
+
+level("end.phd", hash=0x2f3c498f490fcbff)
+
+anim_command_edit(object=61, anim=1, commands=[sound_fx(frame=1, effect=64)])
+anim_command_edit(object=61, anim=3, commands=[sound_fx(frame=1, effect=64)])

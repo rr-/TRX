@@ -4,24 +4,6 @@
 #include <trx/game/game_buf.h>
 #include <trx/version.h>
 
-static int32_t M_GetCommandPayloadSize(const int16_t command_type)
-{
-    switch (command_type) {
-    case AC_MOVE_ORIGIN:
-        return 3;
-
-    case AC_JUMP_VELOCITY:
-        return 2;
-
-    case AC_SOUND_FX:
-    case AC_EFFECT:
-        return 2;
-
-    default:
-        return 0;
-    }
-}
-
 static bool M_ParseCommand(
     ANIM_COMMAND *const command, const int16_t **data, const int16_t *const end)
 {
@@ -30,7 +12,7 @@ static bool M_ParseCommand(
         return false;
     }
     command->type = *data_ptr++;
-    const int32_t payload_size = M_GetCommandPayloadSize(command->type);
+    const int32_t payload_size = Anim_GetCommandPayloadSize(command->type);
     if (data_ptr + payload_size > end) {
         return false;
     }
@@ -79,6 +61,24 @@ static bool M_ParseCommand(
 
     *data = data_ptr;
     return true;
+}
+
+int32_t Anim_GetCommandPayloadSize(const int16_t command_type)
+{
+    switch (command_type) {
+    case AC_MOVE_ORIGIN:
+        return 3;
+
+    case AC_JUMP_VELOCITY:
+        return 2;
+
+    case AC_SOUND_FX:
+    case AC_EFFECT:
+        return 2;
+
+    default:
+        return 0;
+    }
 }
 
 void Anim_LoadCommands(const int16_t *data, const int32_t data_length)

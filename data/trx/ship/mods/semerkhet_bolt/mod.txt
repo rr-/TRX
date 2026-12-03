@@ -1,0 +1,5 @@
+id("semerkhet_bolt")
+
+game(tr4)
+
+append("content.wad2", slot=360, as=crossbow_bolt)

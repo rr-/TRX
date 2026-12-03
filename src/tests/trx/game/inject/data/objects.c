@@ -63,6 +63,10 @@ void Inject_RegisterHandler(
     }
 }
 
+void Inject_Claim(const INJECT_CLAIM claim)
+{
+}
+
 LEVEL_CONTEXT_INFO Inject_GetCachedInfo(void)
 {
     return (LEVEL_CONTEXT_INFO) {};

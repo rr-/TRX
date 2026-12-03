@@ -1,6 +1,7 @@
 #include <trx/core/file.h>
 #include <trx/core/utils.h>
 #include <trx/game/game_flow.h>
+#include <trx/game/inject/overlap.h>
 #include <trx/game/inject/types.h>
 #include <trx/game/level.h>
 
@@ -23,6 +24,9 @@ const char *Inject_GetDeclaredPath(int32_t idx);
 
 void Inject_AppendInjection(TRX_FILE *file);
 void Inject_AllInjections(void);
+// Records that the injection being applied changes the data that the claim
+// names. Inject_AllInjections logs a warning for each overlap of two mods.
+void Inject_Claim(INJECT_CLAIM claim);
 void Inject_Cleanup(void);
 
 INJECTION_ROOM_META Inject_GetRoomMeta(int32_t room_index);

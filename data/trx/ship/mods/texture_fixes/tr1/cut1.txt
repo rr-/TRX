@@ -1,0 +1,3 @@
+add_face(room=3, source_room=6, source_face=107, vertices=[74, 73, 69])
+add_face(room=6, source_room=6, source_face=107, vertices=[206, 224, 225])
+add_face(room=6, source_room=6, source_face=107, vertices=[225, 210, 207])

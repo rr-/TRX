@@ -10,18 +10,23 @@
 #include <trx/core/vector.h>
 #include <trx/game/inject2/compile.h>
 #include <trx/game/paths.h>
+#include <trx/version.h>
 
 #include <stdlib.h>
 #include <string.h>
 
 #define M_MAGIC 0x4B435032 // "2PCK"
-#define M_VERSION 6
+#define M_VERSION 9
+
+#define M_FAILED_TYPE ((uint32_t)-1)
 #define M_DEFER_PREFIX "inject2?:"
 
-// A mod found in a mods folder, before it is compiled.
+// A mod found in a mods folder, before it is compiled. The tier counts the
+// search folders from the last, so the shipped mods have tier 0.
 typedef struct {
     char *id;
     char *dir;
+    int32_t tier;
 } M_SOURCE;
 
 // A compiled payload of the pack. A mod makes one for the calls that apply to
@@ -34,6 +39,11 @@ typedef struct {
     char *when;
     INJECT2_ENTRY entry;
 } M_MOD;
+
+typedef struct {
+    char *id;
+    char *reason;
+} M_FAILURE;
 
 typedef struct {
     char *path;
@@ -52,57 +62,12 @@ static const char *m_CatalogFiles[] = {
 
 static VECTOR *m_Sources = nullptr; // M_SOURCE
 static VECTOR *m_Mods = nullptr; // M_MOD
+static VECTOR *m_Failures = nullptr; // M_FAILURE
 // Mods named by path rather than by id, such as those a script declares
 // beside itself. Compiled on first use and kept for the session.
 static VECTOR *m_Loose = nullptr; // M_LOOSE
 static char *m_DirsKey = nullptr;
 static uint8_t *m_PackData = nullptr;
-
-static int M_CompareNames(const void *const a, const void *const b)
-{
-    return strcmp(*(char *const *)a, *(char *const *)b);
-}
-
-static uint64_t M_HashTree(uint64_t hash, const char *const dir, int depth)
-{
-    FS_DIR *const handle = FS_OpenDirectory(dir);
-    if (handle == nullptr || depth > 4) {
-        if (handle != nullptr) {
-            FS_CloseDirectory(handle);
-        }
-        return hash;
-    }
-    VECTOR *const names = Vector_Create(sizeof(char *));
-    const char *name;
-    while ((name = FS_ReadDirectory(handle)) != nullptr) {
-        if (name[0] != '.') {
-            char *const own = Memory_DupStr(name);
-            Vector_Add(names, &own);
-        }
-    }
-    FS_CloseDirectory(handle);
-    // Directory order differs between file systems; the key must not.
-    qsort(Vector_GetData(names), names->count, sizeof(char *), M_CompareNames);
-
-    for (int32_t i = 0; i < names->count; i++) {
-        char *const entry = *(char **)Vector_Get(names, i);
-        char *const path = String_Format("%s/%s", dir, entry);
-        hash = Hash_FNV1a64_UpdateString(hash, entry);
-        if (FS_DirExists(path)) {
-            hash = M_HashTree(hash, path, depth + 1);
-        } else {
-            uint64_t size = 0;
-            uint64_t mtime = 0;
-            FS_GetMeta(path, &size, &mtime);
-            hash = Hash_FNV1a64_UpdateU64(hash, size);
-            hash = Hash_FNV1a64_UpdateU64(hash, mtime);
-        }
-        Memory_Free(path);
-        Memory_Free(entry);
-    }
-    Vector_Free(names);
-    return hash;
-}
 
 // Lists the mods in the injection directories, the first directory winning
 // where two hold a mod of the same id.
@@ -135,6 +100,7 @@ static void M_Scan(VECTOR *const dirs)
                 const M_SOURCE source = {
                     .id = id,
                     .dir = dir,
+                    .tier = dirs->count - 1 - d,
                 };
                 Vector_Add(m_Sources, (void *)&source);
             } else {
@@ -153,11 +119,13 @@ static int M_CompareSources(const void *const a, const void *const b)
 }
 
 // Returns a number that changes when what a compiled mod holds can change
-// without the mod changing: the pack format, the compiler and the catalogs.
+// without the mod changing: the pack format, the game, the compiler and the
+// catalogs.
 static uint64_t M_GetCompilerKey(void)
 {
     uint64_t hash = Hash_FNV1a64_Init();
     hash = Hash_FNV1a64_UpdateU32(hash, M_VERSION);
+    hash = Hash_FNV1a64_UpdateU32(hash, (uint32_t)g_TRVersion);
     hash = Hash_FNV1a64_UpdateU64(hash, Inject2_Compile_GetVersion());
     for (size_t i = 0; i < sizeof(m_CatalogFiles) / sizeof(m_CatalogFiles[0]);
          i++) {
@@ -175,6 +143,9 @@ static uint64_t M_GetCompilerKey(void)
     return hash;
 }
 
+// Returns a number that changes when the compiler or the set of mods changes.
+// The pack lists the files that the compile of each mod read, and a change to
+// one of those files is found by M_ReadInputs.
 static uint64_t M_Fingerprint(void)
 {
     uint64_t hash = Hash_FNV1a64_Init();
@@ -182,17 +153,60 @@ static uint64_t M_Fingerprint(void)
     for (int32_t i = 0; i < m_Sources->count; i++) {
         const M_SOURCE *const mod = Vector_Get(m_Sources, i);
         hash = Hash_FNV1a64_UpdateString(hash, mod->id);
-        if (FS_DirExists(mod->dir)) {
-            hash = M_HashTree(hash, mod->dir, 0);
-        } else {
-            uint64_t size = 0;
-            uint64_t mtime = 0;
-            FS_GetMeta(mod->dir, &size, &mtime);
-            hash = Hash_FNV1a64_UpdateU64(hash, size);
-            hash = Hash_FNV1a64_UpdateU64(hash, mtime);
-        }
+        hash = Hash_FNV1a64_UpdateString(hash, mod->dir);
     }
     return hash;
+}
+
+// Gives the size and the time of a file, or a size of UINT64_MAX when the file
+// does not exist.
+static void M_GetInputMeta(
+    const char *const path, uint64_t *const size, uint64_t *const mtime)
+{
+    *mtime = 0;
+    if (!FS_GetMeta(path, size, mtime)) {
+        *size = UINT64_MAX;
+    }
+}
+
+// Returns whether each file that the pack lists still has the size and the
+// time that the pack gives, and moves p past the list.
+static bool M_ReadInputs(const uint8_t **const p, const uint8_t *const end)
+{
+    uint32_t count;
+    if (*p + 4 > end) {
+        return false;
+    }
+    memcpy(&count, *p, 4);
+    *p += 4;
+    bool is_current = true;
+    for (uint32_t i = 0; i < count; i++) {
+        uint32_t length;
+        uint64_t meta[2];
+        if (*p + 20 > end) {
+            return false;
+        }
+        memcpy(&length, *p, 4);
+        memcpy(meta, *p + 4, 16);
+        *p += 20;
+        if (*p + length > end) {
+            return false;
+        }
+        if (is_current) {
+            char *const path = Memory_Alloc(length + 1);
+            memcpy(path, *p, length);
+            uint64_t size;
+            uint64_t mtime;
+            M_GetInputMeta(path, &size, &mtime);
+            is_current = size == meta[0] && mtime == meta[1];
+            if (!is_current) {
+                LOG_INFO("mod file changed: %s", path);
+            }
+            Memory_Free(path);
+        }
+        *p += length;
+    }
+    return is_current;
 }
 
 static char *M_PackPath(const uint64_t key)
@@ -204,6 +218,14 @@ static char *M_PackPath(const uint64_t key)
 
 static void M_FreeMods(void)
 {
+    for (int32_t i = 0; m_Failures != nullptr && i < m_Failures->count; i++) {
+        M_FAILURE *const failure = Vector_Get(m_Failures, i);
+        Memory_FreePointer(&failure->id);
+        Memory_FreePointer(&failure->reason);
+    }
+    if (m_Failures != nullptr) {
+        Vector_Clear(m_Failures);
+    }
     if (m_Mods == nullptr) {
         return;
     }
@@ -229,17 +251,19 @@ static bool M_ReadPack(const char *const path, const uint64_t fingerprint)
     uint32_t head[2];
     uint64_t stored_print;
     uint32_t count;
-    if (size < 20) {
+    if (size < 16) {
         goto fail;
     }
     memcpy(head, p, 8);
     memcpy(&stored_print, p + 8, 8);
-    memcpy(&count, p + 16, 4);
-    p += 20;
+    p += 16;
     if (head[0] != M_MAGIC || head[1] != M_VERSION
-        || stored_print != fingerprint) {
+        || stored_print != fingerprint || !M_ReadInputs(&p, end)
+        || p + 4 > end) {
         goto fail;
     }
+    memcpy(&count, p, 4);
+    p += 4;
     for (uint32_t i = 0; i < count; i++) {
         uint32_t fields[6];
         if (p + 24 > end) {
@@ -254,6 +278,19 @@ static bool M_ReadPack(const char *const path, const uint64_t fingerprint)
         if (p + id_len + level_len + requires_len + when_len + fields[2]
             > end) {
             goto fail;
+        }
+        if (fields[1] == M_FAILED_TYPE) {
+            M_FAILURE failure = {
+                .id = Memory_Alloc(id_len + 1),
+                .reason = Memory_Alloc(fields[2] + 1),
+            };
+            memcpy(failure.id, p, id_len);
+            memcpy(
+                failure.reason,
+                p + id_len + level_len + requires_len + when_len, fields[2]);
+            Vector_Add(m_Failures, &failure);
+            p += id_len + level_len + requires_len + when_len + fields[2];
+            continue;
         }
         M_MOD mod = {
             .id = Memory_Alloc(id_len + 1),
@@ -297,17 +334,42 @@ fail:
 static void M_BuildPack(const char *const path, const uint64_t fingerprint)
 {
     const M_SOURCE *const sources = Vector_GetData(m_Sources);
-    size_t total = 20;
+    size_t total = 24;
     VECTOR *const payloads = Vector_Create(sizeof(INJECT2_PAYLOAD));
     VECTOR *const ids = Vector_Create(sizeof(char *));
+    VECTOR *const inputs = Vector_Create(sizeof(char *));
     for (int32_t i = 0; i < m_Sources->count; i++) {
         INJECT2_PAYLOAD *compiled = nullptr;
         int32_t compiled_count = 0;
         char *error = nullptr;
-        if (!IS_OK(Inject2_Compile(
-                sources[i].dir, &compiled, &compiled_count, &error))) {
+        char *read = nullptr;
+        const RESULT result = Inject2_CompileWithInputs(
+            sources[i].dir, g_TRVersion, &compiled, &compiled_count, &error,
+            &read);
+        for (char *line = read; line != nullptr && *line != '\0';) {
+            char *const end = strchr(line, '\n');
+            char *const input = String_Format("%.*s", (int)(end - line), line);
+            Vector_Add(inputs, &input);
+            total += 20 + strlen(input);
+            line = end + 1;
+        }
+        Memory_Free(read);
+        if (!IS_OK(result)) {
             LOG_ERROR(
                 "mod %s left out: %s", sources[i].id, error ? error : "?");
+            if (error == nullptr) {
+                error = Memory_DupStr("cannot compile");
+            }
+        }
+        if (compiled_count == 0 && error != nullptr) {
+            compiled = Memory_Alloc(sizeof(INJECT2_PAYLOAD));
+            compiled[0] = (INJECT2_PAYLOAD) {
+                .file_type = (int32_t)M_FAILED_TYPE,
+                .data = (uint8_t *)error,
+                .size = strlen(error),
+            };
+            compiled_count = 1;
+            error = nullptr;
         }
         Memory_FreePointer(&error);
         for (int32_t j = 0; j < compiled_count; j++) {
@@ -333,8 +395,24 @@ static void M_BuildPack(const char *const path, const uint64_t fingerprint)
     const uint32_t count = (uint32_t)payloads->count;
     memcpy(p, head, 8);
     memcpy(p + 8, &fingerprint, 8);
-    memcpy(p + 16, &count, 4);
-    p += 20;
+    p += 16;
+    const uint32_t input_count = (uint32_t)inputs->count;
+    memcpy(p, &input_count, 4);
+    p += 4;
+    for (int32_t i = 0; i < inputs->count; i++) {
+        char *const input = *(char **)Vector_Get(inputs, i);
+        const uint32_t length = (uint32_t)strlen(input);
+        uint64_t meta[2];
+        M_GetInputMeta(input, &meta[0], &meta[1]);
+        memcpy(p, &length, 4);
+        memcpy(p + 4, meta, 16);
+        memcpy(p + 20, input, length);
+        p += 20 + length;
+        Memory_Free(input);
+    }
+    Vector_Free(inputs);
+    memcpy(p, &count, 4);
+    p += 4;
     for (int32_t i = 0; i < payloads->count; i++) {
         INJECT2_PAYLOAD *const payload = Vector_Get(payloads, i);
         char *const id = *(char **)Vector_Get(ids, i);
@@ -371,6 +449,17 @@ static void M_BuildPack(const char *const path, const uint64_t fingerprint)
             p += when_len;
         }
         memcpy(p, payload->data, payload->size);
+        if ((uint32_t)payload->file_type == M_FAILED_TYPE) {
+            M_FAILURE failure = {
+                .id = id,
+                .reason = Memory_Alloc(payload->size + 1),
+            };
+            memcpy(failure.reason, payload->data, payload->size);
+            Vector_Add(m_Failures, &failure);
+            p += payload->size;
+            Memory_FreePointer(&payload->data);
+            continue;
+        }
         M_MOD mod = {
             .id = id,
             .level = payload->level,
@@ -426,11 +515,13 @@ static bool M_IsModPath(const char *const path)
     return is_dir;
 }
 
-// A mod named by path is cached on its own, keyed by its path, size and time.
+// A mod named by path is cached on its own, keyed by the game, its path, size
+// and time.
 static char *M_LooseCachePath(const M_LOOSE *const loose)
 {
-    const uint64_t key =
-        Hash_FNV1a64_UpdateString(Hash_FNV1a64_Init(), loose->path);
+    const uint64_t key = Hash_FNV1a64_UpdateString(
+        Hash_FNV1a64_UpdateU32(Hash_FNV1a64_Init(), (uint32_t)g_TRVersion),
+        loose->path);
     return String_Format(
         "%s/inject2/loose-%016llx.pack", GamePath_Get(GAME_PATH_CACHE_DIR),
         (unsigned long long)key);
@@ -517,7 +608,8 @@ static char *M_ResolveLoose(const char *const path)
         INJECT2_PAYLOAD *compiled = nullptr;
         int32_t compiled_count = 0;
         bool found = false;
-        if (!IS_OK(Inject2_Compile(path, &compiled, &compiled_count, &error))) {
+        if (!IS_OK(Inject2_Compile(
+                path, g_TRVersion, &compiled, &compiled_count, &error))) {
             LOG_ERROR("mod %s left out: %s", path, error ? error : "?");
         }
         for (int32_t i = 0; i < compiled_count; i++) {
@@ -550,18 +642,39 @@ __attribute__((destructor)) static void M_Destroy(void)
     M_FreeLoose();
 }
 
-static int M_CompareIds(const void *const a, const void *const b)
+static int32_t M_GetTier(const M_MOD *const mod)
+{
+    const char *const at = strchr(mod->id, '@');
+    const size_t len = at != nullptr ? (size_t)(at - mod->id) : strlen(mod->id);
+    for (int32_t i = 0; m_Sources != nullptr && i < m_Sources->count; i++) {
+        const M_SOURCE *const source = Vector_Get(m_Sources, i);
+        if (strlen(source->id) == len
+            && strncmp(source->id, mod->id, len) == 0) {
+            return source->tier;
+        }
+    }
+    return 0;
+}
+
+// Orders the shipped mods first, then the mods of the base game, then the
+// mods of the game, and the mods of one folder by id.
+static int M_CompareLoadOrder(const void *const a, const void *const b)
 {
     const M_MOD *const mod_a = *(const M_MOD *const *)a;
     const M_MOD *const mod_b = *(const M_MOD *const *)b;
+    const int32_t tier_a = M_GetTier(mod_a);
+    const int32_t tier_b = M_GetTier(mod_b);
+    if (tier_a != tier_b) {
+        return tier_a < tier_b ? -1 : 1;
+    }
     return strcmp(mod_a->id, mod_b->id);
 }
 
 void Inject2_Pack_Init(void)
 {
-    VECTOR *const dirs =
-        GamePath_GetSearchDirs(GAME_DYNAMIC_PATH_INJECTION_FILE);
-    uint64_t dirs_hash = Hash_FNV1a64_Init();
+    VECTOR *const dirs = GamePath_GetSearchDirs(GAME_DYNAMIC_PATH_MOD);
+    uint64_t dirs_hash =
+        Hash_FNV1a64_UpdateU32(Hash_FNV1a64_Init(), (uint32_t)g_TRVersion);
     for (int32_t i = 0; dirs != nullptr && i < dirs->count; i++) {
         dirs_hash =
             Hash_FNV1a64_UpdateString(dirs_hash, *(char **)Vector_Get(dirs, i));
@@ -577,6 +690,7 @@ void Inject2_Pack_Init(void)
     m_DirsKey = dirs_key;
     m_Sources = Vector_Create(sizeof(M_SOURCE));
     m_Mods = Vector_Create(sizeof(M_MOD));
+    m_Failures = Vector_Create(sizeof(M_FAILURE));
 
     BENCHMARK benchmark = Benchmark_Start();
     if (dirs != nullptr) {
@@ -620,6 +734,10 @@ void Inject2_Pack_Shutdown(void)
         Vector_Free(m_Mods);
         m_Mods = nullptr;
     }
+    if (m_Failures != nullptr) {
+        Vector_Free(m_Failures);
+        m_Failures = nullptr;
+    }
     Memory_FreePointer(&m_PackData);
     Memory_FreePointer(&m_DirsKey);
 }
@@ -648,7 +766,7 @@ char *Inject2_Pack_DeferName(const char *const name)
     return String_Format("%s%s", M_DEFER_PREFIX, name);
 }
 
-char *Inject2_Pack_Resolve(const char *path)
+char *Inject2_Pack_Resolve(const char *const path)
 {
     if (path == nullptr) {
         return nullptr;
@@ -660,15 +778,7 @@ char *Inject2_Pack_Resolve(const char *path)
 
     const size_t defer = strlen(M_DEFER_PREFIX);
     if (strncmp(path, M_DEFER_PREFIX, defer) == 0) {
-        const char *const name = path + defer;
-        char *const packed = Inject2_Pack_ResolveName(name);
-        if (packed != nullptr) {
-            return packed;
-        }
-        path = GamePath_TryResolve(GAME_DYNAMIC_PATH_INJECTION_FILE, name);
-        if (path == nullptr) {
-            return nullptr;
-        }
+        return Inject2_Pack_ResolveName(path + defer);
     }
 
     const size_t len = strlen(path);
@@ -701,7 +811,7 @@ VECTOR *Inject2_Pack_FindLevelMods(const char *const level_path)
     }
     qsort(
         Vector_GetData(found), (size_t)found->count, sizeof(const M_MOD *),
-        M_CompareIds);
+        M_CompareLoadOrder);
     VECTOR *const paths = Vector_Create(sizeof(INJECT2_LEVEL_MOD));
     for (int32_t i = 0; i < found->count; i++) {
         const M_MOD *const mod = *(const M_MOD **)Vector_Get(found, i);
@@ -714,6 +824,30 @@ VECTOR *Inject2_Pack_FindLevelMods(const char *const level_path)
     }
     Vector_Free(found);
     return paths;
+}
+
+const char *Inject2_Pack_GetRequires(const char *const mod_id)
+{
+    const size_t length = strlen(mod_id);
+    for (int32_t i = 0; m_Mods != nullptr && i < m_Mods->count; i++) {
+        const M_MOD *const mod = Vector_Get(m_Mods, i);
+        if (strncmp(mod->id, mod_id, length) == 0
+            && (mod->id[length] == '\0' || mod->id[length] == '@')) {
+            return mod->requires;
+        }
+    }
+    return nullptr;
+}
+
+const char *Inject2_Pack_GetFailure(const char *const mod_id)
+{
+    for (int32_t i = 0; m_Failures != nullptr && i < m_Failures->count; i++) {
+        const M_FAILURE *const failure = Vector_Get(m_Failures, i);
+        if (strcmp(failure->id, mod_id) == 0) {
+            return failure->reason;
+        }
+    }
+    return nullptr;
 }
 
 const INJECT2_ENTRY *Inject2_Pack_Find(const char *const path)

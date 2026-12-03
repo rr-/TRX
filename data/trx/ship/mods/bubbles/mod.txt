@@ -1,0 +1,6 @@
+id("bubbles")
+when(visuals.fix_texture_issues)
+
+game(tr1)
+
+sprite_sequence("content.wad2", slot=155, as=bubble_1)

@@ -1,0 +1,30 @@
+id("mines_pushblocks")
+
+game(tr1)
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+
+anim_command_edit(object=49, anim=2, commands=[
+    move_origin(x=0, y=0, z=-1024),
+    deactivate(),
+    sound_fx(frame=48, effect=63),
+    sound_fx(frame=91, effect=63),
+    sound_fx(frame=123, effect=63),
+    sound_fx(frame=151, effect=63),
+])
+anim_command_edit(object=50, anim=2, commands=[
+    move_origin(x=0, y=0, z=-1024),
+    deactivate(),
+    sound_fx(frame=48, effect=63),
+    sound_fx(frame=91, effect=63),
+    sound_fx(frame=123, effect=63),
+    sound_fx(frame=151, effect=63),
+])
+anim_command_edit(object=51, anim=2, commands=[
+    move_origin(x=0, y=0, z=-1024),
+    deactivate(),
+    sound_fx(frame=48, effect=63),
+    sound_fx(frame=91, effect=63),
+    sound_fx(frame=123, effect=63),
+    sound_fx(frame=151, effect=63),
+])

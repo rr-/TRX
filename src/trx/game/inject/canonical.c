@@ -77,14 +77,14 @@ static void M_TranscodeMeshFaces(
 // Packs one rotation the way M_ParseMeshRotation unpacks it: the two-word
 // form for every game, with TR1 storing the pair the other way round.
 static void M_PackRotation(
-    M_BUFFER *const buf, const int32_t game_version, const int16_t x,
+    M_BUFFER *const buf, const INJECT_FRAME_LAYOUT layout, const int16_t x,
     const int16_t y, const int16_t z)
 {
     const uint16_t v1 =
         (((uint16_t)x >> 2) & 0x3FF0) | (((uint16_t)y >> 12) & 0xF);
     const uint16_t v2 =
         ((((uint16_t)y >> 6) & 0x3F) << 10) | (((uint16_t)z >> 6) & 0x3FF);
-    if (game_version == 1) {
+    if (layout == INJECT_FRAME_LAYOUT_TR1) {
         M_Put16(buf, v2);
         M_Put16(buf, v1);
     } else {
@@ -118,11 +118,19 @@ int32_t InjectCanonical_TranscodeObjectTextures(
     return (int32_t)buf.size;
 }
 
+INJECT_FRAME_LAYOUT InjectCanonical_GetFrameLayout(const int32_t game_version)
+{
+    return game_version == 1 ? INJECT_FRAME_LAYOUT_TR1
+                             : INJECT_FRAME_LAYOUT_TR2;
+}
+
 int32_t InjectCanonical_TranscodeAnimFrames(
     TRX_FILE *const src, const int32_t data_count, const int32_t game_version,
     char **const out_data, VECTOR *const out_offsets,
     VECTOR *const out_rot_counts)
 {
+    const INJECT_FRAME_LAYOUT layout =
+        InjectCanonical_GetFrameLayout(game_version);
     // Native frames never exceed the canonical ones: a canonical rotation is
     // six bytes against four packed, and the headers match.
     M_BUFFER buf = M_BufferCreate(
@@ -137,14 +145,14 @@ int32_t InjectCanonical_TranscodeAnimFrames(
         const uint16_t rot_count = File_ReadU16(src);
         const int32_t rots = rot_count;
         Vector_Add(out_rot_counts, (void *)&rots);
-        if (game_version == 1) {
+        if (layout == INJECT_FRAME_LAYOUT_TR1) {
             M_Put16(&buf, rot_count);
         }
         for (int32_t r = 0; r < rot_count; r++) {
             const int16_t x = File_ReadS16(src);
             const int16_t y = File_ReadS16(src);
             const int16_t z = File_ReadS16(src);
-            M_PackRotation(&buf, game_version, x, y, z);
+            M_PackRotation(&buf, layout, x, y, z);
         }
     }
 

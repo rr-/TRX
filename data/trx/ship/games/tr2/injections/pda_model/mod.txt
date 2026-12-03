@@ -1,3 +1,0 @@
-id("pda_model")
-
-append("content.wad2", slot=134, as=pda_option)

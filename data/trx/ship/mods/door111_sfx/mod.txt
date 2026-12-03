@@ -1,0 +1,8 @@
+id("door111_sfx")
+
+game(tr2)
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+
+anim_command_edit(object=111, anim=1, commands=[sound_fx(frame=0, effect=64)])
+anim_command_edit(object=111, anim=3, commands=[sound_fx(frame=0, effect=64)])

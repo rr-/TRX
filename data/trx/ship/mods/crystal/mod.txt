@@ -1,0 +1,16 @@
+id("crystal")
+title("Save crystal")
+
+game(tr1)
+insert("tr1/content.wad2", slot=83)
+append("tr1/content.wad2", slot=328, as=save_crystal_option)
+sample("tr1/samples/0000.wav", id=save_crystal, volume=16384, chance=0, pitch=38, range=10, characteristics=4)
+
+game(tr2)
+append("tr2/content.wad2", slot=269, as=save_crystal_item)
+append("tr2/content.wad2", slot=372, as=save_crystal_option)
+sample("tr2/samples/0000.wav", id=save_crystal, volume=16384, chance=0, pitch=38, range=10, characteristics=4)
+
+game(tr3)
+append("tr3/content.wad2", slot=180, as=save_crystal_item)
+append("tr3/content.wad2", slot=204, as=save_crystal_option)

@@ -1,0 +1,21 @@
+id("cut3_textures")
+when(visuals.fix_texture_issues)
+
+game(tr1)
+level("cut3.phd", hash=0x435759a68fafde3a)
+
+static("tr1/content.wad2", slot=17)
+static("tr1/content.wad2", slot=18)
+include("tr1/room_edits.txt")
+include("tr1/frames.txt")
+
+game(tr2)
+level("cut3.tr2", hash=0xc5e5cff952a6d539)
+
+append("tr2/content.wad2", slot=1, as=lara_pistols)
+append("tr2/content.wad2", slot=99, as=mesh_swap_3)
+sample("tr2/samples/0000.wav", id=lara_footstep, volume=21298, chance=0, pitch=0, range=10, characteristics=24592)
+sample("tr2/samples/0001.wav", id=lara_footstep, volume=21298, chance=0, pitch=0, range=10, characteristics=24592)
+sample("tr2/samples/0002.wav", id=lara_footstep, volume=21298, chance=0, pitch=0, range=10, characteristics=24592)
+sample("tr2/samples/0003.wav", id=lara_footstep, volume=21298, chance=0, pitch=0, range=10, characteristics=24592)
+include("tr2/room_edits.txt")

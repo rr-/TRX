@@ -1,0 +1,10 @@
+id("burial_textures")
+when(visuals.fix_texture_issues)
+
+game(tr4)
+
+level("settomb2.tr4", hash=0x7078394c30157ccc)
+
+append("content.wad2", slot=437, as=animating_6)
+texture_edit(page=1, x=192, y=192, width=64, height=64, pixels="textures/overwrite_0000.png")
+include("room_edits.txt")

@@ -39,7 +39,10 @@ typedef enum {
     GAME_DYNAMIC_PATH_LEVEL_FILE,
     GAME_DYNAMIC_PATH_SHARED_LEVEL_FILE,
     GAME_DYNAMIC_PATH_IMAGE_FILE,
-    GAME_DYNAMIC_PATH_INJECTION_FILE,
+    // A mod with a mod.txt, as a folder or a .zip in mods/. A game can bring
+    // its own mods, which come before those of the game it extends and those
+    // beside the engine.
+    GAME_DYNAMIC_PATH_MOD,
     // A level's script, in the scripts/ of the game the level belongs to and
     // nowhere else. A game that extends another brings its own: a level of the
     // base game is not the same level once an expansion has changed what is in

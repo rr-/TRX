@@ -130,7 +130,8 @@ static void M_ReadWad2(
     Memory_FreePointer(&data);
 }
 
-bool FontMod_Load(const char *const path, FONT_MOD *const out)
+bool FontMod_Load(
+    const char *const path, const int32_t game, FONT_MOD *const out)
 {
     *out = (FONT_MOD) {};
 
@@ -154,7 +155,8 @@ bool FontMod_Load(const char *const path, FONT_MOD *const out)
     INJECT2_WAD2_SLOT *slots = nullptr;
     int32_t slot_count = 0;
     const char *wad = nullptr;
-    if (IS_OK(Mod_Manifest_Parse(text, "mod.txt", &manifest))) {
+    if (IS_OK(Mod_Manifest_ParseWithIncludes(
+            text, "mod.txt", nullptr, nullptr, game, &manifest))) {
         slots = Memory_Alloc(
             sizeof(*slots) * (size_t)(manifest.count > 0 ? manifest.count : 1));
         for (int32_t i = 0; i < manifest.count; i++) {

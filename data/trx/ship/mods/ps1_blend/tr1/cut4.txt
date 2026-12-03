@@ -1,0 +1,1 @@
+set_ps1_semi_transparent(room=8, face_type=textured_quad, face=0, semi_transparent=1)

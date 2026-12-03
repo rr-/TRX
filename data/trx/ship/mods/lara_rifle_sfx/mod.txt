@@ -1,0 +1,18 @@
+id("lara_rifle_sfx")
+
+game(tr2)
+anim_command_edit(object=3, anim=1, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=6, anim=1, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=7, anim=0, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=8, anim=1, commands=[sound_fx(frame=14, effect=6)])
+anim_command_edit(object=8, anim=9, commands=[deactivate(), sound_fx(frame=20, effect=7)])
+anim_command_edit(object=8, anim=10, commands=[deactivate(), sound_fx(frame=20, effect=7)])
+
+game(tr3)
+anim_command_edit(object=3, anim=1, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=6, anim=1, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=7, anim=1, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=8, anim=0, commands=[sound_fx(frame=13, effect=6)])
+anim_command_edit(object=9, anim=1, commands=[sound_fx(frame=14, effect=6)])
+anim_command_edit(object=9, anim=9, commands=[deactivate(), sound_fx(frame=20, effect=7)])
+anim_command_edit(object=9, anim=10, commands=[deactivate(), sound_fx(frame=20, effect=7)])

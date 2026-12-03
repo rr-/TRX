@@ -1,0 +1,10 @@
+id("opera_sfx")
+
+game(tr2)
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+
+sample("samples/0000.wav", id=82, volume=29490, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=83, volume=29490, chance=0, pitch=0, range=10, characteristics=4)
+anim_command_edit(object=112, anim=2, commands=[sound_fx(frame=12, effect=82)])
+anim_command_edit(object=112, anim=3, commands=[sound_fx(frame=0, effect=83)])

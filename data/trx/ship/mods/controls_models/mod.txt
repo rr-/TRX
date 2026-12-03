@@ -1,0 +1,21 @@
+id("controls_models")
+
+game(tr1)
+append("tr1/content.wad2", slot=1, as=controls_option_saturn)
+append("tr1/content.wad2", slot=2, as=controls_option_keys)
+append("tr1/content.wad2", slot=3, as=controls_option_ps1)
+
+game(tr2)
+append("tr2/content.wad2", slot=1, as=controls_option_saturn)
+append("tr2/content.wad2", slot=2, as=controls_option_keys)
+append("tr2/content.wad2", slot=3, as=controls_option_ps1)
+
+game(tr3)
+append("tr3/content.wad2", slot=1, as=controls_option_saturn)
+append("tr3/content.wad2", slot=2, as=controls_option_keys)
+append("tr3/content.wad2", slot=3, as=controls_option_ps1)
+
+game(tr4)
+append("tr4/content.wad2", slot=1, as=controls_option_saturn)
+append("tr4/content.wad2", slot=2, as=controls_option_keys)
+append("tr4/content.wad2", slot=3, as=controls_option_ps1)

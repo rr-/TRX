@@ -342,9 +342,9 @@ remains distinct for each game.
 
     "sfx_path": "main.sfx",
     "injections": [
-        "data/injections/pda_model.bin",
-        "data/injections/winston_model.bin",
-        "data/injections/font.bin",
+        "pda_model",
+        "winston_model",
+        "font",
     ],
 
     "levels": [

@@ -1,0 +1,1 @@
+../../../../../../../trx/ship/mods/lara_animations/mod.txt

@@ -5,6 +5,22 @@
 #include <trx/game/rooms.h>
 #include <trx/version.h>
 
+static void M_Claim(
+    const INJECT_CLAIM_TYPE type, const int16_t room_num,
+    const INJECT_ROOM_PART part, const int32_t index)
+{
+    Inject_Claim((INJECT_CLAIM) {
+        .type = type,
+        .key = { room_num, part, index },
+    });
+}
+
+static INJECT_ROOM_PART M_GetFacePart(const FACE_TYPE face_type)
+{
+    return face_type == FT_TEXTURED_QUAD ? INJECT_ROOM_PART_QUADS
+                                         : INJECT_ROOM_PART_TRIANGLES;
+}
+
 static FACE *M_GetFace(
     const int16_t room_num, const FACE_TYPE face_type, const int16_t face_index)
 {
@@ -45,6 +61,12 @@ static void M_TextureRoomFace(const INJECTION *const injection)
     const int16_t source_room = File_ReadS16(injection->fp);
     const FACE_TYPE source_face_type = File_ReadS32(injection->fp);
     const int16_t source_face = File_ReadS16(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, M_GetFacePart(target_face_type),
+        target_face);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, source_room, M_GetFacePart(source_face_type),
+        source_face);
 
     const uint16_t *const source_texture =
         M_GetRoomTexture(source_room, source_face_type, source_face);
@@ -68,10 +90,16 @@ static void M_MoveRoomFace(const INJECTION *const injection)
     const FACE_TYPE face_type = File_ReadS32(injection->fp);
     const int16_t target_face = File_ReadS16(injection->fp);
     const int32_t vertex_count = File_ReadS32(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, M_GetFacePart(face_type),
+        target_face);
 
     for (int32_t j = 0; j < vertex_count; j++) {
         const int16_t vertex_index = File_ReadS16(injection->fp);
         const int16_t new_vertex = File_ReadS16(injection->fp);
+        M_Claim(
+            INJECT_CLAIM_ROOM_INDEX, target_room, INJECT_ROOM_PART_VERTICES,
+            new_vertex);
 
         uint16_t *const vertices =
             M_GetRoomFaceVertices(target_room, face_type, target_face);
@@ -86,6 +114,9 @@ static void M_AlterRoomVertex(const INJECTION *const injection)
     const int16_t target_room = File_ReadS16(injection->fp);
     File_Skip(injection->fp, sizeof(int32_t));
     const int16_t target_vertex = File_ReadS16(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, INJECT_ROOM_PART_VERTICES,
+        target_vertex);
     const int16_t x_change = File_ReadS16(injection->fp);
     const int16_t y_change = File_ReadS16(injection->fp);
     const int16_t z_change = File_ReadS16(injection->fp);
@@ -115,6 +146,9 @@ static void M_SetVertexFlags(const INJECTION *const injection)
     const int16_t target_room = File_ReadS16(injection->fp);
     File_Skip(injection->fp, sizeof(int32_t));
     const int16_t target_vertex = File_ReadS16(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, INJECT_ROOM_PART_VERTICES,
+        target_vertex);
     const uint16_t flags = File_ReadU16(injection->fp);
 
     if (target_room < 0 || target_room >= Room_GetCount()) {
@@ -148,6 +182,9 @@ static void M_RotateRoomFace(const INJECTION *const injection)
     const FACE_TYPE face_type = File_ReadS32(injection->fp);
     const int16_t target_face = File_ReadS16(injection->fp);
     const uint8_t num_rotations = File_ReadU8(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, M_GetFacePart(face_type),
+        target_face);
 
     uint16_t *const face_vertices =
         M_GetRoomFaceVertices(target_room, face_type, target_face);
@@ -181,6 +218,9 @@ static void M_AddRoomFace(const INJECTION *const injection)
     uint16_t vertices[num_vertices];
     for (int32_t i = 0; i < num_vertices; i++) {
         vertices[i] = File_ReadU16(injection->fp);
+        M_Claim(
+            INJECT_CLAIM_ROOM_INDEX, target_room, INJECT_ROOM_PART_VERTICES,
+            vertices[i]);
     }
 
     if (target_room < 0 || target_room >= Room_GetCount()) {
@@ -188,6 +228,9 @@ static void M_AddRoomFace(const INJECTION *const injection)
         return;
     }
 
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, source_room, M_GetFacePart(face_type),
+        source_face);
     const uint16_t *const source_texture =
         M_GetRoomTexture(source_room, face_type, source_face);
     if (source_texture == nullptr) {
@@ -195,6 +238,10 @@ static void M_AddRoomFace(const INJECTION *const injection)
     }
 
     ROOM *const room = Room_Get(target_room);
+    M_Claim(
+        INJECT_CLAIM_ROOM_GROWTH, target_room, M_GetFacePart(face_type),
+        face_type == FT_TEXTURED_QUAD ? room->mesh.face4s.count
+                                      : room->mesh.face3s.count);
     uint16_t *face_vertices;
     if (face_type == FT_TEXTURED_QUAD) {
         FACE *const face = &room->mesh.face4s.data[room->mesh.face4s.count];
@@ -241,6 +288,9 @@ static void M_AddRoomVertex(const INJECTION *const injection)
     }
 
     ROOM *const room = Room_Get(target_room);
+    M_Claim(
+        INJECT_CLAIM_ROOM_GROWTH, target_room, INJECT_ROOM_PART_VERTICES,
+        room->mesh.num_vertices);
     ROOM_VERTEX *const vertex = &room->mesh.vertices[room->mesh.num_vertices];
     vertex->pos = pos;
     vertex->light_base = shade;
@@ -258,6 +308,9 @@ static void M_AddRoomStatic2D(const INJECTION *const injection)
     File_Skip(injection->fp, sizeof(int32_t));
     const int32_t id = File_ReadS32(injection->fp);
     const uint16_t vertex = File_ReadU16(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, INJECT_ROOM_PART_VERTICES,
+        vertex);
     const uint16_t frame_idx = File_ReadU16(injection->fp);
 
     const STATIC_OBJECT_2D *const obj = Object_Get2DStatic(id);
@@ -276,6 +329,9 @@ static void M_AddRoomStatic2D(const INJECTION *const injection)
     }
 
     ROOM *const room = Room_Get(target_room);
+    M_Claim(
+        INJECT_CLAIM_ROOM_GROWTH, target_room, INJECT_ROOM_PART_SPRITES,
+        room->mesh.sprites.count);
     ROOM_SPRITE *const sprite =
         &room->mesh.sprites.data[room->mesh.sprites.count];
     sprite->vertex = vertex;
@@ -288,6 +344,9 @@ static void M_AddRoomStatic3D(const INJECTION *const injection)
     const int16_t target_room = File_ReadS16(injection->fp);
     File_Skip(injection->fp, sizeof(int32_t));
     ROOM *const room = Room_Get(target_room);
+    M_Claim(
+        INJECT_CLAIM_ROOM_GROWTH, target_room, INJECT_ROOM_PART_STATICS,
+        room->num_static_meshes);
 
     STATIC_MESH *const mesh = &room->static_meshes[room->num_static_meshes];
     mesh->pos.x = File_ReadS32(injection->fp);
@@ -310,6 +369,9 @@ static void M_EditRoomStatic3D(const INJECTION *const injection)
     File_Skip(injection->fp, sizeof(int32_t));
     const ROOM *const room = Room_Get(target_room);
     const int32_t mesh_idx = File_ReadS32(injection->fp);
+    M_Claim(
+        INJECT_CLAIM_ROOM_INDEX, target_room, INJECT_ROOM_PART_STATICS,
+        mesh_idx);
     if (mesh_idx < 0 || mesh_idx >= room->num_static_meshes) {
         LOG_WARNING(
             "Invalid static mesh index (%d) for room %d", mesh_idx,

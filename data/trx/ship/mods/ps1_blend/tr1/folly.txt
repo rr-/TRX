@@ -1,0 +1,13 @@
+set_ps1_semi_transparent(room=4, face_type=textured_quad, faces=[23, 29, 43, 47], semi_transparent=1)
+set_ps1_semi_transparent(room=8, face_type=textured_quad, faces=[
+    0, 11, 19, 23, 25, 29, 33, 34
+], semi_transparent=1)
+set_ps1_semi_transparent(room=9, face_type=textured_quad, faces=[
+    1, 10, 16, 21, 23, 28, 33, 35
+], semi_transparent=1)
+set_ps1_semi_transparent(room=12, face_type=textured_quad, faces=[
+    28, 73, 76, 78, 81, 84, 86
+], semi_transparent=1)
+set_ps1_semi_transparent(room=14, face_type=textured_quad, faces=[10, 16, 19, 25, 30, 32], semi_transparent=1)
+set_ps1_semi_transparent(room=17, face_type=textured_quad, face=20, semi_transparent=1)
+set_ps1_semi_transparent(room=26, face_type=textured_quad, faces=[0, 7, 14, 18], semi_transparent=1)

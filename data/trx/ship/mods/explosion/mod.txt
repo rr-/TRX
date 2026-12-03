@@ -1,0 +1,8 @@
+id("explosion")
+
+game(tr1)
+sprite_sequence("tr1/content.wad2", slot=151, as=explosion_1)
+sample("tr1/samples/0000.wav", id=explosion_1, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+
+game(tr2)
+sprite_sequence("tr2/content.wad2", slot=229, as=explosion_1)

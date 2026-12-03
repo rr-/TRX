@@ -1,0 +1,10 @@
+id("cut5_textures")
+when(visuals.fix_texture_issues)
+
+game(tr3)
+
+level("cut5.tr2", hash=0xd8a521f49d57f36b)
+
+append("content.wad2", slot=132, as=door_2)
+floor_edit(room=0, x=0, z=0, fixes=[trig_item(object=132, room=0, x=88576, y=-17920, z=50688, angle=-32768, intensity=-1, flags=15872, name="t:132_r:0_x:88576_y:-17920_z:50688")])
+include("room_edits.txt")

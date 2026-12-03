@@ -20,17 +20,26 @@ typedef struct {
     // nullptr when it requires none.
     char *
         requires;
-    // The name of the boolean option that turns the payload on and off, with a
-    // leading "!" when the payload is on while the option is off, or nullptr
-    // when it is always on.
+    // The gates that turn the payload on and off, as Mod_Manifest_GetGates
+    // gives them, or nullptr when it is always on.
     char *when;
 } INJECT2_PAYLOAD;
 
-// Reads the mod at path, a folder or a .zip, into the payloads it makes: one
-// for each set of calls that apply to the same level. On failure out holds
-// nothing and error, when not nullptr, receives a message the caller frees.
+// Reads the mod at path, a folder or a .zip, into the payloads it makes for the
+// game, 1 to 4: one for each set of calls that apply to the same level. A mod
+// for other games makes none. On failure out holds nothing and error, when not
+// nullptr, receives a message the caller frees.
 RESULT Inject2_Compile(
-    const char *path, INJECT2_PAYLOAD **out, int32_t *count, char **error);
+    const char *path, int32_t game, INJECT2_PAYLOAD **out, int32_t *count,
+    char **error);
+
+// Does what Inject2_Compile does, and also gives the paths of the files that
+// the compile tried to read in inputs, one on each line, as text from
+// Memory_Alloc. The paths include the files that do not exist. For a .zip mod,
+// the only path is the path of the .zip.
+RESULT Inject2_CompileWithInputs(
+    const char *path, int32_t game, INJECT2_PAYLOAD **out, int32_t *count,
+    char **error, char **inputs);
 
 // Returns a number that changes whenever the compiler changes: the layout
 // tables and the source of the translation units of the compiler. A pack made

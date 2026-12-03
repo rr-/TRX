@@ -1,0 +1,12 @@
+id("antarc_airlock")
+
+game(tr3)
+
+level("antarc.tr2", hash=0x23b5daf2799bca65)
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+
+anim_command_edit(object=13, anim=9, commands=[
+    sound_fx(frame=62, effect=323),
+    sound_fx(frame=98, effect=323),
+    sound_fx(frame=124, effect=323),
+])

@@ -1,0 +1,5 @@
+mesh_edit(object=133, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-2, 0, 0]), vertex_edit(index=2, change=[-2, 0, 0]), vertex_edit(index=5, change=[-2, 0, 0]), vertex_edit(index=6, change=[-2, 0, 0])])
+mesh_edit(object=120, mesh=0, vertex_edits=[vertex_edit(index=1, change=[-1, 0, 0]), vertex_edit(index=2, change=[-1, 0, 0]), vertex_edit(index=5, change=[-1, 0, 0]), vertex_edit(index=6, change=[-1, 0, 0])])
+mesh_edit(object=110, mesh=1, vertex_edits=[vertex_edit(index=0, change=[0, 1, 0]), vertex_edit(index=1, change=[0, 1, 0]), vertex_edit(index=4, change=[0, 1, 0]), vertex_edit(index=5, change=[0, 1, 0])])
+mesh_edit(object=static3d(17), mesh=0, vertex_edits=[vertex_edit(index=0, change=[3, 0, 0]), vertex_edit(index=2, change=[3, 0, 6]), vertex_edit(index=3, change=[3, -1, 0]), vertex_edit(index=5, change=[3, -1, 6])])
+mesh_edit(object=static3d(18), mesh=0, vertex_edits=[vertex_edit(index=0, change=[3, 0, 0]), vertex_edit(index=2, change=[3, 0, 0]), vertex_edit(index=3, change=[3, -1, 0]), vertex_edit(index=5, change=[3, -1, 0])])

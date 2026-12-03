@@ -1,0 +1,2 @@
+mesh_edit(object=431, mesh=0, face_effects=[face_effect(face_type=textured_triangle, face=59, effects=123, reflective=0), face_effect(face_type=textured_triangle, face=60, effects=123, reflective=0)])
+mesh_face_edit(kind="add_face", object=431, mesh=0, face_type=textured_triangle, texture=1785, effects=123, vertices=[81, 115, 114])

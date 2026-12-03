@@ -1,0 +1,10 @@
+id("ora_dagger_bounds")
+title("Ora Dagger bounds")
+
+game(tr3)
+
+level("chamber.tr2", hash=0xd8fd1842931c349e)
+include("cavern.txt")
+
+level("triboss.tr2", hash=0x4328263e1895b6b4)
+include("puna.txt")

@@ -1,0 +1,38 @@
+set_ps1_semi_transparent(room=15, face_type=textured_quad, faces=[188, 194, 236, 240], semi_transparent=1)
+set_ps1_semi_transparent(room=21, face_type=textured_quad, face=34, semi_transparent=1)
+set_ps1_semi_transparent(room=22, face_type=textured_quad, faces=[
+    1, 7, 11, 15, 21, 25, 27, 29, 33, 37, 39, 41, 45, 49, 51, 53
+], semi_transparent=1)
+set_ps1_semi_transparent(room=26, face_type=textured_quad, face=1, semi_transparent=1)
+set_ps1_semi_transparent(room=29, face_type=textured_quad, faces=[
+    51, 57, 60, 63, 77, 80, 82, 84, 95, 98, 100, 102, 113, 116, 118, 120
+], semi_transparent=1)
+set_ps1_semi_transparent(room=30, face_type=textured_quad, faces=[1, 7, 13, 17], semi_transparent=1)
+set_ps1_semi_transparent(room=43, face_type=textured_quad, faces=[
+    20, 25, 28, 30, 37, 41, 43, 44, 50, 54, 55, 56, 62, 65, 66, 70
+], semi_transparent=1)
+set_ps1_semi_transparent(room=48, face_type=textured_quad, faces=[
+    1, 7, 11, 15, 21, 25, 27, 29, 33, 37, 39, 41, 45, 49, 51, 53
+], semi_transparent=1)
+set_ps1_semi_transparent(room=62, face_type=textured_quad, faces=[
+    1, 7, 11, 15, 21, 25, 27, 29, 33, 37, 39, 41, 45, 49, 51, 53
+], semi_transparent=1)
+set_ps1_semi_transparent(room=63, face_type=textured_quad, faces=[
+    24, 27, 29, 32, 39, 41, 42, 43, 50, 52, 53, 54, 61, 63, 64, 68
+], semi_transparent=1)
+set_ps1_semi_transparent(room=66, face_type=textured_quad, faces=[
+    0, 8, 13, 34, 39, 41, 53, 58, 60
+], semi_transparent=1)
+set_ps1_semi_transparent(room=71, face_type=textured_quad, faces=[
+    50, 53, 55, 65, 67, 68, 77, 79, 80
+], semi_transparent=1)
+set_ps1_semi_transparent(room=75, face_type=textured_quad, faces=[0, 6, 10, 16, 20, 23], semi_transparent=1)
+set_ps1_semi_transparent(room=77, face_type=textured_quad, faces=[
+    140, 144, 147, 159, 162, 164
+], semi_transparent=1)
+set_ps1_semi_transparent(room=78, face_type=textured_quad, faces=[
+    0, 7, 11, 18, 22, 23, 26, 30, 31
+], semi_transparent=1)
+set_ps1_semi_transparent(room=86, face_type=textured_quad, faces=[
+    5, 10, 15, 26, 29, 31, 40, 43, 45
+], semi_transparent=1)

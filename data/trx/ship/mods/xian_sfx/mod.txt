@@ -1,0 +1,7 @@
+id("xian_sfx")
+
+game(tr2)
+
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+anim_command_edit(object=111, anim=4, commands=[])
+anim_command_edit(object=112, anim=4, commands=[])

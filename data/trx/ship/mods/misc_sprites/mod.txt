@@ -1,0 +1,15 @@
+id("misc_sprites")
+
+game(tr1)
+sprite_sequence("tr1/content.wad2", slot=159, as=blood_pink)
+sprite_sequence("tr1/content.wad2", slot=250, as=snowflake)
+sprite_sequence("tr1/content.wad2", slot=257, as=shadow)
+
+game(tr2)
+sprite_sequence("tr2/content.wad2", slot=284, as=snowflake)
+sprite_sequence("tr2/content.wad2", slot=301, as=shadow)
+sprite_sequence("tr2/content.wad2", slot=337, as=blood_pink)
+
+game(tr3)
+sprite_sequence("tr3/content.wad2", slot=294, as=shadow)
+sprite_sequence("tr3/content.wad2", slot=377, as=snowflake)

@@ -1,0 +1,6 @@
+id("cliff_door132_frames")
+
+game(tr3)
+
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+include("frame_replace.txt")

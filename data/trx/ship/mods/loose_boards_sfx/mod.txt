@@ -1,0 +1,17 @@
+id("loose_boards_sfx")
+
+game(tr2)
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+
+anim_command_edit(object=57, anim=1, commands=[
+    sound_fx(frame=4, effect=148),
+    sound_fx(frame=12, effect=148),
+    sound_fx(frame=22, effect=148),
+    sound_fx(frame=27, effect=148),
+])
+anim_command_edit(object=57, anim=4, commands=[
+    deactivate(),
+    sound_fx(frame=1, effect=149),
+    sound_fx(frame=18, effect=149),
+])

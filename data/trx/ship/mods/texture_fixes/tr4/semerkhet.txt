@@ -1,0 +1,5 @@
+add_vertex(room=94, x=7168, y=23808, z=6144, lighting=5252)
+move_face(room=94, face_type=textured_quad, face=59, remaps=[remap(index=2, new_vertex_index=88), remap(index=3, new_vertex_index=90)])
+set_double_sided(room=126, face_type=textured_quad, faces=[120, 125, 152], double_sided=1)
+add_face(room=126, source_room=126, source_face=124, vertices=[155, 122, 150, 149])
+add_face(room=126, source_room=126, source_face=123, vertices=[147, 117, 119, 153])

@@ -1,0 +1,6 @@
+reface(room=46, face_type=textured_quad, target_face=20, source_room=46, source_face_type=textured_quad, source_face=17)
+reface(room=47, face_type=textured_quad, target_face=1, source_room=47, source_face_type=textured_quad, source_face=28)
+rotate_face(room=47, face_type=textured_quad, face=1, rotations=3)
+rotate_face(room=47, face_type=textured_quad, face=35, rotations=1)
+move_face(room=98, face_type=textured_quad, face=2, remaps=[remap(index=0, new_vertex_index=18), remap(index=1, new_vertex_index=22)])
+move_vertex(room=9, vertex_index=87, dx=0, dy=-27, dz=0, shade_change=0)

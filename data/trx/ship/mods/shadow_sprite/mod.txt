@@ -1,0 +1,5 @@
+id("shadow_sprite")
+
+game(tr4)
+
+sprite_sequence("content.wad2", slot=534, as=shadow)

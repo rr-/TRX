@@ -1,0 +1,10 @@
+id("shark_sfx")
+
+game(tr2)
+
+level("level1.tr2", hash=0xdc655b3c8a165409)
+
+anim_command_edit(object=25, anim=2, commands=[sound_fx(frame=12, effect=350)])
+anim_command_edit(object=25, anim=3, commands=[sound_fx(frame=7, effect=350)])
+anim_command_edit(object=25, anim=16, commands=[sound_fx(frame=4, effect=350)])
+anim_command_edit(object=25, anim=19, commands=[sound_fx(frame=10, effect=350)])

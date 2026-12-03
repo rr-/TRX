@@ -25,6 +25,9 @@ typedef struct {
     // The file uses the TRXI container; version then holds the newest legacy
     // value so shared readers take their current-layout paths.
     bool trxi;
+    // The injection comes from the mod pack, which holds anim frames in the
+    // native layout of the game rather than as canonical records.
+    bool from_pack;
     bool relevant;
     // Identities from the file's symbol table. OBJ_TYPE_SYMBOL references
     // state a local slot, which this table maps to a name.
@@ -48,7 +51,6 @@ typedef struct {
     int16_t num_triangles;
     int16_t num_static_2ds;
     int16_t num_static_3ds;
-    int16_t num_sectors;
 } INJECTION_ROOM_META;
 
 typedef struct {

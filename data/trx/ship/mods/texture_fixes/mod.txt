@@ -1,0 +1,186 @@
+id("texture_fixes")
+title("Texture fixes")
+when(visuals.fix_texture_issues)
+
+game(tr1)
+level("level1.phd", hash=0x0c470ce57bae65c2)
+include("tr1/caves.txt")
+
+level("level7a.phd", hash=0x8a04723b84d73499)
+include("tr1/cistern.txt")
+
+level("level5.phd", hash=0x3a3751315a95c8c2)
+include("tr1/colosseum.txt")
+
+level("cut1.phd", hash=0x4119d35ff34482c6)
+include("tr1/cut1.txt")
+
+level("level4.phd", hash=0x4009ff97e83332be)
+include("tr1/folly.txt")
+
+level("gym.phd", hash=0xc2c4b3d5096bdef2)
+include("tr1/gym.txt")
+
+level("end2.phd", hash=0x5f18a015235d1b08)
+include("tr1/hive.txt")
+
+level("level6.phd", hash=0x26af14d7590100d4)
+include("tr1/midas.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("tr1/mines.txt")
+
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+include("tr1/obelisk.txt")
+
+level("level10c.phd", hash=0xefd889d4087838e8)
+include("tr1/pyramid.txt")
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+include("tr1/sanctuary.txt")
+
+level("end.phd", hash=0x2f3c498f490fcbff)
+include("tr1/stronghold.txt")
+
+level("level7b.phd", hash=0x08af84771f50ca9a)
+include("tr1/tihocan.txt")
+
+level("title.phd", hash=0x7c6014405f2e848a)
+include("tr1/title.txt")
+
+level("level3a.phd", hash=0xc69ca16f15263736)
+include("tr1/valley.txt")
+
+game(tr2)
+level("catacomb.tr2", hash=0xe1fc193946323023)
+include("tr2/catacombs.txt")
+
+level("cut2.tr2", hash=0xb595d0db8a4c7b1f)
+include("tr2/cut2.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("tr2/deck.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+include("tr2/fathoms.txt")
+
+level("level2.tr2", hash=0x966fd9603c784b59)
+include("tr2/fools.txt")
+
+level("level3.tr2", hash=0x420da5a4438588de)
+include("tr2/furnace.txt")
+
+level("level4.tr2", hash=0x309d0b996b16dbb4)
+include("tr2/kingdom.txt")
+
+level("xian.tr2", hash=0xb17fa3d0d3eb1e39)
+include("tr2/lair.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("tr2/living.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("tr2/palace.txt")
+
+level("title.tr2", hash=0x1c5ac048b564411b)
+level("title_gm.tr2", hash=0x1c5ac048b564411b)
+include("tr2/title.txt")
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+include("tr2/wall.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("tr2/wreck.txt")
+
+game(tr3)
+level("sewer.tr2", hash=0x8705b73a912e01a4)
+include("tr3/aldwych.txt")
+
+level("area51.tr2", hash=0x0991264cc98d9c24)
+include("tr3/area51.txt")
+
+level("chamber.tr2", hash=0xd8fd1842931c349e)
+include("tr3/cavern.txt")
+
+level("tonyboss.tr2", hash=0x53edda5cd6b7a641)
+include("tr3/caves.txt")
+
+level("chunnel.tr2", hash=0x69a04ebcebb6b366)
+include("tr3/cliff.txt")
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+include("tr3/coastal.txt")
+
+level("compound.tr2", hash=0xcc0bcb6108ab9879)
+include("tr3/compound.txt")
+
+level("crash.tr2", hash=0xd2f5a36d600dacaf)
+include("tr3/crash.txt")
+
+level("quadchas.tr2", hash=0x4629a086ab00cec5)
+include("tr3/ganges.txt")
+
+level("tower.tr2", hash=0x23532ac4743bab2b)
+include("tr3/luds.txt")
+
+level("rapids.tr2", hash=0x8132a5094de68159)
+include("tr3/madubu.txt")
+
+level("nevada.tr2", hash=0xcd2a26898a013bdd)
+include("tr3/nevada.txt")
+
+level("triboss.tr2", hash=0x4328263e1895b6b4)
+include("tr3/puna.txt")
+
+level("slinc.tr2", hash=0xdf8bd8ec92ef6994)
+include("tr3/reunion.txt")
+
+level("scotland.tr2", hash=0xaa5a63ba6adabc80)
+include("tr3/scotland.txt")
+
+level("temple.tr2", hash=0x52b649d7b68ebe82)
+include("tr3/temple.txt")
+
+level("roofs.tr2", hash=0x2fedcfacb48ba688)
+include("tr3/thames.txt")
+
+level("title.tr2", hash=0x1c5ac048b564411b)
+level("title_la.tr2", hash=0x1c5ac048b564411b)
+include("tr3/title.txt")
+
+level("undersea.tr2", hash=0xf3d7b36913a3520a)
+include("tr3/undersea.txt")
+
+level("willsden.tr2", hash=0x7280225ae26431d1)
+include("tr3/willsden.txt")
+
+game(tr4)
+level("alexhub.tr4", hash=0x0eda2e9bc1f87ea6)
+include("tr4/alexandria.txt")
+
+level("angkor1.tr4", hash=0x9054633dd5986d94)
+include("tr4/angkor.txt")
+
+level("semer2.tr4", hash=0xda06b33a023d3fc5)
+include("tr4/guardian.txt")
+
+level("hall.tr4", hash=0xebdcaa92071a0b97)
+include("tr4/hypostyle.txt")
+
+level("karnak1.tr4", hash=0x201fed33fa15e372)
+include("tr4/karnak.txt")
+
+level("jeepchs2.tr4", hash=0x68c2376d1b8d5fb9)
+include("tr4/kv5.txt")
+
+level("ang_race.tr4", hash=0xde99a7ace4f651bc)
+include("tr4/race.txt")
+
+level("semer.tr4", hash=0xc06af297e20604c9)
+include("tr4/semerkhet.txt")
+
+level("settomb1.tr4", hash=0xe371c83596c87295)
+include("tr4/seth.txt")
+
+level("jeepchas.tr4", hash=0x411bf9e9b3b1ae9a)
+include("tr4/valley.txt")

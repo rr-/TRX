@@ -1,0 +1,13 @@
+id("sparks_gfx")
+
+game(tr1)
+sprite_sequence("tr1/content.wad2", slot=296, as=sparks_gfx)
+
+game(tr2)
+sprite_sequence("tr2/content.wad2", slot=296, as=sparks_gfx)
+
+game(tr3)
+sprite_sequence("tr3/content.wad2", slot=296, as=sparks_gfx)
+
+game(tr4)
+sprite_sequence("tr4/content.wad2", slot=463, as=sparks_gfx)

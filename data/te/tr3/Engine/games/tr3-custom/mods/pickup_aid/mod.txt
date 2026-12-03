@@ -1,0 +1,1 @@
+../../../../../../../trx/ship/mods/pickup_aid/mod.txt

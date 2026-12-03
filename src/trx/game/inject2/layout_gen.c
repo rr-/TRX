@@ -201,7 +201,7 @@ static const M_RECORD m_SpriteTexture = {
 };
 
 static const M_FIELD m_SpriteSequence_Fields[] = {
-    { "sprite_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "sprite", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "length", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -296,7 +296,7 @@ static const M_FIELD m_AnimRange_Fields[] = {
       INJECT2_SIDECAR_NONE },
     { "high", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "next_animation", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "next_anim", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "next_frame", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -396,7 +396,7 @@ static const M_FIELD m_Animation_Fields[] = {
       INJECT2_SIDECAR_NONE },
     { "frame_end", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "next_animation", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "next_anim", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "next_frame", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -418,13 +418,13 @@ static const M_FIELD m_Model_Fields[] = {
       INJECT2_SIDECAR_NONE },
     { "num_meshes", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "starting_mesh", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "mesh", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "mesh_tree", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "frame_offset", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "animation", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "anim", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_Model = { "Model", m_Model_Fields, 6,    nullptr,
@@ -530,7 +530,7 @@ static const M_RECORD m_FdRoomShift = {
 };
 
 static const M_FIELD m_FdTrigItem_Fields[] = {
-    { "type", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "room", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -736,7 +736,7 @@ static const M_RECORD m_FdFix = { "FdFix", nullptr,     0,    m_FdFix_Cases,
                                   18,      INJECT2_U32, false };
 
 static const M_FIELD m_FloorDataEdit_Fields[] = {
-    { "room_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "room", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "x", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -750,7 +750,7 @@ static const M_RECORD m_FloorDataEdit = {
 };
 
 static const M_FIELD m_ItemPosEdit_Fields[] = {
-    { "index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "item", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "angle", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -768,15 +768,15 @@ static const M_RECORD m_ItemPosEdit = {
 };
 
 static const M_FIELD m_FaceEdit_Fields[] = {
-    { "model_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "mesh_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "mesh", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "face_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "source_face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "target_face_indices", INJECT2_S16, INJECT2_ARRAY_PREFIX, INJECT2_U32, 0,
+    { "target_faces", INJECT2_S16, INJECT2_ARRAY_PREFIX, INJECT2_U32, 0,
       nullptr, INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_FaceEdit = {
@@ -796,7 +796,7 @@ static const M_RECORD m_VertexEdit = {
 static const M_FIELD m_FaceEffectEdit_Fields[] = {
     { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "face_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "effects", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -808,9 +808,9 @@ static const M_RECORD m_FaceEffectEdit = {
 };
 
 static const M_FIELD m_MeshEdit_Fields[] = {
-    { "model_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "mesh_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "mesh", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "centre", INJECT2_RECORD, INJECT2_ARRAY_NONE, INJECT2_U8, 0,
       &m_FormatVertex, INJECT2_SIDECAR_NONE },
@@ -850,7 +850,7 @@ static const M_RECORD m_TextureOverwrite = { "TextureOverwrite",
                                              false };
 
 static const M_FIELD m_RoomEditMeta_Fields[] = {
-    { "room_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "room", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "num_vertices", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -860,7 +860,7 @@ static const M_FIELD m_RoomEditMeta_Fields[] = {
       INJECT2_SIDECAR_NONE },
     { "num_sprites", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "num_static3_ds", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "num_static3ds", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "num_sectors", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -870,17 +870,19 @@ static const M_RECORD m_RoomEditMeta = {
 };
 
 static const M_FIELD m_RoomReface_Fields[] = {
-    { "target_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "target_face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "source_room", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "source_face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0,
       nullptr, INJECT2_SIDECAR_NONE },
-    { "source_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "source_face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomReface = {
-    "RoomReface", m_RoomReface_Fields, 4, nullptr, 0, INJECT2_U8, false
+    "RoomReface", m_RoomReface_Fields, 5, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_VertexRemap_Fields[] = {
@@ -894,16 +896,20 @@ static const M_RECORD m_VertexRemap = {
 };
 
 static const M_FIELD m_RoomMoveFace_Fields[] = {
-    { "target_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "remaps", INJECT2_RECORD, INJECT2_ARRAY_PREFIX, INJECT2_U32, 0,
       &m_VertexRemap, INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomMoveFace = {
-    "RoomMoveFace", m_RoomMoveFace_Fields, 2, nullptr, 0, INJECT2_U8, false
+    "RoomMoveFace", m_RoomMoveFace_Fields, 3, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_RoomMoveVertex_Fields[] = {
+    { "", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
     { "vertex_index", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "dx", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
@@ -916,32 +922,38 @@ static const M_FIELD m_RoomMoveVertex_Fields[] = {
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomMoveVertex = {
-    "RoomMoveVertex", m_RoomMoveVertex_Fields, 5, nullptr, 0, INJECT2_U8, false
+    "RoomMoveVertex", m_RoomMoveVertex_Fields, 6, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_RoomRotateFace_Fields[] = {
-    { "target_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "rotations", INJECT2_U8, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomRotateFace = {
-    "RoomRotateFace", m_RoomRotateFace_Fields, 2, nullptr, 0, INJECT2_U8, false
+    "RoomRotateFace", m_RoomRotateFace_Fields, 3, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_RoomAddFace_Fields[] = {
+    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
     { "source_room", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "source_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "source_face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "vertices", INJECT2_U16, INJECT2_ARRAY_IMPLIED, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomAddFace = {
-    "RoomAddFace", m_RoomAddFace_Fields, 3, nullptr, 0, INJECT2_U8, false
+    "RoomAddFace", m_RoomAddFace_Fields, 4, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_RoomAddVertex_Fields[] = {
+    { "", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
     { "x", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "y", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
@@ -952,11 +964,13 @@ static const M_FIELD m_RoomAddVertex_Fields[] = {
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomAddVertex = {
-    "RoomAddVertex", m_RoomAddVertex_Fields, 4, nullptr, 0, INJECT2_U8, false
+    "RoomAddVertex", m_RoomAddVertex_Fields, 5, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_RoomAddSprite_Fields[] = {
-    { "id", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "object", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "vertex", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -964,10 +978,12 @@ static const M_FIELD m_RoomAddSprite_Fields[] = {
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomAddSprite = {
-    "RoomAddSprite", m_RoomAddSprite_Fields, 3, nullptr, 0, INJECT2_U8, false
+    "RoomAddSprite", m_RoomAddSprite_Fields, 4, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_RoomAddStatic3D_Fields[] = {
+    { "", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
     { "x", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "y", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
@@ -978,19 +994,21 @@ static const M_FIELD m_RoomAddStatic3D_Fields[] = {
       INJECT2_SIDECAR_NONE },
     { "intensity", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "id", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomAddStatic3D = { "RoomAddStatic3D",
                                             m_RoomAddStatic3D_Fields,
-                                            6,
+                                            7,
                                             nullptr,
                                             0,
                                             INJECT2_U8,
                                             false };
 
 static const M_FIELD m_RoomEditStatic3D_Fields[] = {
-    { "mesh_index", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "static_mesh", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "x", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1005,13 +1023,15 @@ static const M_FIELD m_RoomEditStatic3D_Fields[] = {
 };
 static const M_RECORD m_RoomEditStatic3D = { "RoomEditStatic3D",
                                              m_RoomEditStatic3D_Fields,
-                                             6,
+                                             7,
                                              nullptr,
                                              0,
                                              INJECT2_U8,
                                              false };
 
 static const M_FIELD m_RoomSetVertexFlags_Fields[] = {
+    { "", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
     { "vertex_index", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "flags", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
@@ -1019,28 +1039,32 @@ static const M_FIELD m_RoomSetVertexFlags_Fields[] = {
 };
 static const M_RECORD m_RoomSetVertexFlags = { "RoomSetVertexFlags",
                                                m_RoomSetVertexFlags_Fields,
-                                               2,
+                                               3,
                                                nullptr,
                                                0,
                                                INJECT2_U8,
                                                false };
 
 static const M_FIELD m_RoomSetDoubleSided_Fields[] = {
-    { "target_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "double_sided", INJECT2_U8, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_RoomSetDoubleSided = { "RoomSetDoubleSided",
                                                m_RoomSetDoubleSided_Fields,
-                                               2,
+                                               3,
                                                nullptr,
                                                0,
                                                INJECT2_U8,
                                                false };
 
 static const M_FIELD m_RoomSetPS1SemiTransparent_Fields[] = {
-    { "target_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+      INJECT2_SIDECAR_NONE },
+    { "face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "semi_transparent", INJECT2_U8, INJECT2_ARRAY_NONE, INJECT2_U8, 0,
       nullptr, INJECT2_SIDECAR_NONE },
@@ -1048,7 +1072,7 @@ static const M_FIELD m_RoomSetPS1SemiTransparent_Fields[] = {
 static const M_RECORD m_RoomSetPS1SemiTransparent = {
     "RoomSetPS1SemiTransparent",
     m_RoomSetPS1SemiTransparent_Fields,
-    2,
+    3,
     nullptr,
     0,
     INJECT2_U8,
@@ -1056,9 +1080,7 @@ static const M_RECORD m_RoomSetPS1SemiTransparent = {
 };
 
 static const M_FIELD m_RoomEdit_Fields[] = {
-    { "room_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
-      INJECT2_SIDECAR_NONE },
-    { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "room", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_CASE m_RoomEdit_Cases[] = {
@@ -1076,7 +1098,7 @@ static const M_CASE m_RoomEdit_Cases[] = {
     { "set_ps1_semi_transparent", 11, &m_RoomSetPS1SemiTransparent },
 };
 static const M_RECORD m_RoomEdit = {
-    "RoomEdit", m_RoomEdit_Fields, 2, m_RoomEdit_Cases, 12, INJECT2_U32, false
+    "RoomEdit", m_RoomEdit_Fields, 1, m_RoomEdit_Cases, 12, INJECT2_U32, false
 };
 
 static const M_FIELD m_VisPortalEdit_Fields[] = {
@@ -1112,9 +1134,9 @@ static const M_RECORD m_CameraEdit = {
 };
 
 static const M_FIELD m_FrameEdit_Fields[] = {
-    { "model_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "anim_index", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "anim", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "packed_yz", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1126,7 +1148,7 @@ static const M_RECORD m_FrameEdit = {
 };
 
 static const M_FIELD m_Object3DEdit_Fields[] = {
-    { "type_id", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "collidable", INJECT2_U8, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1142,9 +1164,9 @@ static const M_RECORD m_Object3DEdit = {
 };
 
 static const M_FIELD m_AnimCmdEdit_Fields[] = {
-    { "type_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "anim_index", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "anim", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "raw_count", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1156,7 +1178,7 @@ static const M_RECORD m_AnimCmdEdit = {
 };
 
 static const M_FIELD m_SpriteEdit_Fields[] = {
-    { "id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "left", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1172,17 +1194,17 @@ static const M_RECORD m_SpriteEdit = {
 };
 
 static const M_FIELD m_ObjTypeEdit_Fields[] = {
-    { "base_type", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "base_object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "target_type", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
-      INJECT2_SIDECAR_NONE },
+    { "target_object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0,
+      nullptr, INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_ObjTypeEdit = {
     "ObjTypeEdit", m_ObjTypeEdit_Fields, 2, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_FrameReplacementAnim_Fields[] = {
-    { "anim_id", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "anim", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "frames", INJECT2_U16, INJECT2_ARRAY_PREFIX, INJECT2_S32, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1196,7 +1218,7 @@ static const M_RECORD m_FrameReplacementAnim = { "FrameReplacementAnim",
                                                  false };
 
 static const M_FIELD m_FrameReplacement_Fields[] = {
-    { "model_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "anims", INJECT2_RECORD, INJECT2_ARRAY_PREFIX, INJECT2_S32, 0,
       &m_FrameReplacementAnim, INJECT2_SIDECAR_NONE },
@@ -1210,9 +1232,9 @@ static const M_RECORD m_FrameReplacement = { "FrameReplacement",
                                              false };
 
 static const M_FIELD m_ItemFlagEdit_Fields[] = {
-    { "index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "item", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "type", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "flags", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1222,9 +1244,9 @@ static const M_RECORD m_ItemFlagEdit = {
 };
 
 static const M_FIELD m_AnimEdit_Fields[] = {
-    { "model_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "anim_index", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "anim", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "speed", INJECT2_RECORD, INJECT2_ARRAY_NONE, INJECT2_U8, 0,
       &m_FormatFixed32, INJECT2_SIDECAR_NONE },
@@ -1248,17 +1270,17 @@ static const M_RECORD m_AnimTextureEdit = { "AnimTextureEdit",
                                             false };
 
 static const M_FIELD m_ObjLinkEdit_Fields[] = {
-    { "base_type", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "base_object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "source_type", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
-      INJECT2_SIDECAR_NONE },
+    { "source_object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0,
+      nullptr, INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_ObjLinkEdit = {
     "ObjLinkEdit", m_ObjLinkEdit_Fields, 2, nullptr, 0, INJECT2_U8, false
 };
 
 static const M_FIELD m_ItemNameEdit_Fields[] = {
-    { "index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "item", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "name", INJECT2_STRING, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1336,7 +1358,7 @@ static const M_RECORD m_Property = {
 };
 
 static const M_FIELD m_ObjectPropertyEdit_Fields[] = {
-    { "object_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "properties", INJECT2_RECORD, INJECT2_ARRAY_PREFIX, INJECT2_S32, 0,
       &m_Property, INJECT2_SIDECAR_NONE },
@@ -1350,7 +1372,7 @@ static const M_RECORD m_ObjectPropertyEdit = { "ObjectPropertyEdit",
                                                false };
 
 static const M_FIELD m_ItemPropertyEdit_Fields[] = {
-    { "item_index", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "item", INJECT2_S32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "properties", INJECT2_RECORD, INJECT2_ARRAY_PREFIX, INJECT2_S32, 0,
       &m_Property, INJECT2_SIDECAR_NONE },
@@ -1380,7 +1402,7 @@ static const M_RECORD m_AnimTextureAdd = {
 };
 
 static const M_FIELD m_MeshRotateFace_Fields[] = {
-    { "target_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "face", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "rotations", INJECT2_U8, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1402,9 +1424,9 @@ static const M_RECORD m_MeshAddFace = {
 };
 
 static const M_FIELD m_MeshFaceEdit_Fields[] = {
-    { "model_id", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "object", INJECT2_OBJREF, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "mesh_index", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "mesh", INJECT2_S16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
     { "face_type", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
@@ -1470,7 +1492,7 @@ static const M_FIELD m_FlybyCamera_Fields[] = {
       INJECT2_SIDECAR_NONE },
     { "flags", INJECT2_U16, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
-    { "room_id", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
+    { "room", INJECT2_U32, INJECT2_ARRAY_NONE, INJECT2_U8, 0, nullptr,
       INJECT2_SIDECAR_NONE },
 };
 static const M_RECORD m_FlybyCamera = {

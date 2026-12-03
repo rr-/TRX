@@ -1,6 +1,7 @@
 #include <trx/game/inject2/mods.h>
 
 #include <trx/config/registry.h>
+#include <trx/core/dynamic_enum.h>
 #include <trx/core/filesystem.h>
 #include <trx/core/hash.h>
 #include <trx/core/log.h>
@@ -8,6 +9,7 @@
 #include <trx/core/strings.h>
 #include <trx/core/vector.h>
 #include <trx/game/inject2/manifest.h>
+#include <trx/game/inject2/pack.h>
 #include <trx/game/inject2/zip.h>
 #include <trx/game/items.h>
 #include <trx/game/level/identity.h>
@@ -17,12 +19,24 @@
 #include <trx/game/savegame.h>
 #include <trx/version.h>
 
+#include <stdarg.h>
+#include <stdio.h>
 #include <string.h>
 
 #define M_MANIFEST_NAME "mod.txt"
 
 typedef struct {
     char *id;
+    // The gates of the manifest, or nullptr.
+    char *gates;
+    // Why the mod cannot load, or nullptr.
+    char *error;
+    char *parse_error;
+    INJECT2_MOD_STATE state;
+    char *reason;
+    INJECT2_MOD_STATE level_state;
+    char *level_reason;
+    VECTOR *warned; // char *
     uint64_t size;
     uint64_t mtime;
     MOD_MANIFEST manifest;
@@ -36,6 +50,21 @@ typedef struct {
 static VECTOR *m_Mods = nullptr; // M_MOD
 static char *m_DirsKey = nullptr;
 static VECTOR *m_OptionRows = nullptr; // INJECT2_OPTION_ROW
+static VECTOR *m_Statuses = nullptr; // INJECT2_MOD_STATUS
+
+static void M_SetReason(char **const reason, const char *const fmt, ...)
+{
+    Memory_FreePointer(reason);
+    if (fmt == nullptr) {
+        return;
+    }
+    va_list va;
+    va_start(va, fmt);
+    char text[512];
+    vsnprintf(text, sizeof(text), fmt, va);
+    va_end(va);
+    *reason = Memory_DupStr(text);
+}
 
 static RESULT M_ReadInclude(
     void *const user, const char *const name, char **const text)
@@ -144,12 +173,15 @@ static void M_AddMod(const char *const root, const char *const name)
     FS_GetMeta(source, &mod.size, &mod.mtime);
     Memory_Free(source);
     M_SOURCE source_info = { .path = path, .is_zip = is_zip };
-    if (SHOULD(Mod_Manifest_ParseWithIncludes(
-            text, label, M_ReadInclude, &source_info, &mod.manifest))) {
-        Vector_Add(m_Mods, &mod);
+    const RESULT parsed = Mod_Manifest_ParseWithIncludes(
+        text, label, M_ReadInclude, &source_info, g_TRVersion, &mod.manifest);
+    if (IS_OK(parsed)) {
+        mod.gates = Mod_Manifest_GetGates(&mod.manifest);
     } else {
-        Memory_FreePointer(&mod.id);
+        mod.parse_error = Memory_DupStr(parsed.msg);
+        IGNORE(parsed);
     }
+    Vector_Add(m_Mods, &mod);
     Memory_Free(label);
     Memory_Free(text);
 
@@ -160,9 +192,9 @@ done:
 
 static void M_Discover(void)
 {
-    VECTOR *const dirs =
-        GamePath_GetSearchDirs(GAME_DYNAMIC_PATH_INJECTION_FILE);
-    uint64_t dirs_hash = Hash_FNV1a64_Init();
+    VECTOR *const dirs = GamePath_GetSearchDirs(GAME_DYNAMIC_PATH_MOD);
+    uint64_t dirs_hash =
+        Hash_FNV1a64_UpdateU32(Hash_FNV1a64_Init(), (uint32_t)g_TRVersion);
     for (int32_t i = 0; dirs != nullptr && i < dirs->count; i++) {
         dirs_hash =
             Hash_FNV1a64_UpdateString(dirs_hash, *(char **)Vector_Get(dirs, i));
@@ -176,6 +208,18 @@ static void M_Discover(void)
             for (int32_t i = 0; i < m_Mods->count; i++) {
                 M_MOD *const mod = Vector_Get(m_Mods, i);
                 Memory_FreePointer(&mod->id);
+                Memory_FreePointer(&mod->gates);
+                Memory_FreePointer(&mod->error);
+                Memory_FreePointer(&mod->parse_error);
+                Memory_FreePointer(&mod->reason);
+                Memory_FreePointer(&mod->level_reason);
+                for (int32_t j = 0;
+                     mod->warned != nullptr && j < mod->warned->count; j++) {
+                    Memory_Free(*(char **)Vector_Get(mod->warned, j));
+                }
+                if (mod->warned != nullptr) {
+                    Vector_Free(mod->warned);
+                }
                 Mod_Manifest_Free(&mod->manifest);
             }
             Vector_Free(m_Mods);
@@ -208,36 +252,44 @@ static void M_Discover(void)
     }
 }
 
+static bool M_IsOptionOn(const char *const name)
+{
+    const CONFIG_OPTION *const option = Config_FindOption(name);
+    return option != nullptr && option->value.type == TVT_BOOL
+        && option->value.as_bool;
+}
+
+static bool M_IsEnumOption(const CONFIG_OPTION *const option)
+{
+    return option->value.type == TVT_ENUM
+        || option->value.type == TVT_DYNAMIC_ENUM;
+}
+
+static bool M_DoesGateHold(const char *const name, const char *const value)
+{
+    if (value == nullptr) {
+        return M_IsOptionOn(name);
+    }
+    const CONFIG_OPTION *const option = Config_FindOption(name);
+    TRX_VALUE parsed;
+    return option != nullptr && M_IsEnumOption(option)
+        && Value_Parse(
+               option->value.type, Config_Option_GetEnumKey(option), value,
+               &parsed)
+        && Value_Equal(&option->value, &parsed);
+}
+
 static bool M_IsEnabled(const M_MOD *const mod, const MOD_CALL *const call)
 {
-    const MOD_ARG *const when = Mod_Call_Get(call, "when");
-    if (when == nullptr) {
-        return true;
-    }
-    const CONFIG_OPTION *const option = Config_FindOption(when->text);
-    if (option == nullptr || option->value.type != TVT_BOOL) {
-        LOG_WARNING(
-            "mod %s, line %d: \"%s\" is not a boolean option", mod->id,
-            call->line, when->text);
-        return false;
-    }
-    return option->value.as_bool;
+    char *const gates = Mod_Call_GetGates(call, nullptr);
+    const bool holds = Mod_Gates_AllHold(gates, M_DoesGateHold);
+    Memory_Free(gates);
+    return holds;
 }
 
 static bool M_IsModEnabled(const M_MOD *const mod)
 {
-    for (int32_t i = 0; i < mod->manifest.count; i++) {
-        const MOD_CALL *const call = &mod->manifest.calls[i];
-        if (call->verb == MOD_VERB_WHEN
-            && !Inject2_Mods_IsOptionOn(Mod_Call_Get(call, "option")->text)) {
-            return false;
-        }
-        if (call->verb == MOD_VERB_UNLESS
-            && Inject2_Mods_IsOptionOn(Mod_Call_Get(call, "option")->text)) {
-            return false;
-        }
-    }
-    return true;
+    return Mod_Gates_AllHold(mod->gates, M_DoesGateHold);
 }
 
 static int64_t M_GetInt(
@@ -249,19 +301,19 @@ static int64_t M_GetInt(
 
 static void M_CreateItem(const M_MOD *const mod, const MOD_CALL *const call)
 {
-    const char *const type = Mod_Call_Get(call, "type")->text;
+    const char *const type = Mod_Call_Get(call, "object")->text;
     const char *const name = Mod_Call_Get(call, "name")->text;
     const OBJECT_ID object_id = Object_IdFromKey(type);
     if (object_id == NO_OBJECT) {
         LOG_WARNING(
-            "mod %s, line %d: \"%s\" names no object", mod->id, call->line,
-            type);
+            "%s:%d:%d: \"%s\" names no object of tr%d", call->file, call->line,
+            call->column, type, g_TRVersion);
         return;
     }
     if (Item_GetByName(name) != nullptr) {
         LOG_WARNING(
-            "mod %s, line %d: an item is already named \"%s\"", mod->id,
-            call->line, name);
+            "%s:%d:%d: an item is already named \"%s\"", call->file, call->line,
+            call->column, name);
         return;
     }
     if (Item_GetLevelCount() == MAX_ITEMS) {
@@ -275,8 +327,8 @@ static void M_CreateItem(const M_MOD *const mod, const MOD_CALL *const call)
     item->room_num = (int16_t)M_GetInt(call, "room", NO_ROOM);
     if (Room_Get(item->room_num) == nullptr) {
         LOG_WARNING(
-            "mod %s, line %d: the level has no room %d", mod->id, call->line,
-            item->room_num);
+            "%s:%d:%d: the level has no room %d", call->file, call->line,
+            call->column, item->room_num);
         item->room_num = NO_ROOM;
     }
     item->pos.x = (int32_t)M_GetInt(call, "x", 0);
@@ -297,8 +349,8 @@ static void M_Trigger(const M_MOD *const mod, const MOD_CALL *const call)
     const ITEM *const target = Item_GetByName(name);
     if (target == nullptr) {
         LOG_WARNING(
-            "mod %s, line %d: no item is named \"%s\"", mod->id, call->line,
-            name);
+            "%s:%d:%d: no item is named \"%s\"", call->file, call->line,
+            call->column, name);
         return;
     }
 
@@ -309,8 +361,8 @@ static void M_Trigger(const M_MOD *const mod, const MOD_CALL *const call)
     if (room == nullptr || x < 0 || z < 0 || x >= room->size.x
         || z >= room->size.z) {
         LOG_WARNING(
-            "mod %s, line %d: the level has no sector %d,%d in room %d",
-            mod->id, call->line, x, z, room_num);
+            "%s:%d:%d: the level has no sector %d,%d in room %d", call->file,
+            call->line, call->column, x, z, room_num);
         return;
     }
 
@@ -334,35 +386,92 @@ static const char *M_BaseName(const char *const path)
     return slash != nullptr ? slash + 1 : path;
 }
 
+static void M_SetLevelState(
+    M_MOD *const mod, const INJECT2_MOD_STATE state, const char *const reason)
+{
+    mod->level_state = state;
+    M_SetReason(&mod->level_reason, reason != nullptr ? "%s" : nullptr, reason);
+}
+
+static void M_WarnSkipped(
+    M_MOD *const mod, const char *const file_name, const char *const reason)
+{
+    if (mod->warned == nullptr) {
+        mod->warned = Vector_Create(sizeof(char *));
+    }
+    for (int32_t i = 0; i < mod->warned->count; i++) {
+        if (String_Equivalent(
+                *(char **)Vector_Get(mod->warned, i), file_name)) {
+            return;
+        }
+    }
+    char *const copy = Memory_DupStr(file_name);
+    Vector_Add(mod->warned, &copy);
+    LOG_WARNING("mod %s skipped: %s", mod->id, reason);
+}
+
+static void M_SetSectionState(
+    M_MOD *const mod, const char *const file_name, const uint64_t hash)
+{
+    const MOD_CALL *cause = nullptr;
+    const MOD_SECTION_MATCH match =
+        Mod_Manifest_MatchLevel(&mod->manifest, file_name, hash, &cause);
+    char reason[512];
+    if (match == MOD_SECTION_SKIPPED) {
+        snprintf(
+            reason, sizeof(reason),
+            "%s:%d:%d: %s changed: its structure hash is %016llx, and the "
+            "mod has %016llx",
+            cause->file, cause->line, cause->column, file_name,
+            (unsigned long long)hash,
+            (unsigned long long)Mod_Call_Get(cause, "hash")->number);
+        M_SetLevelState(mod, INJECT2_MOD_SKIPPED, reason);
+        M_WarnSkipped(mod, file_name, reason);
+    } else if (match == MOD_SECTION_DISABLED) {
+        snprintf(
+            reason, sizeof(reason), "%s:%d:%d: %s: %s", cause->file,
+            cause->line, cause->column, file_name,
+            Mod_Call_Get(cause, "reason")->text);
+        M_SetLevelState(mod, INJECT2_MOD_DISABLED, reason);
+    }
+}
+
 static void M_ApplyMod(
-    const M_MOD *const mod, const GF_LEVEL *const level, const uint64_t hash,
+    M_MOD *const mod, const GF_LEVEL *const level, const uint64_t hash,
     const bool can_create_items)
 {
-    if (!M_IsModEnabled(mod)) {
+    M_SetLevelState(mod, INJECT2_MOD_LOADED, nullptr);
+    if (mod->error != nullptr || !M_IsModEnabled(mod)) {
         return;
     }
+    if (Mod_Manifest_FindDisabled(
+            &mod->manifest, 0, Mod_Manifest_GetFirstLevel(&mod->manifest))
+        != nullptr) {
+        return;
+    }
+    if (level->path != nullptr) {
+        M_SetSectionState(mod, M_BaseName(level->path), hash);
+    }
     bool applies = true;
+    const MOD_CALL *disabled = nullptr;
     for (int32_t i = 0; i < mod->manifest.count; i++) {
         const MOD_CALL *const call = &mod->manifest.calls[i];
         switch (call->verb) {
         case MOD_VERB_LEVEL: {
             const char *const file = Mod_Call_Get(call, "file")->text;
-            const uint64_t expected =
-                (uint64_t)Mod_Call_Get(call, "hash")->number;
+            const MOD_ARG *const hash_arg = Mod_Call_Get(call, "hash");
             // Consecutive headers are alternatives.
             if (i == 0 || mod->manifest.calls[i - 1].verb != MOD_VERB_LEVEL) {
                 applies = false;
+                disabled = Mod_Manifest_FindDisabled(
+                    &mod->manifest, i,
+                    Mod_Manifest_GetSectionEnd(&mod->manifest, i));
             }
+            const uint64_t expected =
+                hash_arg != nullptr ? (uint64_t)hash_arg->number : hash;
             const bool found = level->path != nullptr
                 && String_Equivalent(file, M_BaseName(level->path));
-            if (found && expected != hash) {
-                LOG_INFO(
-                    "mod %s: skipping the section for %s, whose structure "
-                    "hash is %016llx and not %016llx",
-                    mod->id, file, (unsigned long long)hash,
-                    (unsigned long long)expected);
-            }
-            applies |= found && expected == hash;
+            applies |= found && expected == hash && disabled == nullptr;
             break;
         }
         case MOD_VERB_CREATE_ITEM:
@@ -373,9 +482,9 @@ static void M_ApplyMod(
                 M_CreateItem(mod, call);
             } else {
                 LOG_INFO(
-                    "mod %s, line %d: not creating an item for a legacy "
+                    "%s:%d:%d: not creating an item for a legacy "
                     "savegame",
-                    mod->id, call->line);
+                    call->file, call->line, call->column);
             }
             break;
         case MOD_VERB_TRIGGER:
@@ -392,32 +501,79 @@ static void M_ApplyMod(
     }
 }
 
+static TRX_VALUE M_GetDefault(const MOD_CALL *const call)
+{
+    const char *const type = Mod_Call_Get(call, "type")->text;
+    const MOD_ARG *const fallback = Mod_Call_Get(call, "default");
+    if (strcmp(type, "int") == 0) {
+        return (TRX_VALUE) { .type = TVT_S32, .as_int = fallback->number };
+    }
+    if (strcmp(type, "enum") == 0) {
+        return (TRX_VALUE) {
+            .type = TVT_DYNAMIC_ENUM,
+            .as_str = fallback->text,
+        };
+    }
+    return (TRX_VALUE) {
+        .type = TVT_BOOL,
+        .as_bool = strcmp(fallback->text, "true") == 0,
+    };
+}
+
+static void M_AddValue(
+    const CONFIG_OPTION *const option, const char *const value,
+    const bool is_enabled)
+{
+    const void *const token = Config_Option_GetEnumKey(option);
+    if (value == nullptr || DynamicEnum_IsValidValue(token, value)) {
+        return;
+    }
+    char *const label =
+        String_Format("settings/%s/values/%s", option->name, value);
+    DynamicEnum_AddValue(token, value, label);
+    DynamicEnum_SetValueEnabled(token, value, is_enabled);
+    Memory_Free(label);
+}
+
+static void M_SeedValues(
+    const CONFIG_OPTION *const option, const char *const values)
+{
+    DynamicEnum_ResetValues(Config_Option_GetEnumKey(option));
+    char *const list = Memory_DupStr(values);
+    for (char *at = list; at != nullptr;) {
+        char *const end = strchr(at, '\n');
+        if (end != nullptr) {
+            *end = '\0';
+        }
+        M_AddValue(option, at, true);
+        at = end != nullptr ? end + 1 : nullptr;
+    }
+    Memory_Free(list);
+    M_AddValue(option, option->value.as_str, false);
+    M_AddValue(option, Config_Option_GetBaseValue(option)->as_str, false);
+}
+
 static void M_DeclareOption(const M_MOD *const mod, const MOD_CALL *const call)
 {
     const char *const key = Mod_Call_Get(call, "key")->text;
-    const char *const type = Mod_Call_Get(call, "type")->text;
-    const char *const default_text = Mod_Call_Get(call, "default")->text;
-    if (strcmp(type, "bool") != 0) {
-        LOG_WARNING(
-            "mod %s, line %d: \"%s\" is not a type of option", mod->id,
-            call->line, type);
-        return;
-    }
-    const bool is_true = strcmp(default_text, "true") == 0;
-    if (!is_true && strcmp(default_text, "false") != 0) {
-        LOG_WARNING(
-            "mod %s, line %d: \"%s\" is not true or false", mod->id, call->line,
-            default_text);
-        return;
-    }
     if (Config_FindOption(key) != nullptr) {
         return;
     }
 
-    const CONFIG_OPTION *const option = Config_Register(&(CONFIG_OPTION_DESC) {
+    const MOD_ARG *const min = Mod_Call_Get(call, "min");
+    const MOD_ARG *const max = Mod_Call_Get(call, "max");
+    const CONFIG_OPTION_BOUNDS bounds = {
+        .min = min != nullptr ? (double)min->number : (double)INT32_MIN,
+        .max = max != nullptr ? (double)max->number : (double)INT32_MAX,
+    };
+    CONFIG_OPTION *const option = Config_Register(&(CONFIG_OPTION_DESC) {
         .name = key,
-        .default_value = { .type = TVT_BOOL, .as_bool = is_true },
+        .default_value = M_GetDefault(call),
+        .bounds = min != nullptr || max != nullptr ? &bounds : nullptr,
     });
+    if (option != nullptr && option->value.type == TVT_DYNAMIC_ENUM) {
+        M_SeedValues(option, Mod_Call_Get(call, "values")->text);
+    }
     const MOD_ARG *const tab = Mod_Call_Get(call, "tab");
     if (option == nullptr || tab == nullptr) {
         return;
@@ -434,24 +590,183 @@ static void M_DeclareOption(const M_MOD *const mod, const MOD_CALL *const call)
         });
 }
 
-bool Inject2_Mods_IsOptionOn(const char *const name)
+static char *M_CheckGate(const char *const name, const char *const value)
 {
     const CONFIG_OPTION *const option = Config_FindOption(name);
-    return option != nullptr && option->value.type == TVT_BOOL
-        && option->value.as_bool;
+    if (value == nullptr) {
+        return option != nullptr && option->value.type == TVT_BOOL
+            ? nullptr
+            : String_Format("\"%s\" is not a boolean option", name);
+    }
+    if (option == nullptr || !M_IsEnumOption(option)) {
+        return String_Format("\"%s\" is not an enum option", name);
+    }
+    TRX_VALUE parsed;
+    if (!Value_Parse(
+            option->value.type, Config_Option_GetEnumKey(option), value,
+            &parsed)) {
+        return String_Format("\"%s\" is not a value of option %s", value, name);
+    }
+    return nullptr;
 }
 
-bool Inject2_Mods_IsGateOpen(const char *const gate)
+static const M_MOD *M_FindMod(const char *const id)
 {
-    if (gate[0] == '!') {
-        return !Inject2_Mods_IsOptionOn(gate + 1);
+    for (int32_t i = 0; i < m_Mods->count; i++) {
+        const M_MOD *const mod = Vector_Get(m_Mods, i);
+        if (strcmp(mod->id, id) == 0) {
+            return mod;
+        }
     }
-    return Inject2_Mods_IsOptionOn(gate);
+    return nullptr;
+}
+
+static const char *M_DescribeRequired(const char *const id)
+{
+    const M_MOD *const required = M_FindMod(id);
+    if (required == nullptr) {
+        return "is not installed";
+    }
+    if (required->parse_error != nullptr) {
+        return "could not be read";
+    }
+    return nullptr;
+}
+
+// Returns the reason that a mod cannot load, or nullptr. A mod that names an
+// option of another mod only finds it while that mod is installed.
+static char *M_FindError(const M_MOD *const mod)
+{
+    if (mod->parse_error != nullptr) {
+        return Memory_DupStr(mod->parse_error);
+    }
+    const char *const failure = Inject2_Pack_GetFailure(mod->id);
+    if (failure != nullptr) {
+        return Memory_DupStr(failure);
+    }
+    char *problem = nullptr;
+    const MOD_CALL *const call =
+        Mod_Manifest_FindBadGate(&mod->manifest, M_CheckGate, &problem);
+    if (call == nullptr) {
+        return nullptr;
+    }
+    char *error = String_Format(
+        "%s:%d:%d: %s", call->file, call->line, call->column, problem);
+    Memory_Free(problem);
+    for (int32_t i = 0; i < mod->manifest.count; i++) {
+        const MOD_CALL *const other = &mod->manifest.calls[i];
+        if (other->verb != MOD_VERB_REQUIRES) {
+            continue;
+        }
+        const char *const id = Mod_Call_Get(other, "id")->text;
+        const char *const required = M_DescribeRequired(id);
+        if (required != nullptr) {
+            char *const hint = String_Format(
+                "%s; the required mod %s %s", error, id, required);
+            Memory_Free(error);
+            error = hint;
+        }
+    }
+    return error;
+}
+
+static const MOD_CALL *M_FindClosedGate(const MOD_MANIFEST *const manifest)
+{
+    for (int32_t i = 0; i < manifest->count; i++) {
+        const MOD_CALL *const call = &manifest->calls[i];
+        if (call->verb != MOD_VERB_WHEN && call->verb != MOD_VERB_UNLESS) {
+            continue;
+        }
+        char *const gate = Mod_Call_GetGate(call);
+        const bool holds = Inject2_Mods_IsGateOpen(gate);
+        Memory_Free(gate);
+        if (!holds) {
+            return call;
+        }
+    }
+    return nullptr;
+}
+
+static void M_Refresh(M_MOD *const mod)
+{
+    char *const error = M_FindError(mod);
+    if (error != nullptr
+        && (mod->error == nullptr || strcmp(mod->error, error) != 0)) {
+        LOG_ERROR("mod %s cannot load: %s", mod->id, error);
+    }
+    Memory_Free(mod->error);
+    mod->error = error;
+
+    const MOD_CALL *const disabled = Mod_Manifest_FindDisabled(
+        &mod->manifest, 0, Mod_Manifest_GetFirstLevel(&mod->manifest));
+    const MOD_CALL *const closed = M_FindClosedGate(&mod->manifest);
+    if (error != nullptr) {
+        mod->state = INJECT2_MOD_FAILED;
+        M_SetReason(&mod->reason, "%s", error);
+    } else if (mod->manifest.is_other_game) {
+        mod->state = INJECT2_MOD_OTHER_GAME;
+        M_SetReason(&mod->reason, "the mod is not for tr%d", g_TRVersion);
+    } else if (disabled != nullptr) {
+        mod->state = INJECT2_MOD_DISABLED;
+        M_SetReason(
+            &mod->reason, "%s:%d:%d: %s", disabled->file, disabled->line,
+            disabled->column, Mod_Call_Get(disabled, "reason")->text);
+    } else if (closed != nullptr) {
+        mod->state = INJECT2_MOD_OFF;
+        const MOD_ARG *const value = Mod_Call_Get(closed, "value");
+        const bool is_when = closed->verb == MOD_VERB_WHEN;
+        M_SetReason(
+            &mod->reason, "%s:%d:%d: option %s is %s%s", closed->file,
+            closed->line, closed->column, Mod_Call_Get(closed, "option")->text,
+            value != nullptr ? (is_when ? "not " : "")
+                             : (is_when ? "off" : "on"),
+            value != nullptr ? value->text : "");
+    } else {
+        mod->state = INJECT2_MOD_LOADED;
+        M_SetReason(&mod->reason, nullptr);
+    }
+}
+
+static void M_ValidateAll(void)
+{
+    for (int32_t i = 0; i < m_Mods->count; i++) {
+        M_Refresh(Vector_Get(m_Mods, i));
+    }
+}
+
+bool Inject2_Mods_IsGateOpen(const char *const gates)
+{
+    return Mod_Gates_AllHold(gates, M_DoesGateHold);
+}
+
+void Inject2_Mods_Validate(void)
+{
+    M_Discover();
+    M_ValidateAll();
+}
+
+bool Inject2_Mods_IsPathLoadable(const char *const path)
+{
+    const size_t prefix_length = strlen(INJECT2_PATH_PREFIX);
+    const char *const id =
+        strncmp(path, INJECT2_PATH_PREFIX, prefix_length) == 0
+        ? path + prefix_length
+        : path;
+    const char *const at = strchr(id, '@');
+    const size_t length = at != nullptr ? (size_t)(at - id) : strlen(id);
+    for (int32_t i = 0; m_Mods != nullptr && i < m_Mods->count; i++) {
+        const M_MOD *const mod = Vector_Get(m_Mods, i);
+        if (strlen(mod->id) == length && strncmp(mod->id, id, length) == 0) {
+            return mod->error == nullptr;
+        }
+    }
+    return true;
 }
 
 void Inject2_Mods_Apply(const GF_LEVEL *const level)
 {
     M_Discover();
+    M_ValidateAll();
 
     // A savegame in the legacy format stores items by their number, so an
     // item that is not in the level file would shift the items that follow it.
@@ -474,18 +789,16 @@ uint64_t Inject2_Mods_GetChecksum(void)
         hash = Hash_FNV1a64_UpdateU64(hash, mod->mtime);
         for (int32_t j = 0; j < mod->manifest.count; j++) {
             const MOD_CALL *const call = &mod->manifest.calls[j];
-            const MOD_ARG *const when =
-                call->verb == MOD_VERB_WHEN || call->verb == MOD_VERB_UNLESS
-                ? Mod_Call_Get(call, "option")
-                : Mod_Call_Get(call, "when");
-            if (when == nullptr) {
-                continue;
+            char *const gate = Mod_Call_GetGate(call);
+            if (gate != nullptr) {
+                hash =
+                    Hash_FNV1a64_UpdateU32(hash, Inject2_Mods_IsGateOpen(gate));
+                Memory_Free(gate);
             }
-            const CONFIG_OPTION *const option = Config_FindOption(when->text);
-            hash = Hash_FNV1a64_UpdateU32(
-                hash,
-                option != nullptr && option->value.type == TVT_BOOL
-                    && option->value.as_bool);
+            for (int32_t k = 0; k < call->gate_count; k++) {
+                hash = Hash_FNV1a64_UpdateU32(
+                    hash, Inject2_Mods_IsGateOpen(call->gates[k]));
+            }
         }
     }
     return hash;
@@ -521,4 +834,31 @@ const INJECT2_OPTION_ROW *Inject2_Mods_GetOptionRows(int32_t *const count)
 {
     *count = m_OptionRows != nullptr ? m_OptionRows->count : 0;
     return m_OptionRows != nullptr ? Vector_GetData(m_OptionRows) : nullptr;
+}
+
+const INJECT2_MOD_STATUS *Inject2_Mods_GetStatuses(int32_t *const count)
+{
+    if (m_Statuses == nullptr) {
+        m_Statuses = Vector_Create(sizeof(INJECT2_MOD_STATUS));
+    }
+    for (int32_t i = 0; i < m_Statuses->count; i++) {
+        INJECT2_MOD_STATUS *const status = Vector_Get(m_Statuses, i);
+        Memory_FreePointer(&status->id);
+        Memory_FreePointer(&status->reason);
+    }
+    Vector_Clear(m_Statuses);
+    for (int32_t i = 0; m_Mods != nullptr && i < m_Mods->count; i++) {
+        const M_MOD *const mod = Vector_Get(m_Mods, i);
+        const bool is_level = mod->state == INJECT2_MOD_LOADED;
+        const char *reason = is_level ? mod->level_reason : mod->reason;
+        Vector_Add(
+            m_Statuses,
+            &(INJECT2_MOD_STATUS) {
+                .id = Memory_DupStr(mod->id),
+                .state = is_level ? mod->level_state : mod->state,
+                .reason = reason != nullptr ? Memory_DupStr(reason) : nullptr,
+            });
+    }
+    *count = m_Statuses->count;
+    return Vector_GetData(m_Statuses);
 }

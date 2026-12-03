@@ -1,0 +1,2 @@
+static3d(room=27, static_mesh=0, x=25088, y=-6144, z=28160, angle=0, intensity=6410)
+static3d(room=27, static_mesh=1, x=23040, y=-6144, z=28160, angle=0, intensity=6410)

@@ -1,0 +1,13 @@
+id("barkhang_textures")
+when(visuals.fix_texture_issues)
+requires("floor_data_fixes")
+
+game(tr2)
+
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+
+static("content.wad2", slot=21)
+static("content.wad2", slot=22)
+static("content.wad2", slot=23)
+include("mesh_edits.txt")
+include("room_edits.txt")

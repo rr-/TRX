@@ -1,3 +1,0 @@
-id("area51_sky")
-
-append("content.wad2", slot=355, as=skybox)

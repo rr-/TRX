@@ -1,0 +1,18 @@
+add_vertex(room=143, x=16384, y=-2048, z=1024, lighting=5967)
+add_face(room=143, source_room=143, source_face=427, vertices=[489, 459, 548, 487])
+reface(room=12, face_type=textured_quad, target_face=78, source_room=0, source_face_type=textured_quad, source_face=23)
+reface(room=28, face_type=textured_triangle, target_face=1, source_room=19, source_face_type=textured_triangle, source_face=1)
+reface(room=40, face_type=textured_quad, target_face=157, source_room=0, source_face_type=textured_quad, source_face=1)
+reface(room=71, face_type=textured_quad, target_face=5, source_room=56, source_face_type=textured_quad, source_face=12)
+reface(room=72, face_type=textured_triangle, target_face=8, source_room=2, source_face_type=textured_triangle, source_face=0)
+reface(room=72, face_type=textured_quad, target_face=192, source_room=56, source_face_type=textured_quad, source_face=12)
+rotate_face(room=12, face_type=textured_triangle, faces=[11, 13, 14, 18, 21, 23, 24, 26, 27], rotations=2)
+rotate_face(room=15, face_type=textured_triangle, faces=[3, 4], rotations=2)
+rotate_face(room=28, face_type=textured_triangle, face=1, rotations=1)
+rotate_face(room=71, face_type=textured_quad, face=5, rotations=2)
+rotate_face(room=72, face_type=textured_quad, faces=[114, 142, 169], rotations=2)
+rotate_face(room=72, face_type=textured_quad, face=192, rotations=1)
+rotate_face(room=72, face_type=textured_quad, face=212, rotations=2)
+reface(room=130, face_type=textured_quad, target_faces=[
+    1, 4, 6, 9, 12
+], source_room=131, source_face_type=textured_quad, source_face=8)

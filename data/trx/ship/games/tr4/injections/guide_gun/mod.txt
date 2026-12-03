@@ -1,3 +1,0 @@
-id("guide_gun")
-
-append("content.wad2", slot=37, as=guide)

@@ -1,0 +1,122 @@
+id("ps1_blend")
+title("PS1 blending")
+
+game(tr1)
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+include("tr1/atlantis.txt")
+
+level("level7a.phd", hash=0x8a04723b84d73499)
+include("tr1/cistern.txt")
+
+level("level5.phd", hash=0x3a3751315a95c8c2)
+include("tr1/colosseum.txt")
+
+level("cut1.phd")
+disabled("the structure hash of cut1.phd is not known")
+include("tr1/cut1.txt")
+
+level("cut3.phd", hash=0x435759a68fafde3a)
+include("tr1/cut3.txt")
+
+level("cut4.phd", hash=0xcdea45d25a8213f3)
+include("tr1/cut4.txt")
+
+level("level4.phd", hash=0x4009ff97e83332be)
+include("tr1/folly.txt")
+
+level("gym.phd", hash=0xc2c4b3d5096bdef2)
+include("tr1/gym.txt")
+
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+include("tr1/khamoon.txt")
+
+level("level6.phd", hash=0x26af14d7590100d4)
+include("tr1/midas.txt")
+
+level("level10a.phd", hash=0x45553fd8e0e004bf)
+include("tr1/mines.txt")
+
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+include("tr1/obelisk.txt")
+
+level("level10c.phd", hash=0xefd889d4087838e8)
+include("tr1/pyramid.txt")
+
+level("level3b.phd", hash=0xbb9f2772f57e6210)
+include("tr1/qualopec.txt")
+
+level("level8c.phd", hash=0xd1696ceef7c602e2)
+include("tr1/sanctuary.txt")
+
+level("level7b.phd", hash=0x08af84771f50ca9a)
+include("tr1/tihocan.txt")
+
+level("level3a.phd", hash=0xc69ca16f15263736)
+include("tr1/valley.txt")
+
+level("level2.phd", hash=0xe335bfb80af7eeca)
+include("tr1/vilcabamba.txt")
+
+game(tr2)
+level("monastry.tr2", hash=0xa6a4708ab5ec2448)
+include("tr2/barkhang.txt")
+
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+include("tr2/bartoli.txt")
+
+level("catacomb.tr2", hash=0xe1fc193946323023)
+include("tr2/catacombs.txt")
+
+level("cut3.tr2", hash=0xc5e5cff952a6d539)
+include("tr2/cut3.txt")
+
+level("deck.tr2", hash=0x9554d971eb425294)
+include("tr2/deck.txt")
+
+level("platform.tr2", hash=0xa892d441e7ff8f2b)
+include("tr2/diving.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+include("tr2/fathoms.txt")
+
+level("floating.tr2", hash=0xc328348feb14fcad)
+include("tr2/floating.txt")
+
+level("assault.tr2", hash=0xc8b5f11b94ecf107)
+include("tr2/gym.txt")
+
+level("house.tr2", hash=0xd50cd63345a50af4)
+include("tr2/house.txt")
+
+level("xian.tr2", hash=0xb17fa3d0d3eb1e39)
+include("tr2/lair.txt")
+
+level("living.tr2", hash=0x173f9ece0a95412c)
+include("tr2/living.txt")
+
+level("opera.tr2", hash=0xd9980bf0d7bd203b)
+include("tr2/opera.txt")
+
+level("icecave.tr2", hash=0xe1c2773a3ab6cda3)
+include("tr2/palace.txt")
+
+level("rig.tr2", hash=0xc95c9398df45ac65)
+include("tr2/rig.txt")
+
+level("skidoo.tr2", hash=0x9352e351d39a3dd0)
+include("tr2/tibet.txt")
+
+level("title.tr2", hash=0x1c5ac048b564411b)
+include("tr2/title.txt")
+
+level("boat.tr2", hash=0x5ba0ee4382f1943f)
+include("tr2/venice.txt")
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+include("tr2/wall.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+include("tr2/wreck.txt")
+
+level("emprtomb.tr2", hash=0x36a9b4af3313cce3)
+include("tr2/xian.txt")

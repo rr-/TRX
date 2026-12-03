@@ -19,6 +19,7 @@ typedef struct {
     int32_t font_count[FONT_MOD_FONT_COUNT];
 } FONT_MOD;
 
-// Returns false if the file is missing or is not a mod this can read.
-bool FontMod_Load(const char *path, FONT_MOD *out);
+// Reads the part of the mod for the game, 1 to 4. Returns false if the file is
+// missing or is not a mod this can read.
+bool FontMod_Load(const char *path, int32_t game, FONT_MOD *out);
 void FontMod_Free(FONT_MOD *font);

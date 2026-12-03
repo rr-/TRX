@@ -45,6 +45,8 @@ typedef enum {
 
 typedef struct M_RECORD M_RECORD;
 
+// A field with an empty name is reserved: the encoder writes zero, and a mod
+// cannot set it.
 typedef struct {
     const char *name;
     INJECT2_TYPE type;

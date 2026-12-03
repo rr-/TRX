@@ -1,0 +1,5 @@
+id("guide_gun")
+
+game(tr4)
+
+append("content.wad2", slot=37, as=guide)

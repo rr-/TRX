@@ -867,8 +867,8 @@ static RESULT M_LoadSequence(
     return OK;
 }
 
-// Keeps the name for the injection loader to resolve, which looks in the mod
-// pack first and on disk after, so reading a gameflow builds no pack.
+// Keeps the name for the injection loader to look up in the mod pack, so
+// reading a gameflow builds no pack.
 static char *M_ResolveInjection(const char *const name)
 {
     return Inject2_Pack_DeferName(name);

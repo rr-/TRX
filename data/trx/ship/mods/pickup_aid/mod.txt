@@ -1,0 +1,13 @@
+id("pickup_aid")
+
+game(tr1)
+sprite_sequence("tr1/content.wad2", slot=185, as=pickup_aid)
+
+game(tr2)
+sprite_sequence("tr2/content.wad2", slot=268, as=pickup_aid)
+
+game(tr3)
+sprite_sequence("tr3/content.wad2", slot=428, as=pickup_aid)
+
+game(tr4)
+sprite_sequence("tr4/content.wad2", slot=535, as=pickup_aid)

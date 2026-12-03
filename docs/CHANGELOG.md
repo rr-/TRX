@@ -37,8 +37,8 @@
 - Added a `pulse_flip_group` game flow level property, which keeps the TR4 pulsing lights dark until a given flip group is flipped (TRX2022)
 - Added `win_item_nums` and `lose_item_nums` properties to the senet spinner, which name the items that winning or losing the game of senet starts (TRX2051)
 - Added a `flash_room_nums` property to the lightning conductor, which names the rooms where its strikes flash the screen (TRX2063)
-- Added mods for injections: a mod is a folder, or a `.zip` file of one, with a `mod.txt` that lists what the mod adds or fixes, and `.wad2` files from WadTool 2 for models, statics and sprites. The injections of the game are mods now. See the injections guide (TRX1609)
-- Added the `option` and `when` statements to the `mod.txt` of a mod, which add a setting of the mod to the settings menu and turn the whole mod on or off with a setting
+- Added mods for injections: a mod is a folder, or a `.zip` file of one, with a `mod.txt` that lists what the mod adds or fixes, and `.wad2` files from WadTool 2 for models, statics and sprites. The injections of all games are mods now, in one `mods` folder. See the injections guide (TRX1609)
+- Added the `option`, `when` and `game` statements to the `mod.txt` of a mod, which add a setting of the mod to the settings menu, turn the whole mod on or off with a setting, and let one mod hold content for several games
 - Changed the `reset_hub` game flow sequence event to also make the game forget the state of the levels Lara has left (TRX459)
 - Removed support for standalone `.bin` injection files: a level that lists one logs an error and the file does not apply. Injections that Tomb Editor puts inside a level file still load (TRX1609)
 - Fixed wrong sounds and effects in some animations (TRX2147)

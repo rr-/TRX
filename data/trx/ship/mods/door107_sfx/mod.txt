@@ -1,0 +1,8 @@
+id("door107_sfx")
+
+game(tr2)
+
+level("level2.tr2", hash=0x966fd9603c784b59)
+
+anim_command_edit(object=107, anim=1, commands=[sound_fx(frame=0, effect=64)])
+anim_command_edit(object=107, anim=3, commands=[sound_fx(frame=0, effect=64)])

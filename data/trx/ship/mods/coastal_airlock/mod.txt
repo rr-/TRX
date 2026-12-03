@@ -1,0 +1,14 @@
+id("coastal_airlock")
+
+game(tr3)
+
+level("shore.tr2", hash=0x09dd23a69eaebb99)
+
+anim_command_edit(object=13, anim=9, commands=[
+    sound_fx(frame=65, effect=24),
+    sound_fx(frame=108, effect=24),
+    sound_fx(frame=129, effect=24),
+    sound_fx(frame=62, effect=29),
+    sound_fx(frame=83, effect=269),
+    sound_fx(frame=119, effect=269),
+])

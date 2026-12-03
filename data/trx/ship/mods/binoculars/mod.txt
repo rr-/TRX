@@ -1,0 +1,16 @@
+id("binoculars")
+
+game(tr1)
+append("tr1/content.wad2", slot=294, as=binoculars_option)
+append("tr1/content.wad2", slot=295, as=binocular_gfx)
+include("tr1/mesh_edits.txt")
+
+game(tr2)
+append("tr2/content.wad2", slot=338, as=binoculars_option)
+append("tr2/content.wad2", slot=339, as=binocular_gfx)
+include("tr2/mesh_edits.txt")
+
+game(tr3)
+append("tr3/content.wad2", slot=431, as=binoculars_option)
+append("tr3/content.wad2", slot=432, as=binocular_gfx)
+include("tr3/mesh_edits.txt")

@@ -1,0 +1,6 @@
+id("fish_sprites")
+
+game(tr3)
+
+sprite_sequence("content.wad2", slot=340, as=piranha_gfx)
+sprite_sequence("content.wad2", slot=341, as=tropical_fish_gfx)

@@ -1,3 +1,0 @@
-id("lara_animations")
-
-append("content.wad2", slot=0, as=lara)

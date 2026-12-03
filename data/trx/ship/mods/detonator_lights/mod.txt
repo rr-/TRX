@@ -1,0 +1,7 @@
+id("detonator_lights")
+
+game(tr2)
+
+level("venice.tr2", hash=0xb8766f7bb71280b6)
+
+anim_command_edit(object=227, anim=0, commands=[effect(frame=76, effect=23), effect(frame=100, effect=24)])

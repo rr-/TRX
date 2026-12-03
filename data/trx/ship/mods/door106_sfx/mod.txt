@@ -1,0 +1,8 @@
+id("door106_sfx")
+
+game(tr2)
+
+level("wall.tr2", hash=0x9b40b24b9975343c)
+
+anim_command_edit(object=106, anim=1, commands=[sound_fx(frame=0, effect=64)])
+anim_command_edit(object=106, anim=3, commands=[sound_fx(frame=0, effect=64)])

@@ -1,0 +1,9 @@
+id("qualopec_door_sfx")
+
+game(tr1)
+
+level("level3b.phd", hash=0xbb9f2772f57e6210)
+
+anim_command_edit(object=57, anim=3, commands=[sound_fx(frame=1, effect=82)])
+anim_command_edit(object=58, anim=3, commands=[sound_fx(frame=1, effect=82)])
+anim_command_edit(object=59, anim=3, commands=[sound_fx(frame=1, effect=82)])

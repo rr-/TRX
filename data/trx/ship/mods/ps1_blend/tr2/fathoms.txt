@@ -1,0 +1,46 @@
+mesh_edit(object=153, mesh=0, face_effects=[face_effect(face_type=textured_quad, face=23, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=24, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=25, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=26, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=27, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=28, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=29, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=30, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=44, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=45, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=46, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=47, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=48, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=49, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=50, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=51, effects=32768, reflective=0), face_effect(face_type=textured_triangle, face=0, effects=32768, reflective=0), face_effect(face_type=textured_triangle, face=1, effects=32768, reflective=0), face_effect(face_type=textured_triangle, face=2, effects=32768, reflective=0), face_effect(face_type=textured_triangle, face=3, effects=32768, reflective=0)])
+mesh_edit(object=235, mesh=0, face_effects=[face_effect(face_type=textured_quad, face=0, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=1, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=2, effects=32768, reflective=0)])
+mesh_edit(object=240, mesh=0, face_effects=[face_effect(face_type=textured_quad, face=0, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=1, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=2, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=3, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=4, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=5, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=6, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=7, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=8, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=9, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=10, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=11, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=12, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=13, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=14, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=15, effects=32768, reflective=0)])
+mesh_edit(object=241, mesh=0, face_effects=[face_effect(face_type=textured_quad, face=0, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=1, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=2, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=3, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=4, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=5, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=6, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=7, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=8, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=9, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=10, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=11, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=12, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=13, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=14, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=15, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=16, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=17, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=18, effects=32768, reflective=0), face_effect(face_type=textured_quad, face=19, effects=32768, reflective=0)])
+
+set_ps1_semi_transparent(room=9, face_type=textured_quad, faces=[
+    5, 13, 18, 23, 30, 35, 38, 41, 47, 52, 55, 58, 64, 68, 71, 74, 80, 84, 87, 90
+], semi_transparent=1)
+set_ps1_semi_transparent(room=10, face_type=textured_quad, faces=[
+    0, 4, 7, 11, 14, 18, 21, 24, 28, 32, 35, 38, 43, 48, 51, 54, 59, 64, 67, 70
+], semi_transparent=1)
+set_ps1_semi_transparent(room=13, face_type=textured_quad, faces=[
+    1, 7, 11, 15, 19, 28, 33, 39, 43, 45, 47, 49, 51, 54, 56, 60, 70, 73, 87, 91, 96, 101, 104, 106,
+    119, 124
+], semi_transparent=1)
+set_ps1_semi_transparent(room=17, face_type=textured_quad, faces=[
+    0, 6, 10, 14, 18, 28, 33, 39, 43, 45, 47, 49, 51, 55, 58, 61, 69, 72, 82, 85, 88, 92, 95, 97,
+    109, 113
+], semi_transparent=1)
+set_ps1_semi_transparent(room=18, face_type=textured_quad, faces=[12, 16, 24, 28], semi_transparent=1)
+set_ps1_semi_transparent(room=19, face_type=textured_quad, faces=[8, 16, 30, 35], semi_transparent=1)
+set_ps1_semi_transparent(room=21, face_type=textured_quad, faces=[
+    23, 33, 41, 58, 61, 63, 74, 78, 88, 91, 96, 102, 115, 119, 124, 129, 132, 140, 145, 147, 152,
+    159, 164, 168
+], semi_transparent=1)
+set_ps1_semi_transparent(room=23, face_type=textured_quad, faces=[
+    16, 20, 22, 26, 30, 58, 60, 62, 64, 66
+], semi_transparent=1)
+set_ps1_semi_transparent(room=28, face_type=textured_quad, faces=[0, 4, 26, 29, 52, 55], semi_transparent=1)
+set_ps1_semi_transparent(room=29, face_type=textured_quad, faces=[11, 15, 28, 31, 42, 45], semi_transparent=1)
+set_ps1_semi_transparent(room=32, face_type=textured_quad, face=1, semi_transparent=1)
+set_ps1_semi_transparent(room=34, face_type=textured_quad, face=22, semi_transparent=1)
+set_ps1_semi_transparent(room=49, face_type=textured_quad, face=34, semi_transparent=1)
+set_ps1_semi_transparent(room=61, face_type=textured_quad, face=9, semi_transparent=1)
+set_ps1_semi_transparent(room=62, face_type=textured_quad, faces=[
+    1, 6, 11, 16, 19, 22, 26, 30, 35, 38, 41, 45, 49, 52, 55, 58, 60, 64, 68, 70, 73, 78, 82, 87
+], semi_transparent=1)
+set_ps1_semi_transparent(room=63, face_type=textured_quad, face=1, semi_transparent=1)
+set_ps1_semi_transparent(room=65, face_type=textured_quad, face=44, semi_transparent=1)
+set_ps1_semi_transparent(room=66, face_type=textured_quad, face=17, semi_transparent=1)
+set_ps1_semi_transparent(room=78, face_type=textured_quad, faces=[
+    0, 4, 7, 10, 14, 18, 21, 24, 28, 31, 33, 35, 38, 42, 45, 48
+], semi_transparent=1)
+set_ps1_semi_transparent(room=79, face_type=textured_quad, faces=[
+    0, 5, 8, 11, 16, 19, 20, 21, 24, 27, 28, 29, 32, 35, 36, 37
+], semi_transparent=1)

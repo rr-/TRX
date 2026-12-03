@@ -346,9 +346,8 @@ RESULT Level_Section_ReadRooms(LEVEL_CONTEXT *const ctx, TRX_FILE *const file)
         room->size.x = File_ReadS16(file);
 
         const int32_t sector_count = room->size.x * room->size.z;
-        room->sectors = GameBuf_Alloc(
-            sizeof(SECTOR) * (sector_count + inj_data.num_sectors),
-            GBUF_ROOM_SECTORS);
+        room->sectors =
+            GameBuf_Alloc(sizeof(SECTOR) * sector_count, GBUF_ROOM_SECTORS);
         for (int32_t j = 0; j < sector_count; j++) {
             SECTOR *const sector = &room->sectors[j];
             sector->idx = File_ReadU16(file);

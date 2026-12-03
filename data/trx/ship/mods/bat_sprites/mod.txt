@@ -1,0 +1,5 @@
+id("bat_sprites")
+
+game(tr3)
+
+sprite_sequence("content.wad2", slot=342, as=bat_gfx)

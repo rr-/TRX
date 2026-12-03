@@ -1,0 +1,3 @@
+set_double_sided(room=60, face_type=textured_quad, face=12, double_sided=1)
+rotate_face(room=3, face_type=textured_quad, face=50, rotations=3)
+rotate_face(room=59, face_type=textured_quad, faces=[48, 54], rotations=2)

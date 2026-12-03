@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DATA_TE = ROOT / "data" / "te"
 TE_GAMES: tuple[str, ...] = ("tr1", "tr2", "tr3")
+TR_FOLDERS: tuple[str, ...] = ("tr1", "tr2", "tr3", "tr4")
 
 GAME_LINKS: dict[tuple[str, str], tuple[str, ...]] = {
     ("tr1", "tr1-custom"): (
@@ -43,7 +44,7 @@ GAME_LINKS: dict[tuple[str, str], tuple[str, ...]] = {
     ),
 }
 
-INJECTION_LINKS: dict[tuple[str, str], tuple[str, ...]] = {
+MOD_LINKS: dict[tuple[str, str], tuple[str, ...]] = {
     ("tr1", "tr1-custom"): (
         "crystal",
         "font",
@@ -166,18 +167,33 @@ def create_game_links() -> None:
     for (game, custom), names in GAME_LINKS.items():
         base_dir = ROOT / "data" / "te" / game / "Engine" / "games" / custom
         target_prefix = Path("../../../../../trx/ship/games") / game
-        (base_dir / "injections").mkdir(parents=True, exist_ok=True)
+        (base_dir / "mods").mkdir(parents=True, exist_ok=True)
         for name in names:
             create_symlink(base_dir / name, str(target_prefix / name))
 
 
-def create_injection_links() -> None:
-    for (game, custom), names in INJECTION_LINKS.items():
-        base_dir = ROOT / "data" / "te" / game / "Engine" / "games" / custom / "injections"
-        target_prefix = Path("../../../../../../trx/ship/games") / game / "injections"
+def create_mod_links() -> None:
+    # A mod for several games keeps the part of each game in a folder named
+    # after it, and the bundle of one game needs only its own.
+    mods_dir = ROOT / "data" / "trx" / "ship" / "mods"
+    for (game, custom), names in MOD_LINKS.items():
+        base_dir = ROOT / "data" / "te" / game / "Engine" / "games" / custom / "mods"
         base_dir.mkdir(parents=True, exist_ok=True)
         for name in names:
-            create_symlink(base_dir / name, str(target_prefix / name))
+            source_dir = mods_dir / name
+            entries = [
+                path
+                for path in sorted(source_dir.iterdir())
+                if path.name not in TR_FOLDERS or path.name == game
+            ]
+            if len(entries) == len(list(source_dir.iterdir())):
+                target_rel = source_dir.relative_to(base_dir, walk_up=True)
+                create_symlink(base_dir / name, str(target_rel))
+                continue
+            for path in entries:
+                target_path = base_dir / name / path.name
+                target_rel = path.relative_to(target_path.parent, walk_up=True)
+                create_symlink(target_path, str(target_rel))
 
 
 def main() -> None:
@@ -186,7 +202,7 @@ def main() -> None:
     create_engine_script_links()
     create_game_script_links()
     create_game_links()
-    create_injection_links()
+    create_mod_links()
 
 
 if __name__ == "__main__":

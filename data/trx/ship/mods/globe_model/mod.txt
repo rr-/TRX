@@ -1,0 +1,5 @@
+id("globe_model")
+
+game(tr3)
+
+append("content.wad2", slot=184, as=globe_option)

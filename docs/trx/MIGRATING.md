@@ -50,9 +50,11 @@ order: 3
    TRX does not read a `.bin` injection file that sits beside a gameflow any
    more. A level that lists one logs an error that names the file, and the
    file does not apply. Make a mod folder with a `mod.txt` for the content of
-   the file, and list the id of the mod in `injections`. Injections that
-   Tomb Editor embeds in a compiled level file still load. See
-   [Injections and mods](INJECTIONS.md).
+   the file, put it in the `mods` folder of the game, and list the id of the
+   mod in `injections`. Injections that
+   Tomb Editor embeds in a compiled level file still load. TRX does not
+   look for mods in `injections` folders, and `trx.path.resolve` does not
+   take `injection_file`. See [Injections and mods](INJECTIONS.md).
 
 ### Version 1.11 to 1.12
 

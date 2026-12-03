@@ -1,0 +1,10 @@
+id("panther_sfx")
+
+game(tr1)
+
+level("cat.phd", hash=0xef4a4981d796a64f)
+level("egypt.phd", hash=0xff9199938b1a9edc)
+level("level8a.phd", hash=0x7a589c3e0e9b67fc)
+level("level8b.phd", hash=0xc0954a479c2fd0f5)
+
+anim_command_edit(object=14, anim=5, commands=[deactivate(), sound_fx(frame=1, effect=88)])

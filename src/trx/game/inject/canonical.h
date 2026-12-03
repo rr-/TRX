@@ -13,6 +13,16 @@
 int32_t InjectCanonical_TranscodeObjectTextures(
     TRX_FILE *src, int32_t data_count, int32_t game_version, char **out_data);
 
+typedef enum {
+    INJECT_FRAME_LAYOUT_TR1,
+    INJECT_FRAME_LAYOUT_TR2,
+} INJECT_FRAME_LAYOUT;
+
+// Returns the native anim frame layout of a game. TR1 keeps a rotation count
+// in each frame and stores the two words of a rotation the other way round;
+// the later games share one layout.
+INJECT_FRAME_LAYOUT InjectCanonical_GetFrameLayout(int32_t game_version);
+
 // Parses canonical frames, packs them in the game's native form, and
 // reports each frame's byte offset in the native blob and its rotation
 // count through the two vectors (int32_t entries, one per frame ordinal).

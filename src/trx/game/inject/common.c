@@ -56,6 +56,8 @@ static int32_t m_MaxStaticObject3DId = -1;
 static int32_t m_MaxStaticObject2DId = -1;
 static VECTOR *m_RoomMeta = nullptr;
 static LEVEL_CONTEXT_INFO m_CachedInfo = {};
+static VECTOR *m_Claims = nullptr; // INJECT_CLAIM
+static int32_t m_ClaimOwner = -1;
 static uint16_t *m_PaletteMap = nullptr;
 
 static size_t m_PaletteMapSize = 0;
@@ -297,7 +299,7 @@ static void M_InitialiseBlock(
                 meta.num_static_3ds = File_ReadS16(file);
             }
             if (version >= INJ_VERSION_11) {
-                meta.num_sectors = File_ReadS16(file);
+                File_Skip(file, sizeof(int16_t));
             }
             Vector_Add(m_RoomMeta, &meta);
         }
@@ -464,7 +466,9 @@ static bool M_LoadFromPack(
     injection->version = INJ_CURRENT_VERSION;
     injection->type = entry->file_type;
     injection->trxi = true;
+    injection->from_pack = true;
     injection->relevant = M_IsRelevant(&m_Context, entry->file_type)
+        && Inject2_Mods_IsPathLoadable(file_name)
         && (entry->when == nullptr || Inject2_Mods_IsGateOpen(entry->when));
     if (injection->relevant) {
         injection->fp = File_OpenBuffer((const char *)entry->data, entry->size);
@@ -688,6 +692,172 @@ static char **M_GetInjectionPaths(
     return paths;
 }
 
+// Returns the owner name of an injection: the id of its mod, or its path.
+static char *M_GetOwnerName(const char *const path)
+{
+    const size_t prefix = strlen(INJECT2_PATH_PREFIX);
+    if (path == nullptr) {
+        return Memory_DupStr("?");
+    }
+    if (strncmp(path, INJECT2_PATH_PREFIX, prefix) != 0) {
+        return Memory_DupStr(path);
+    }
+    const char *const name = path + prefix;
+    return String_Format("%.*s", (int32_t)M_GetModIdLength(name), name);
+}
+
+// Fills ordered[a * count + b] with whether owner a requires owner b, directly
+// or through other owners.
+static void M_GetOwnerOrder(
+    char *const *const names, const int32_t count, bool *const ordered)
+{
+    for (int32_t a = 0; a < count; a++) {
+        const char *const requires = Inject2_Pack_GetRequires(names[a]);
+        if (requires == nullptr) {
+            continue;
+        }
+        char *const lines = Memory_DupStr(requires);
+        for (char *id = strtok(lines, "\n"); id != nullptr;
+             id = strtok(nullptr, "\n")) {
+            for (int32_t b = 0; b < count; b++) {
+                if (strcmp(names[b], id) == 0) {
+                    ordered[a * count + b] = true;
+                }
+            }
+        }
+        Memory_Free(lines);
+    }
+    for (int32_t k = 0; k < count; k++) {
+        for (int32_t a = 0; a < count; a++) {
+            for (int32_t b = 0; b < count; b++) {
+                ordered[a * count + b] |=
+                    ordered[a * count + k] && ordered[k * count + b];
+            }
+        }
+    }
+}
+
+static const char *M_GetRoomPartName(const INJECT_ROOM_PART part)
+{
+    switch (part) {
+    case INJECT_ROOM_PART_VERTICES:
+        return "vertex";
+    case INJECT_ROOM_PART_QUADS:
+        return "quad";
+    case INJECT_ROOM_PART_TRIANGLES:
+        return "triangle";
+    case INJECT_ROOM_PART_SPRITES:
+        return "sprite";
+    case INJECT_ROOM_PART_STATICS:
+        return "static";
+    }
+    return "?";
+}
+
+static const char *M_GetSlotKindName(const INJECT_SLOT_KIND kind)
+{
+    switch (kind) {
+    case INJECT_SLOT_OBJECT:
+        return "object";
+    case INJECT_SLOT_STATIC_3D:
+        return "static 3D";
+    case INJECT_SLOT_STATIC_2D:
+        return "static 2D";
+    }
+    return "?";
+}
+
+static void M_LogOverlap(
+    const INJECT_OVERLAP *const overlap, char *const *const names)
+{
+    const INJECT_CLAIM *const a = &overlap->first;
+    const INJECT_CLAIM *const b = &overlap->second;
+    const char *const name_a = names[a->owner];
+    const char *const name_b = names[b->owner];
+    switch (a->type) {
+    case INJECT_CLAIM_ROOM_INDEX:
+    case INJECT_CLAIM_ROOM_GROWTH:
+        LOG_WARNING(
+            "Mod %s uses new %s %d of room %d, and mod %s also adds to that "
+            "room; neither mod requires the other",
+            name_a, M_GetRoomPartName(a->key[1]), a->key[2], a->key[0], name_b);
+        break;
+    case INJECT_CLAIM_ANIM_COMMANDS:
+        LOG_WARNING(
+            "Mods %s and %s both replace the commands of anim %d of object "
+            "%d; neither mod requires the other",
+            name_a, name_b, a->key[1], a->key[0]);
+        break;
+    case INJECT_CLAIM_ITEM:
+        LOG_WARNING(
+            "Mods %s and %s both edit item %d; neither mod requires the other",
+            name_a, name_b, a->key[0]);
+        break;
+    case INJECT_CLAIM_SLOT:
+        LOG_WARNING(
+            "Mods %s and %s both replace %s slot %d; neither mod requires the "
+            "other",
+            name_a, name_b, M_GetSlotKindName(a->key[0]), a->key[1]);
+        break;
+    case INJECT_CLAIM_TEXTURE:
+        LOG_WARNING(
+            "Mods %s and %s both edit texture page %d at %d,%d; neither mod "
+            "requires the other",
+            name_a, name_b, a->key[0], MAX(a->key[1], b->key[1]),
+            MAX(a->key[2], b->key[2]));
+        break;
+    }
+}
+
+// Logs a warning for each overlap of two mods that the claims of the applied
+// injections show.
+static void M_CheckOverlaps(char *const *const names, const int32_t count)
+{
+    if (m_Claims->count == 0) {
+        return;
+    }
+    bool *const ordered = Memory_Alloc(sizeof(bool) * count * count);
+    M_GetOwnerOrder(names, count, ordered);
+
+    INJECT_OVERLAP overlaps[32];
+    const int32_t max_out = ARRAY_SIZE(overlaps);
+    const int32_t found = Inject_FindOverlaps(
+        Vector_GetData(m_Claims), m_Claims->count, ordered, count, overlaps,
+        max_out);
+    for (int32_t i = 0; i < MIN(found, max_out); i++) {
+        M_LogOverlap(&overlaps[i], names);
+    }
+    if (found > max_out) {
+        LOG_WARNING("%d more overlaps of mods are not listed", found - max_out);
+    }
+    Memory_Free(ordered);
+}
+
+// Gives each injection the index of its owner, so that the injections of one
+// mod share it, and returns the names of the owners.
+static char **M_GetOwners(int32_t *const owners, int32_t *const out_count)
+{
+    char **const names = Memory_Alloc(sizeof(char *) * m_NumInjections);
+    int32_t count = 0;
+    for (int32_t i = 0; i < m_NumInjections; i++) {
+        char *const name = M_GetOwnerName(m_Injections[i].path);
+        owners[i] = -1;
+        for (int32_t j = 0; j < count && owners[i] < 0; j++) {
+            if (strcmp(names[j], name) == 0) {
+                owners[i] = j;
+            }
+        }
+        if (owners[i] < 0) {
+            owners[i] = count;
+            names[count++] = name;
+        } else {
+            Memory_Free(name);
+        }
+    }
+    *out_count = count;
+    return names;
+}
+
 static void M_Shutdown(void)
 {
     Inject_Cleanup();
@@ -796,6 +966,7 @@ void Inject_InitLevel(const GF_LEVEL *const level, const INJECTION_MODE mode)
     m_Context.mode = mode;
     Inject_CollectDeclarations();
     Inject2_Pack_Init();
+    Inject2_Mods_Validate();
     VECTOR *level_mods = Inject2_Pack_FindLevelMods(level->path);
     m_NumInjections = level->injections.count + Inject_GetDeclaredCount()
         + (level_mods != nullptr ? level_mods->count : 0);
@@ -868,11 +1039,16 @@ void Inject_AllInjections(void)
 
     BENCHMARK benchmark = Benchmark_Start();
 
+    int32_t *const owners = Memory_Alloc(sizeof(int32_t) * m_NumInjections);
+    int32_t owner_count = 0;
+    char **const owner_names = M_GetOwners(owners, &owner_count);
+    m_Claims = Vector_Create(sizeof(INJECT_CLAIM));
     for (int32_t i = 0; i < m_NumInjections; i++) {
         INJECTION *const injection = &m_Injections[i];
         if (!injection->relevant) {
             continue;
         }
+        m_ClaimOwner = owners[i];
 
         // Allow checks to be done on an injection's applicability after the
         // main level data has loaded.
@@ -908,6 +1084,18 @@ void Inject_AllInjections(void)
 
         ASSERT(File_BytesLeft(injection->fp) == 0);
     }
+    m_ClaimOwner = -1;
+
+    if (m_Context.mode != INJECTION_MODE_STATS) {
+        M_CheckOverlaps(owner_names, owner_count);
+    }
+    Vector_Free(m_Claims);
+    m_Claims = nullptr;
+    for (int32_t i = 0; i < owner_count; i++) {
+        Memory_Free(owner_names[i]);
+    }
+    Memory_Free(owner_names);
+    Memory_Free(owners);
 
     if (m_Context.mode != INJECTION_MODE_STATS) {
         Benchmark_End(&benchmark, nullptr);
@@ -970,7 +1158,6 @@ INJECTION_ROOM_META Inject_GetRoomMeta(const int32_t room_index)
         summed_meta.num_triangles += meta->num_triangles;
         summed_meta.num_static_2ds += meta->num_static_2ds;
         summed_meta.num_static_3ds += meta->num_static_3ds;
-        summed_meta.num_sectors += meta->num_sectors;
     }
 
     return summed_meta;
@@ -989,6 +1176,15 @@ int32_t Inject_GetMaxStaticObject3DId(void)
 int32_t Inject_GetMaxStaticObject2DId(void)
 {
     return m_MaxStaticObject2DId;
+}
+
+void Inject_Claim(INJECT_CLAIM claim)
+{
+    if (m_Claims == nullptr || m_ClaimOwner < 0) {
+        return;
+    }
+    claim.owner = m_ClaimOwner;
+    Vector_Add(m_Claims, &claim);
 }
 
 LEVEL_CONTEXT_INFO Inject_GetCachedInfo(void)

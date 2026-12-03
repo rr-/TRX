@@ -172,653 +172,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── peru.webp
 │   │   │   ├── title.webp
 │   │   │   └── title_og_alt.webp
-│   │   ├── injections
-│   │   │   ├── atlantis_door_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── atlantis_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   └── overwrite_0001.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── binoculars
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── bubbles
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cameras
-│   │   │   │   ├── cat.txt
-│   │   │   │   ├── egypt.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── cat_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   ├── overwrite_0001.png
-│   │   │   │   │   ├── overwrite_0002.png
-│   │   │   │   │   ├── overwrite_0003.png
-│   │   │   │   │   └── overwrite_0004.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edits.txt
-│   │   │   │   └── texture_edits.txt
-│   │   │   ├── cistern_plants
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cistern_skybox
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── colosseum_skybox
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── floor_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── controls_models
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crystal
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crystals
-│   │   │   │   ├── cat.txt
-│   │   │   │   ├── egypt.txt
-│   │   │   │   ├── hive.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── stronghold.txt
-│   │   │   ├── cut1_setup
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   ├── 0014.wav
-│   │   │   │   │   ├── 0015.wav
-│   │   │   │   │   ├── 0016.wav
-│   │   │   │   │   ├── 0017.wav
-│   │   │   │   │   ├── 0018.wav
-│   │   │   │   │   ├── 0019.wav
-│   │   │   │   │   ├── 0020.wav
-│   │   │   │   │   ├── 0021.wav
-│   │   │   │   │   ├── 0022.wav
-│   │   │   │   │   ├── 0023.wav
-│   │   │   │   │   ├── 0024.wav
-│   │   │   │   │   ├── 0025.wav
-│   │   │   │   │   ├── 0026.wav
-│   │   │   │   │   ├── 0027.wav
-│   │   │   │   │   ├── 0028.wav
-│   │   │   │   │   ├── 0029.wav
-│   │   │   │   │   ├── 0030.wav
-│   │   │   │   │   ├── 0031.wav
-│   │   │   │   │   ├── 0032.wav
-│   │   │   │   │   ├── 0033.wav
-│   │   │   │   │   ├── 0034.wav
-│   │   │   │   │   ├── 0035.wav
-│   │   │   │   │   ├── 0036.wav
-│   │   │   │   │   ├── 0037.wav
-│   │   │   │   │   ├── 0038.wav
-│   │   │   │   │   ├── 0039.wav
-│   │   │   │   │   └── 0040.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut2_setup
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   ├── 0014.wav
-│   │   │   │   │   ├── 0015.wav
-│   │   │   │   │   ├── 0016.wav
-│   │   │   │   │   ├── 0017.wav
-│   │   │   │   │   ├── 0018.wav
-│   │   │   │   │   ├── 0019.wav
-│   │   │   │   │   ├── 0020.wav
-│   │   │   │   │   ├── 0021.wav
-│   │   │   │   │   ├── 0022.wav
-│   │   │   │   │   ├── 0023.wav
-│   │   │   │   │   ├── 0024.wav
-│   │   │   │   │   ├── 0025.wav
-│   │   │   │   │   ├── 0026.wav
-│   │   │   │   │   ├── 0027.wav
-│   │   │   │   │   ├── 0028.wav
-│   │   │   │   │   ├── 0029.wav
-│   │   │   │   │   ├── 0030.wav
-│   │   │   │   │   ├── 0031.wav
-│   │   │   │   │   ├── 0032.wav
-│   │   │   │   │   ├── 0033.wav
-│   │   │   │   │   ├── 0034.wav
-│   │   │   │   │   ├── 0035.wav
-│   │   │   │   │   ├── 0036.wav
-│   │   │   │   │   ├── 0037.wav
-│   │   │   │   │   ├── 0038.wav
-│   │   │   │   │   ├── 0039.wav
-│   │   │   │   │   └── 0040.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut3_setup
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   ├── 0014.wav
-│   │   │   │   │   ├── 0015.wav
-│   │   │   │   │   ├── 0016.wav
-│   │   │   │   │   ├── 0017.wav
-│   │   │   │   │   ├── 0018.wav
-│   │   │   │   │   ├── 0019.wav
-│   │   │   │   │   ├── 0020.wav
-│   │   │   │   │   ├── 0021.wav
-│   │   │   │   │   ├── 0022.wav
-│   │   │   │   │   ├── 0023.wav
-│   │   │   │   │   ├── 0024.wav
-│   │   │   │   │   ├── 0025.wav
-│   │   │   │   │   ├── 0026.wav
-│   │   │   │   │   ├── 0027.wav
-│   │   │   │   │   ├── 0028.wav
-│   │   │   │   │   ├── 0029.wav
-│   │   │   │   │   ├── 0030.wav
-│   │   │   │   │   ├── 0031.wav
-│   │   │   │   │   ├── 0032.wav
-│   │   │   │   │   ├── 0033.wav
-│   │   │   │   │   ├── 0034.wav
-│   │   │   │   │   ├── 0035.wav
-│   │   │   │   │   ├── 0036.wav
-│   │   │   │   │   ├── 0037.wav
-│   │   │   │   │   ├── 0038.wav
-│   │   │   │   │   ├── 0039.wav
-│   │   │   │   │   └── 0040.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut3_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── cut4_setup
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   ├── 0014.wav
-│   │   │   │   │   ├── 0015.wav
-│   │   │   │   │   ├── 0016.wav
-│   │   │   │   │   ├── 0017.wav
-│   │   │   │   │   ├── 0018.wav
-│   │   │   │   │   ├── 0019.wav
-│   │   │   │   │   ├── 0020.wav
-│   │   │   │   │   ├── 0021.wav
-│   │   │   │   │   ├── 0022.wav
-│   │   │   │   │   ├── 0023.wav
-│   │   │   │   │   ├── 0024.wav
-│   │   │   │   │   ├── 0025.wav
-│   │   │   │   │   ├── 0026.wav
-│   │   │   │   │   ├── 0027.wav
-│   │   │   │   │   ├── 0028.wav
-│   │   │   │   │   ├── 0029.wav
-│   │   │   │   │   ├── 0030.wav
-│   │   │   │   │   ├── 0031.wav
-│   │   │   │   │   ├── 0032.wav
-│   │   │   │   │   ├── 0033.wav
-│   │   │   │   │   ├── 0034.wav
-│   │   │   │   │   ├── 0035.wav
-│   │   │   │   │   ├── 0036.wav
-│   │   │   │   │   ├── 0037.wav
-│   │   │   │   │   ├── 0038.wav
-│   │   │   │   │   ├── 0039.wav
-│   │   │   │   │   └── 0040.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut4_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── floor_edits.txt
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── door58_frames
-│   │   │   │   └── mod.txt
-│   │   │   ├── door59_frames
-│   │   │   │   └── mod.txt
-│   │   │   ├── door59_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── door60_frames
-│   │   │   │   └── mod.txt
-│   │   │   ├── door61_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── egypt_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   ├── overwrite_0001.png
-│   │   │   │   │   ├── overwrite_0002.png
-│   │   │   │   │   └── overwrite_0003.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edits.txt
-│   │   │   │   └── texture_edits.txt
-│   │   │   ├── explosion
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── floor_data_fixes
-│   │   │   │   ├── atlantis.txt
-│   │   │   │   ├── cat.txt
-│   │   │   │   ├── caves.txt
-│   │   │   │   ├── cistern.txt
-│   │   │   │   ├── colosseum.txt
-│   │   │   │   ├── egypt.txt
-│   │   │   │   ├── folly.txt
-│   │   │   │   ├── hive.txt
-│   │   │   │   ├── khamoon.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── obelisk.txt
-│   │   │   │   ├── pyramid.txt
-│   │   │   │   ├── qualopec.txt
-│   │   │   │   ├── sanctuary.txt
-│   │   │   │   ├── stronghold.txt
-│   │   │   │   ├── tihocan.txt
-│   │   │   │   └── valley.txt
-│   │   │   ├── folly_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── font
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── gun_glow
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── inv_background
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── item_rotation_fixes
-│   │   │   │   ├── atlantis.txt
-│   │   │   │   ├── cat.txt
-│   │   │   │   ├── caves.txt
-│   │   │   │   ├── cistern.txt
-│   │   │   │   ├── colosseum.txt
-│   │   │   │   ├── egypt.txt
-│   │   │   │   ├── folly.txt
-│   │   │   │   ├── hive.txt
-│   │   │   │   ├── khamoon.txt
-│   │   │   │   ├── midas.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── obelisk.txt
-│   │   │   │   ├── pyramid.txt
-│   │   │   │   ├── qualopec.txt
-│   │   │   │   ├── sanctuary.txt
-│   │   │   │   ├── stronghold.txt
-│   │   │   │   ├── tihocan.txt
-│   │   │   │   ├── valley.txt
-│   │   │   │   └── vilcabamba.txt
-│   │   │   ├── item_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── khamoon_mummy
-│   │   │   │   └── mod.txt
-│   │   │   ├── khamoon_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   ├── overwrite_0001.png
-│   │   │   │   │   ├── overwrite_0002.png
-│   │   │   │   │   └── overwrite_0003.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edits.txt
-│   │   │   │   └── texture_edits.txt
-│   │   │   ├── lara_animations
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   └── 0007.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_extra
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_feet_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   ├── 0014.wav
-│   │   │   │   │   ├── 0015.wav
-│   │   │   │   │   └── 0016.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_gym_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   ├── 0014.wav
-│   │   │   │   │   ├── 0015.wav
-│   │   │   │   │   ├── 0016.wav
-│   │   │   │   │   ├── 0017.wav
-│   │   │   │   │   ├── 0018.wav
-│   │   │   │   │   ├── 0019.wav
-│   │   │   │   │   └── 0020.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_outfits
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── meshfixes
-│   │   │   │   ├── cat.txt
-│   │   │   │   ├── egypt.txt
-│   │   │   │   ├── khamoon.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── obelisk.txt
-│   │   │   │   └── sanctuary.txt
-│   │   │   ├── mines_door_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── mines_pushblocks
-│   │   │   │   └── mod.txt
-│   │   │   ├── misc_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── obelisk_skybox
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── panther_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── pda_model
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── photo
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── pickup_aid
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── ps1_blend
-│   │   │   │   ├── atlantis.txt
-│   │   │   │   ├── cistern.txt
-│   │   │   │   ├── colosseum.txt
-│   │   │   │   ├── cut1.txt
-│   │   │   │   ├── cut3.txt
-│   │   │   │   ├── cut4.txt
-│   │   │   │   ├── folly.txt
-│   │   │   │   ├── gym.txt
-│   │   │   │   ├── khamoon.txt
-│   │   │   │   ├── midas.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── obelisk.txt
-│   │   │   │   ├── pyramid.txt
-│   │   │   │   ├── qualopec.txt
-│   │   │   │   ├── sanctuary.txt
-│   │   │   │   ├── tihocan.txt
-│   │   │   │   ├── valley.txt
-│   │   │   │   └── vilcabamba.txt
-│   │   │   ├── qualopec_door_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── qualopec_textures
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   └── overwrite_0001.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── sanctuary_scion
-│   │   │   │   └── mod.txt
-│   │   │   ├── scion_alignment
-│   │   │   │   └── mod.txt
-│   │   │   ├── scion_collision
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── shimmy_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── skate_kid_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── sparks_gfx
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── sprite_alignment
-│   │   │   │   └── mod.txt
-│   │   │   ├── texture_fixes
-│   │   │   │   ├── caves
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       ├── overwrite_0001.png
-│   │   │   │   │       └── overwrite_0002.png
-│   │   │   │   ├── cistern
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── colosseum
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── folly
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── gym
-│   │   │   │   │   └── textures
-│   │   │   │   │       └── overwrite_0000.png
-│   │   │   │   ├── hive
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── midas
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       ├── overwrite_0001.png
-│   │   │   │   │       ├── overwrite_0002.png
-│   │   │   │   │       ├── overwrite_0003.png
-│   │   │   │   │       ├── overwrite_0004.png
-│   │   │   │   │       ├── overwrite_0005.png
-│   │   │   │   │       ├── overwrite_0006.png
-│   │   │   │   │       └── overwrite_0007.png
-│   │   │   │   ├── mines
-│   │   │   │   │   ├── textures
-│   │   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   │   └── overwrite_0001.png
-│   │   │   │   │   └── palette.bin
-│   │   │   │   ├── obelisk
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       ├── overwrite_0001.png
-│   │   │   │   │       ├── overwrite_0002.png
-│   │   │   │   │       ├── overwrite_0003.png
-│   │   │   │   │       └── overwrite_0004.png
-│   │   │   │   ├── pyramid
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── sanctuary
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── stronghold
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── tihocan
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── title
-│   │   │   │   │   └── textures
-│   │   │   │   │       └── overwrite_0000.png
-│   │   │   │   ├── valley
-│   │   │   │   │   └── textures
-│   │   │   │   │       ├── overwrite_0000.png
-│   │   │   │   │       └── overwrite_0001.png
-│   │   │   │   ├── caves.txt
-│   │   │   │   ├── cistern.txt
-│   │   │   │   ├── colosseum.txt
-│   │   │   │   ├── cut1.txt
-│   │   │   │   ├── folly.txt
-│   │   │   │   ├── gym.txt
-│   │   │   │   ├── hive.txt
-│   │   │   │   ├── midas.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── obelisk.txt
-│   │   │   │   ├── pyramid.txt
-│   │   │   │   ├── sanctuary.txt
-│   │   │   │   ├── stronghold.txt
-│   │   │   │   ├── tihocan.txt
-│   │   │   │   ├── title.txt
-│   │   │   │   └── valley.txt
-│   │   │   ├── tihocan_skybox
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── uw_switch_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── uzi_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── valley_skybox
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── floor_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── vilcabamba_door_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── vilcabamba_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   ├── overwrite_0001.png
-│   │   │   │   │   └── overwrite_0002.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   ├── room_edits.txt
-│   │   │   │   └── texture_edits.txt
-│   │   │   ├── wall_switch_sfx
-│   │   │   │   └── mod.txt
-│   │   │   └── winston_model
-│   │   │       ├── samples
-│   │   │       │   ├── 0000.wav
-│   │   │       │   ├── 0001.wav
-│   │   │       │   ├── 0002.wav
-│   │   │       │   ├── 0003.wav
-│   │   │       │   ├── 0004.wav
-│   │   │       │   ├── 0005.wav
-│   │   │       │   ├── 0006.wav
-│   │   │       │   ├── 0007.wav
-│   │   │       │   ├── 0008.wav
-│   │   │       │   ├── 0009.wav
-│   │   │       │   ├── 0010.wav
-│   │   │       │   ├── 0011.wav
-│   │   │       │   ├── 0012.wav
-│   │   │       │   ├── 0013.wav
-│   │   │       │   └── 0014.wav
-│   │   │       ├── content.wad2
-│   │   │       └── mod.txt
 │   │   ├── levels
 │   │   │   ├── cut1.phd
 │   │   │   ├── cut2.phd
@@ -1065,559 +418,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── title_eu.webp
 │   │   │   ├── title_us.webp
 │   │   │   └── venice.webp
-│   │   ├── injections
-│   │   │   ├── barkhang_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── barkhang_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── barkhang_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── bartoli_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   └── overwrite_0000.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── binoculars
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── boat_bits
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── boat_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── breakable_tile_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   └── 0002.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── cameras
-│   │   │   │   ├── barkhang.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── diving.txt
-│   │   │   │   ├── kingdom.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── wall.txt
-│   │   │   │   └── wreck.txt
-│   │   │   ├── coldwar_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── common_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── common_pickup_meshes_gm
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── controls_models
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crystal
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crystals
-│   │   │   │   ├── barkhang.txt
-│   │   │   │   ├── bartoli.txt
-│   │   │   │   ├── catacombs.txt
-│   │   │   │   ├── coldwar.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── diving.txt
-│   │   │   │   ├── fathoms.txt
-│   │   │   │   ├── floating.txt
-│   │   │   │   ├── fools.txt
-│   │   │   │   ├── furnace.txt
-│   │   │   │   ├── kingdom.txt
-│   │   │   │   ├── lair.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── opera.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   ├── rig.txt
-│   │   │   │   ├── tibet.txt
-│   │   │   │   ├── vegas.txt
-│   │   │   │   ├── venice.txt
-│   │   │   │   ├── wall.txt
-│   │   │   │   ├── wreck.txt
-│   │   │   │   └── xian.txt
-│   │   │   ├── cut2_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut3_gunflash
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut3_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut3_textures
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   └── 0003.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── cut4_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut4_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── dagger_sprite
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── deck_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── deck_plants
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── detonator_lights
-│   │   │   │   └── mod.txt
-│   │   │   ├── diving_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── diving_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   └── 0002.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── diving_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── door106_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── door107_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── door108_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── door110_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── door111_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── explosion
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── fathoms_goon_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   └── 0012.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── fathoms_plants
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── floating_item_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── floating_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── floating_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── floor_edits.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   ├── room_edits.txt
-│   │   │   │   └── vis_portal_edits.txt
-│   │   │   ├── floor_data_fixes
-│   │   │   │   ├── barkhang.txt
-│   │   │   │   ├── catacombs.txt
-│   │   │   │   ├── coldwar.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── floating.txt
-│   │   │   │   ├── gym.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── opera.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   ├── tibet.txt
-│   │   │   │   ├── vegas.txt
-│   │   │   │   ├── venice.txt
-│   │   │   │   ├── wreck.txt
-│   │   │   │   └── xian.txt
-│   │   │   ├── font
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── fools_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── furnace_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── guardian_death_commands
-│   │   │   │   └── mod.txt
-│   │   │   ├── gym_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   └── 0002.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── gym_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   └── overwrite_0001.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── house_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── house_shower_frames
-│   │   │   │   ├── cinematic_frames.bin
-│   │   │   │   └── mod.txt
-│   │   │   ├── house_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   └── overwrite_0001.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── inv_background
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── item_rotation_fixes
-│   │   │   │   ├── barkhang.txt
-│   │   │   │   ├── catacombs.txt
-│   │   │   │   ├── coldwar.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── diving.txt
-│   │   │   │   ├── fathoms.txt
-│   │   │   │   ├── floating.txt
-│   │   │   │   ├── fools.txt
-│   │   │   │   ├── furnace.txt
-│   │   │   │   ├── house.txt
-│   │   │   │   ├── kingdom.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── opera.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   ├── rig.txt
-│   │   │   │   ├── tibet.txt
-│   │   │   │   ├── vegas.txt
-│   │   │   │   ├── venice.txt
-│   │   │   │   ├── wall.txt
-│   │   │   │   ├── wreck.txt
-│   │   │   │   └── xian.txt
-│   │   │   ├── lair_bartolipos
-│   │   │   │   └── mod.txt
-│   │   │   ├── lair_item_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_animations
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   └── 0002.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_extra
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_gym_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   └── 0005.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_house_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_outfits
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_rifle_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_vegas_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── living_deck_goon_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   └── 0002.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── living_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── living_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── loose_boards_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── misc_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── music_tracks
-│   │   │   │   ├── barkhang.txt
-│   │   │   │   ├── bartoli.txt
-│   │   │   │   ├── catacombs.txt
-│   │   │   │   ├── coldwar.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── diving.txt
-│   │   │   │   ├── fathoms.txt
-│   │   │   │   ├── floating.txt
-│   │   │   │   ├── fools.txt
-│   │   │   │   ├── furnace.txt
-│   │   │   │   ├── gym.txt
-│   │   │   │   ├── house.txt
-│   │   │   │   ├── kingdom.txt
-│   │   │   │   ├── lair.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── opera.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   ├── rig.txt
-│   │   │   │   ├── tibet.txt
-│   │   │   │   ├── vegas.txt
-│   │   │   │   ├── venice.txt
-│   │   │   │   ├── wall.txt
-│   │   │   │   ├── wreck.txt
-│   │   │   │   └── xian.txt
-│   │   │   ├── objects
-│   │   │   │   ├── coldwar.txt
-│   │   │   │   ├── furnace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── opera_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── opera_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── pda_model
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── photo
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── pickup_aid
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── portcullis_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   └── 0001.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── ps1_blend
-│   │   │   │   ├── barkhang.txt
-│   │   │   │   ├── bartoli.txt
-│   │   │   │   ├── catacombs.txt
-│   │   │   │   ├── cut3.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── diving.txt
-│   │   │   │   ├── fathoms.txt
-│   │   │   │   ├── floating.txt
-│   │   │   │   ├── gym.txt
-│   │   │   │   ├── house.txt
-│   │   │   │   ├── lair.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── opera.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   ├── rig.txt
-│   │   │   │   ├── tibet.txt
-│   │   │   │   ├── title.txt
-│   │   │   │   ├── venice.txt
-│   │   │   │   ├── wall.txt
-│   │   │   │   ├── wreck.txt
-│   │   │   │   └── xian.txt
-│   │   │   ├── rig_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── rig_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   └── overwrite_0000.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── scuba_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── seaweed_collision
-│   │   │   │   └── mod.txt
-│   │   │   ├── secret_fd
-│   │   │   │   ├── bartoli.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── fathoms.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   └── wreck.txt
-│   │   │   ├── secret_models_gm
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── secret_models_og
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── shark_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── sparks_gfx
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── texture_fixes
-│   │   │   │   ├── furnace
-│   │   │   │   │   └── textures
-│   │   │   │   │       └── overwrite_0000.png
-│   │   │   │   ├── wreck
-│   │   │   │   │   └── textures
-│   │   │   │   │       └── overwrite_0000.png
-│   │   │   │   ├── catacombs.txt
-│   │   │   │   ├── cut2.txt
-│   │   │   │   ├── deck.txt
-│   │   │   │   ├── fathoms.txt
-│   │   │   │   ├── fools.txt
-│   │   │   │   ├── furnace.txt
-│   │   │   │   ├── kingdom.txt
-│   │   │   │   ├── lair.txt
-│   │   │   │   ├── living.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── palace.txt
-│   │   │   │   ├── title.txt
-│   │   │   │   ├── wall.txt
-│   │   │   │   └── wreck.txt
-│   │   │   ├── tibet_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── vegas_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   ├── overwrite_0000.png
-│   │   │   │   │   └── overwrite_0001.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── venice_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   └── overwrite_0000.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── wall_switch_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── winston_model
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   └── 0014.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── wreck_goon_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── wreck_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── wreck_plants
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── xian_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── xian_sfx
-│   │   │   │   └── mod.txt
-│   │   │   └── xian_textures
-│   │   │       ├── content.wad2
-│   │   │       ├── frames.txt
-│   │   │       ├── mesh_edits.txt
-│   │   │       ├── mod.txt
-│   │   │       ├── room_edit_meta.txt
-│   │   │       └── room_edits.txt
 │   │   ├── levels
 │   │   │   ├── assault.tr2
 │   │   │   ├── boat.tr2
@@ -1918,406 +718,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── theend.webp
 │   │   │   ├── title_eu.webp
 │   │   │   └── title_us.webp
-│   │   ├── injections
-│   │   │   ├── alarm_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── aldwych_demo
-│   │   │   │   ├── demo_data.bin
-│   │   │   │   └── mod.txt
-│   │   │   ├── aldwych_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── animating_bounds
-│   │   │   │   ├── aldwych.txt
-│   │   │   │   ├── area51.txt
-│   │   │   │   ├── cliff.txt
-│   │   │   │   ├── coastal.txt
-│   │   │   │   ├── compound.txt
-│   │   │   │   ├── crash.txt
-│   │   │   │   ├── ganges.txt
-│   │   │   │   ├── luds.txt
-│   │   │   │   ├── mines.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── nevada.txt
-│   │   │   │   ├── stpaul.txt
-│   │   │   │   ├── thames.txt
-│   │   │   │   └── undersea.txt
-│   │   │   ├── antarc_airlock
-│   │   │   │   └── mod.txt
-│   │   │   ├── antarc_door134_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── antarc_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── antarc_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── antarc_wheel_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── area51_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── bat_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── binoculars
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── cavern_door131_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── cavern_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── city_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── cliff_door132_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── coastal_airlock
-│   │   │   │   └── mod.txt
-│   │   │   ├── coastal_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── coastal_spike_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── coastal_wheel_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── common_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── compound_cine
-│   │   │   │   ├── cinematic_frames.bin
-│   │   │   │   └── mod.txt
-│   │   │   ├── controls_models
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crash_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crash_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crystal
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── crystals
-│   │   │   │   ├── cliff.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── reunion.txt
-│   │   │   │   ├── scotland.txt
-│   │   │   │   ├── undersea.txt
-│   │   │   │   ├── willsden.txt
-│   │   │   │   └── zoo.txt
-│   │   │   ├── cut1_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut2_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut3_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut4_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut5_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut5_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── cut6_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── floor_edits.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut7_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut8_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut9_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── cut11_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── cut12_setup
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── drill_collision
-│   │   │   │   └── mod.txt
-│   │   │   ├── fd
-│   │   │   │   ├── aldwych.txt
-│   │   │   │   ├── coastal.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── scotland.txt
-│   │   │   │   ├── tinnos.txt
-│   │   │   │   └── undersea.txt
-│   │   │   ├── fish_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── flames
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── reunion.txt
-│   │   │   │   └── tinnos.txt
-│   │   │   ├── flamethrower_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── floor_data_fixes
-│   │   │   │   ├── antarc.txt
-│   │   │   │   ├── cavern.txt
-│   │   │   │   ├── compound.txt
-│   │   │   │   ├── gym.txt
-│   │   │   │   ├── jungle.txt
-│   │   │   │   ├── luds.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── thames.txt
-│   │   │   ├── font
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── ganges_demo
-│   │   │   │   ├── demo_data.bin
-│   │   │   │   └── mod.txt
-│   │   │   ├── ganges_door131_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── globe_model
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── gym_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── gym_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── hiss_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── india_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── infada_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── inv_background
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── item_rotation_fixes
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── temple.txt
-│   │   │   ├── jungle_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── lara_animations
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_extra
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   └── 0003.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_gym_guns
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   └── 0014.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_outfits
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_rifle_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── london_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── luds_diver_animation
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── madubu_spike_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── menu_artefacts
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── menu_artefacts_london
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── mines_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── floor_edits.txt
-│   │   │   │   ├── frames.txt
-│   │   │   │   ├── mesh_edits.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── room_edit_meta.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── misc_sprites
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── nevada_demo
-│   │   │   │   ├── demo_data.bin
-│   │   │   │   ├── frames.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── nevada_door132_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── nevada_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── patrol
-│   │   │   │   ├── area51.txt
-│   │   │   │   ├── compound.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── pda_model
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── pickup_aid
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── pickup_meshes
-│   │   │   │   ├── cavern.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── puna.txt
-│   │   │   ├── pipeman_sfx
-│   │   │   │   └── mod.txt
-│   │   │   ├── rapids_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── scotland_sky
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── sparks_gfx
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── stpaul_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── frames.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── texture_fixes
-│   │   │   │   ├── area51
-│   │   │   │   │   └── textures
-│   │   │   │   │       └── overwrite_0000.png
-│   │   │   │   ├── compound
-│   │   │   │   │   └── textures
-│   │   │   │   │       └── overwrite_0000.png
-│   │   │   │   ├── aldwych.txt
-│   │   │   │   ├── area51.txt
-│   │   │   │   ├── cavern.txt
-│   │   │   │   ├── caves.txt
-│   │   │   │   ├── cliff.txt
-│   │   │   │   ├── coastal.txt
-│   │   │   │   ├── compound.txt
-│   │   │   │   ├── crash.txt
-│   │   │   │   ├── ganges.txt
-│   │   │   │   ├── luds.txt
-│   │   │   │   ├── madubu.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── nevada.txt
-│   │   │   │   ├── puna.txt
-│   │   │   │   ├── reunion.txt
-│   │   │   │   ├── scotland.txt
-│   │   │   │   ├── temple.txt
-│   │   │   │   ├── thames.txt
-│   │   │   │   ├── title.txt
-│   │   │   │   ├── undersea.txt
-│   │   │   │   └── willsden.txt
-│   │   │   ├── tinnos_cameras
-│   │   │   │   └── mod.txt
-│   │   │   ├── tinnos_textures
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── train
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── undersea.txt
-│   │   │   │   └── zoo.txt
-│   │   │   ├── undersea_animating_ext
-│   │   │   │   └── mod.txt
-│   │   │   ├── undersea_objects
-│   │   │   │   └── mod.txt
-│   │   │   ├── undersea_pickup_meshes
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── undersea_wheel_frames
-│   │   │   │   ├── frame_replace.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── water_sfx
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   └── mod.txt
-│   │   │   ├── willsden_heli
-│   │   │   │   └── mod.txt
-│   │   │   ├── winston_model
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   ├── 0004.wav
-│   │   │   │   │   ├── 0005.wav
-│   │   │   │   │   ├── 0006.wav
-│   │   │   │   │   ├── 0007.wav
-│   │   │   │   │   ├── 0008.wav
-│   │   │   │   │   ├── 0009.wav
-│   │   │   │   │   ├── 0010.wav
-│   │   │   │   │   ├── 0011.wav
-│   │   │   │   │   ├── 0012.wav
-│   │   │   │   │   ├── 0013.wav
-│   │   │   │   │   └── 0014.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   └── zoo_textures
-│   │   │       ├── content.wad2
-│   │   │       ├── floor_edits.txt
-│   │   │       ├── mesh_edits.txt
-│   │   │       ├── mod.txt
-│   │   │       └── room_edits.txt
 │   │   ├── levels
 │   │   │   ├── antarc.tr2
 │   │   │   ├── area51.tr2
@@ -2513,94 +913,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── strings-uk.json5
 │   │   └── strings.json5
 │   ├── tr4
-│   │   ├── injections
-│   │   │   ├── animating_bounds
-│   │   │   │   ├── burial.txt
-│   │   │   │   ├── guardian.txt
-│   │   │   │   └── mod.txt
-│   │   │   ├── burial_textures
-│   │   │   │   ├── textures
-│   │   │   │   │   └── overwrite_0000.png
-│   │   │   │   ├── content.wad2
-│   │   │   │   ├── mod.txt
-│   │   │   │   └── room_edits.txt
-│   │   │   ├── controls_models
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── floor_data_fixes
-│   │   │   │   ├── angkor.txt
-│   │   │   │   ├── burial.txt
-│   │   │   │   ├── guardian.txt
-│   │   │   │   ├── karnak.txt
-│   │   │   │   ├── lake.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── race.txt
-│   │   │   │   ├── seth.txt
-│   │   │   │   └── valley.txt
-│   │   │   ├── font
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── guide_gun
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── henchman_jeep
-│   │   │   │   └── mod.txt
-│   │   │   ├── hypostyle_jeep
-│   │   │   │   └── mod.txt
-│   │   │   ├── inventory_models
-│   │   │   │   ├── samples
-│   │   │   │   │   └── 0000.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_animations
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── lara_outfits
-│   │   │   │   ├── samples
-│   │   │   │   │   ├── 0000.wav
-│   │   │   │   │   ├── 0001.wav
-│   │   │   │   │   ├── 0002.wav
-│   │   │   │   │   ├── 0003.wav
-│   │   │   │   │   └── 0004.wav
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── mastabas_torch
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── pickup_aid
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── semerkhet_bolt
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── shadow_sprite
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── shell_casings
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── sparks_gfx
-│   │   │   │   ├── content.wad2
-│   │   │   │   └── mod.txt
-│   │   │   ├── texture_fixes
-│   │   │   │   ├── alexandria.txt
-│   │   │   │   ├── angkor.txt
-│   │   │   │   ├── guardian.txt
-│   │   │   │   ├── hypostyle.txt
-│   │   │   │   ├── karnak.txt
-│   │   │   │   ├── kv5.txt
-│   │   │   │   ├── mod.txt
-│   │   │   │   ├── race.txt
-│   │   │   │   ├── semerkhet.txt
-│   │   │   │   ├── seth.txt
-│   │   │   │   └── valley.txt
-│   │   │   └── title_textures
-│   │   │       ├── textures
-│   │   │       │   └── overwrite_0000.png
-│   │   │       ├── content.wad2
-│   │   │       ├── floor_edits.txt
-│   │   │       ├── mesh_edits.txt
-│   │   │       └── mod.txt
 │   │   ├── modules
 │   │   │   ├── cutscenes.lua
 │   │   │   ├── expanding_blocks.lua
@@ -2678,6 +990,1645 @@ If you install everything correctly, your game directory should look more or les
 │       ├── strings-ru.json5
 │       ├── strings-uk.json5
 │       └── strings.json5
+├── mods
+│   ├── alarm_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── aldwych_demo
+│   │   ├── demo_data.bin
+│   │   └── mod.txt
+│   ├── aldwych_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── animating_bounds
+│   │   ├── tr3
+│   │   │   ├── aldwych.txt
+│   │   │   ├── area51.txt
+│   │   │   ├── cliff.txt
+│   │   │   ├── coastal.txt
+│   │   │   ├── compound.txt
+│   │   │   ├── crash.txt
+│   │   │   ├── ganges.txt
+│   │   │   ├── luds.txt
+│   │   │   ├── mines.txt
+│   │   │   ├── nevada.txt
+│   │   │   ├── stpaul.txt
+│   │   │   ├── thames.txt
+│   │   │   └── undersea.txt
+│   │   ├── tr4
+│   │   │   ├── burial.txt
+│   │   │   └── guardian.txt
+│   │   └── mod.txt
+│   ├── antarc_airlock
+│   │   └── mod.txt
+│   ├── antarc_door134_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── antarc_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── antarc_textures
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   └── mod.txt
+│   ├── antarc_wheel_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── area51_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── atlantis_door_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   └── mod.txt
+│   ├── atlantis_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   └── overwrite_0001.png
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── barkhang_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── barkhang_sfx
+│   │   └── mod.txt
+│   ├── barkhang_textures
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── bartoli_textures
+│   │   ├── textures
+│   │   │   └── overwrite_0000.png
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── bat_sprites
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── binoculars
+│   │   ├── tr1
+│   │   │   ├── content.wad2
+│   │   │   └── mesh_edits.txt
+│   │   ├── tr2
+│   │   │   ├── content.wad2
+│   │   │   └── mesh_edits.txt
+│   │   ├── tr3
+│   │   │   ├── content.wad2
+│   │   │   └── mesh_edits.txt
+│   │   └── mod.txt
+│   ├── boat_bits
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── boat_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── breakable_tile_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   └── 0002.wav
+│   │   └── mod.txt
+│   ├── bubbles
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── burial_textures
+│   │   ├── textures
+│   │   │   └── overwrite_0000.png
+│   │   ├── content.wad2
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── cameras
+│   │   ├── tr1
+│   │   │   ├── cat.txt
+│   │   │   ├── egypt.txt
+│   │   │   └── mines.txt
+│   │   ├── tr2
+│   │   │   ├── barkhang.txt
+│   │   │   ├── deck.txt
+│   │   │   ├── diving.txt
+│   │   │   ├── kingdom.txt
+│   │   │   ├── wall.txt
+│   │   │   └── wreck.txt
+│   │   └── mod.txt
+│   ├── cat_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   ├── overwrite_0001.png
+│   │   │   ├── overwrite_0002.png
+│   │   │   ├── overwrite_0003.png
+│   │   │   └── overwrite_0004.png
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   ├── room_edits.txt
+│   │   └── texture_edits.txt
+│   ├── cavern_door131_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── cavern_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cistern_plants
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cistern_skybox
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── city_textures
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   └── mod.txt
+│   ├── cliff_door132_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── coastal_airlock
+│   │   └── mod.txt
+│   ├── coastal_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── coastal_spike_sfx
+│   │   └── mod.txt
+│   ├── coastal_wheel_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── coldwar_textures
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── colosseum_skybox
+│   │   ├── content.wad2
+│   │   ├── floor_edits.txt
+│   │   └── mod.txt
+│   ├── common_pickup_meshes
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── common_pickup_meshes_gm
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── compound_cine
+│   │   ├── cinematic_frames.bin
+│   │   └── mod.txt
+│   ├── controls_models
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   ├── tr4
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── crash_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── crash_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── crystal
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   └── 0000.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   └── 0000.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── crystal_items
+│   │   ├── tr1
+│   │   │   ├── cat.txt
+│   │   │   ├── egypt.txt
+│   │   │   ├── hive.txt
+│   │   │   └── stronghold.txt
+│   │   ├── tr2
+│   │   │   ├── barkhang.txt
+│   │   │   ├── bartoli.txt
+│   │   │   ├── catacombs.txt
+│   │   │   ├── coldwar.txt
+│   │   │   ├── deck.txt
+│   │   │   ├── diving.txt
+│   │   │   ├── fathoms.txt
+│   │   │   ├── floating.txt
+│   │   │   ├── fools.txt
+│   │   │   ├── furnace.txt
+│   │   │   ├── kingdom.txt
+│   │   │   ├── lair.txt
+│   │   │   ├── living.txt
+│   │   │   ├── opera.txt
+│   │   │   ├── palace.txt
+│   │   │   ├── rig.txt
+│   │   │   ├── tibet.txt
+│   │   │   ├── vegas.txt
+│   │   │   ├── venice.txt
+│   │   │   ├── wall.txt
+│   │   │   ├── wreck.txt
+│   │   │   └── xian.txt
+│   │   ├── tr3
+│   │   │   ├── cliff.txt
+│   │   │   ├── reunion.txt
+│   │   │   ├── scotland.txt
+│   │   │   ├── undersea.txt
+│   │   │   ├── willsden.txt
+│   │   │   └── zoo.txt
+│   │   └── mod.txt
+│   ├── cut1_setup
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   ├── 0014.wav
+│   │   │   │   ├── 0015.wav
+│   │   │   │   ├── 0016.wav
+│   │   │   │   ├── 0017.wav
+│   │   │   │   ├── 0018.wav
+│   │   │   │   ├── 0019.wav
+│   │   │   │   ├── 0020.wav
+│   │   │   │   ├── 0021.wav
+│   │   │   │   ├── 0022.wav
+│   │   │   │   ├── 0023.wav
+│   │   │   │   ├── 0024.wav
+│   │   │   │   ├── 0025.wav
+│   │   │   │   ├── 0026.wav
+│   │   │   │   ├── 0027.wav
+│   │   │   │   ├── 0028.wav
+│   │   │   │   ├── 0029.wav
+│   │   │   │   ├── 0030.wav
+│   │   │   │   ├── 0031.wav
+│   │   │   │   ├── 0032.wav
+│   │   │   │   ├── 0033.wav
+│   │   │   │   ├── 0034.wav
+│   │   │   │   ├── 0035.wav
+│   │   │   │   ├── 0036.wav
+│   │   │   │   ├── 0037.wav
+│   │   │   │   ├── 0038.wav
+│   │   │   │   ├── 0039.wav
+│   │   │   │   └── 0040.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── cut2_setup
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   ├── 0014.wav
+│   │   │   │   ├── 0015.wav
+│   │   │   │   ├── 0016.wav
+│   │   │   │   ├── 0017.wav
+│   │   │   │   ├── 0018.wav
+│   │   │   │   ├── 0019.wav
+│   │   │   │   ├── 0020.wav
+│   │   │   │   ├── 0021.wav
+│   │   │   │   ├── 0022.wav
+│   │   │   │   ├── 0023.wav
+│   │   │   │   ├── 0024.wav
+│   │   │   │   ├── 0025.wav
+│   │   │   │   ├── 0026.wav
+│   │   │   │   ├── 0027.wav
+│   │   │   │   ├── 0028.wav
+│   │   │   │   ├── 0029.wav
+│   │   │   │   ├── 0030.wav
+│   │   │   │   ├── 0031.wav
+│   │   │   │   ├── 0032.wav
+│   │   │   │   ├── 0033.wav
+│   │   │   │   ├── 0034.wav
+│   │   │   │   ├── 0035.wav
+│   │   │   │   ├── 0036.wav
+│   │   │   │   ├── 0037.wav
+│   │   │   │   ├── 0038.wav
+│   │   │   │   ├── 0039.wav
+│   │   │   │   └── 0040.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── cut3_gunflash
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cut3_setup
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   ├── 0014.wav
+│   │   │   │   ├── 0015.wav
+│   │   │   │   ├── 0016.wav
+│   │   │   │   ├── 0017.wav
+│   │   │   │   ├── 0018.wav
+│   │   │   │   ├── 0019.wav
+│   │   │   │   ├── 0020.wav
+│   │   │   │   ├── 0021.wav
+│   │   │   │   ├── 0022.wav
+│   │   │   │   ├── 0023.wav
+│   │   │   │   ├── 0024.wav
+│   │   │   │   ├── 0025.wav
+│   │   │   │   ├── 0026.wav
+│   │   │   │   ├── 0027.wav
+│   │   │   │   ├── 0028.wav
+│   │   │   │   ├── 0029.wav
+│   │   │   │   ├── 0030.wav
+│   │   │   │   ├── 0031.wav
+│   │   │   │   ├── 0032.wav
+│   │   │   │   ├── 0033.wav
+│   │   │   │   ├── 0034.wav
+│   │   │   │   ├── 0035.wav
+│   │   │   │   ├── 0036.wav
+│   │   │   │   ├── 0037.wav
+│   │   │   │   ├── 0038.wav
+│   │   │   │   ├── 0039.wav
+│   │   │   │   └── 0040.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── cut3_textures
+│   │   ├── tr1
+│   │   │   ├── content.wad2
+│   │   │   ├── frames.txt
+│   │   │   └── room_edits.txt
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   └── 0003.wav
+│   │   │   ├── content.wad2
+│   │   │   └── room_edits.txt
+│   │   └── mod.txt
+│   ├── cut4_setup
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   ├── 0014.wav
+│   │   │   │   ├── 0015.wav
+│   │   │   │   ├── 0016.wav
+│   │   │   │   ├── 0017.wav
+│   │   │   │   ├── 0018.wav
+│   │   │   │   ├── 0019.wav
+│   │   │   │   ├── 0020.wav
+│   │   │   │   ├── 0021.wav
+│   │   │   │   ├── 0022.wav
+│   │   │   │   ├── 0023.wav
+│   │   │   │   ├── 0024.wav
+│   │   │   │   ├── 0025.wav
+│   │   │   │   ├── 0026.wav
+│   │   │   │   ├── 0027.wav
+│   │   │   │   ├── 0028.wav
+│   │   │   │   ├── 0029.wav
+│   │   │   │   ├── 0030.wav
+│   │   │   │   ├── 0031.wav
+│   │   │   │   ├── 0032.wav
+│   │   │   │   ├── 0033.wav
+│   │   │   │   ├── 0034.wav
+│   │   │   │   ├── 0035.wav
+│   │   │   │   ├── 0036.wav
+│   │   │   │   ├── 0037.wav
+│   │   │   │   ├── 0038.wav
+│   │   │   │   ├── 0039.wav
+│   │   │   │   └── 0040.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── cut4_textures
+│   │   ├── tr1
+│   │   │   ├── content.wad2
+│   │   │   ├── floor_edits.txt
+│   │   │   ├── frames.txt
+│   │   │   └── room_edits.txt
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── cut5_setup
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cut5_textures
+│   │   ├── content.wad2
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── cut6_setup
+│   │   ├── content.wad2
+│   │   ├── floor_edits.txt
+│   │   ├── mesh_edits.txt
+│   │   └── mod.txt
+│   ├── cut7_setup
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cut8_setup
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cut9_setup
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── cut11_setup
+│   │   ├── content.wad2
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── cut12_setup
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── dagger_sprite
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── deck_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── deck_plants
+│   │   ├── content.wad2
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── detonator_lights
+│   │   └── mod.txt
+│   ├── diving_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── diving_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   └── 0002.wav
+│   │   └── mod.txt
+│   ├── diving_textures
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── door58_frames
+│   │   └── mod.txt
+│   ├── door59_frames
+│   │   └── mod.txt
+│   ├── door59_sfx
+│   │   └── mod.txt
+│   ├── door60_frames
+│   │   └── mod.txt
+│   ├── door61_sfx
+│   │   └── mod.txt
+│   ├── door106_sfx
+│   │   └── mod.txt
+│   ├── door107_sfx
+│   │   └── mod.txt
+│   ├── door108_sfx
+│   │   └── mod.txt
+│   ├── door110_sfx
+│   │   └── mod.txt
+│   ├── door111_sfx
+│   │   └── mod.txt
+│   ├── drill_collision
+│   │   └── mod.txt
+│   ├── egypt_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   ├── overwrite_0001.png
+│   │   │   ├── overwrite_0002.png
+│   │   │   └── overwrite_0003.png
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   ├── room_edits.txt
+│   │   └── texture_edits.txt
+│   ├── explosion
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   └── 0000.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── fathoms_goon_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   ├── 0002.wav
+│   │   │   ├── 0003.wav
+│   │   │   ├── 0004.wav
+│   │   │   ├── 0005.wav
+│   │   │   ├── 0006.wav
+│   │   │   ├── 0007.wav
+│   │   │   ├── 0008.wav
+│   │   │   ├── 0009.wav
+│   │   │   ├── 0010.wav
+│   │   │   ├── 0011.wav
+│   │   │   └── 0012.wav
+│   │   └── mod.txt
+│   ├── fathoms_plants
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── fish_sprites
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── flames
+│   │   ├── mod.txt
+│   │   ├── reunion.txt
+│   │   └── tinnos.txt
+│   ├── flamethrower_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── floating_item_sprites
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── floating_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── floating_textures
+│   │   ├── content.wad2
+│   │   ├── floor_edits.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   ├── room_edits.txt
+│   │   └── vis_portal_edits.txt
+│   ├── floor_data
+│   │   ├── aldwych.txt
+│   │   ├── coastal.txt
+│   │   ├── mod.txt
+│   │   ├── scotland.txt
+│   │   ├── tinnos.txt
+│   │   └── undersea.txt
+│   ├── floor_data_fixes
+│   │   ├── tr1
+│   │   │   ├── atlantis.txt
+│   │   │   ├── cat.txt
+│   │   │   ├── caves.txt
+│   │   │   ├── cistern.txt
+│   │   │   ├── colosseum.txt
+│   │   │   ├── egypt.txt
+│   │   │   ├── folly.txt
+│   │   │   ├── hive.txt
+│   │   │   ├── khamoon.txt
+│   │   │   ├── mines.txt
+│   │   │   ├── obelisk.txt
+│   │   │   ├── pyramid.txt
+│   │   │   ├── qualopec.txt
+│   │   │   ├── sanctuary.txt
+│   │   │   ├── stronghold.txt
+│   │   │   ├── tihocan.txt
+│   │   │   └── valley.txt
+│   │   ├── tr2
+│   │   │   ├── barkhang.txt
+│   │   │   ├── catacombs.txt
+│   │   │   ├── coldwar.txt
+│   │   │   ├── deck.txt
+│   │   │   ├── floating.txt
+│   │   │   ├── gym.txt
+│   │   │   ├── living.txt
+│   │   │   ├── opera.txt
+│   │   │   ├── palace.txt
+│   │   │   ├── tibet.txt
+│   │   │   ├── vegas.txt
+│   │   │   ├── venice.txt
+│   │   │   ├── wreck.txt
+│   │   │   └── xian.txt
+│   │   ├── tr3
+│   │   │   ├── antarc.txt
+│   │   │   ├── cavern.txt
+│   │   │   ├── compound.txt
+│   │   │   ├── gym.txt
+│   │   │   ├── jungle.txt
+│   │   │   ├── luds.txt
+│   │   │   └── thames.txt
+│   │   ├── tr4
+│   │   │   ├── angkor.txt
+│   │   │   ├── burial.txt
+│   │   │   ├── guardian.txt
+│   │   │   ├── karnak.txt
+│   │   │   ├── lake.txt
+│   │   │   ├── race.txt
+│   │   │   ├── seth.txt
+│   │   │   └── valley.txt
+│   │   └── mod.txt
+│   ├── folly_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── font
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   ├── tr4
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── fools_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── furnace_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── ganges_demo
+│   │   ├── demo_data.bin
+│   │   └── mod.txt
+│   ├── ganges_door131_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── globe_model
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── guardian_death_commands
+│   │   └── mod.txt
+│   ├── guide_gun
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── gun_glow
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── gym_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   └── 0002.wav
+│   │   └── mod.txt
+│   ├── gym_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── gym_textures
+│   │   ├── tr2
+│   │   │   ├── textures
+│   │   │   │   ├── overwrite_0000.png
+│   │   │   │   └── overwrite_0001.png
+│   │   │   ├── content.wad2
+│   │   │   ├── frames.txt
+│   │   │   ├── mesh_edits.txt
+│   │   │   └── room_edits.txt
+│   │   ├── tr3
+│   │   │   ├── content.wad2
+│   │   │   ├── frames.txt
+│   │   │   ├── mesh_edits.txt
+│   │   │   └── room_edits.txt
+│   │   └── mod.txt
+│   ├── hiss_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── house_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   ├── 0002.wav
+│   │   │   ├── 0003.wav
+│   │   │   └── 0004.wav
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── house_shower_frames
+│   │   ├── cinematic_frames.bin
+│   │   └── mod.txt
+│   ├── house_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   └── overwrite_0001.png
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── hypostyle_jeep
+│   │   └── mod.txt
+│   ├── india_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── infada_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── inv_background
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── inventory_models
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── item_rotation_fixes
+│   │   ├── tr1
+│   │   │   ├── atlantis.txt
+│   │   │   ├── cat.txt
+│   │   │   ├── caves.txt
+│   │   │   ├── cistern.txt
+│   │   │   ├── colosseum.txt
+│   │   │   ├── egypt.txt
+│   │   │   ├── folly.txt
+│   │   │   ├── hive.txt
+│   │   │   ├── khamoon.txt
+│   │   │   ├── midas.txt
+│   │   │   ├── mines.txt
+│   │   │   ├── obelisk.txt
+│   │   │   ├── pyramid.txt
+│   │   │   ├── qualopec.txt
+│   │   │   ├── sanctuary.txt
+│   │   │   ├── stronghold.txt
+│   │   │   ├── tihocan.txt
+│   │   │   ├── valley.txt
+│   │   │   └── vilcabamba.txt
+│   │   ├── tr2
+│   │   │   ├── barkhang.txt
+│   │   │   ├── catacombs.txt
+│   │   │   ├── coldwar.txt
+│   │   │   ├── deck.txt
+│   │   │   ├── diving.txt
+│   │   │   ├── fathoms.txt
+│   │   │   ├── floating.txt
+│   │   │   ├── fools.txt
+│   │   │   ├── furnace.txt
+│   │   │   ├── house.txt
+│   │   │   ├── kingdom.txt
+│   │   │   ├── living.txt
+│   │   │   ├── opera.txt
+│   │   │   ├── palace.txt
+│   │   │   ├── rig.txt
+│   │   │   ├── tibet.txt
+│   │   │   ├── vegas.txt
+│   │   │   ├── venice.txt
+│   │   │   ├── wall.txt
+│   │   │   ├── wreck.txt
+│   │   │   └── xian.txt
+│   │   ├── tr3
+│   │   │   └── temple.txt
+│   │   └── mod.txt
+│   ├── item_sprites
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── jungle_textures
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── khamoon_mummy
+│   │   └── mod.txt
+│   ├── khamoon_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   ├── overwrite_0001.png
+│   │   │   ├── overwrite_0002.png
+│   │   │   └── overwrite_0003.png
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   ├── room_edits.txt
+│   │   └── texture_edits.txt
+│   ├── lair_bartolipos
+│   │   └── mod.txt
+│   ├── lair_item_sprites
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── lara_animations
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   └── 0007.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   └── 0002.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   ├── samples
+│   │   │   │   └── 0000.wav
+│   │   │   └── content.wad2
+│   │   ├── tr4
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── lara_extra
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── lara_feet_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   ├── 0002.wav
+│   │   │   ├── 0003.wav
+│   │   │   └── 0004.wav
+│   │   └── mod.txt
+│   ├── lara_guns
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   ├── 0014.wav
+│   │   │   │   ├── 0015.wav
+│   │   │   │   └── 0016.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   └── 0004.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   └── 0003.wav
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── lara_gym_guns
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   ├── 0014.wav
+│   │   │   │   ├── 0015.wav
+│   │   │   │   ├── 0016.wav
+│   │   │   │   ├── 0017.wav
+│   │   │   │   ├── 0018.wav
+│   │   │   │   ├── 0019.wav
+│   │   │   │   └── 0020.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   └── 0005.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   └── 0014.wav
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── lara_house_guns
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   ├── 0002.wav
+│   │   │   ├── 0003.wav
+│   │   │   └── 0004.wav
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── lara_outfits
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   └── 0004.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   └── 0004.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   └── 0004.wav
+│   │   │   └── content.wad2
+│   │   ├── tr4
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   └── 0004.wav
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── lara_rifle_sfx
+│   │   └── mod.txt
+│   ├── lara_vegas_guns
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   ├── 0002.wav
+│   │   │   ├── 0003.wav
+│   │   │   └── 0004.wav
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── living_deck_goon_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   ├── 0001.wav
+│   │   │   └── 0002.wav
+│   │   └── mod.txt
+│   ├── living_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── living_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   └── mod.txt
+│   ├── london_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── loose_boards_sfx
+│   │   └── mod.txt
+│   ├── luds_diver_animation
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── madubu_spike_sfx
+│   │   └── mod.txt
+│   ├── mastabas_torch
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── menu_artefacts
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── menu_artefacts_london
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── mesh_fixes
+│   │   ├── cat.txt
+│   │   ├── egypt.txt
+│   │   ├── khamoon.txt
+│   │   ├── mines.txt
+│   │   ├── mod.txt
+│   │   ├── obelisk.txt
+│   │   └── sanctuary.txt
+│   ├── mines_door_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   └── mod.txt
+│   ├── mines_pushblocks
+│   │   └── mod.txt
+│   ├── mines_textures
+│   │   ├── content.wad2
+│   │   ├── floor_edits.txt
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── misc_sprites
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── music_tracks
+│   │   ├── barkhang.txt
+│   │   ├── bartoli.txt
+│   │   ├── catacombs.txt
+│   │   ├── coldwar.txt
+│   │   ├── deck.txt
+│   │   ├── diving.txt
+│   │   ├── fathoms.txt
+│   │   ├── floating.txt
+│   │   ├── fools.txt
+│   │   ├── furnace.txt
+│   │   ├── gym.txt
+│   │   ├── house.txt
+│   │   ├── kingdom.txt
+│   │   ├── lair.txt
+│   │   ├── living.txt
+│   │   ├── mod.txt
+│   │   ├── opera.txt
+│   │   ├── palace.txt
+│   │   ├── rig.txt
+│   │   ├── tibet.txt
+│   │   ├── vegas.txt
+│   │   ├── venice.txt
+│   │   ├── wall.txt
+│   │   ├── wreck.txt
+│   │   └── xian.txt
+│   ├── nevada_demo
+│   │   ├── demo_data.bin
+│   │   ├── frames.txt
+│   │   └── mod.txt
+│   ├── nevada_door132_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── nevada_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── obelisk_skybox
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── object_types
+│   │   ├── tr2
+│   │   │   ├── coldwar.txt
+│   │   │   └── furnace.txt
+│   │   └── mod.txt
+│   ├── opera_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   └── mod.txt
+│   ├── opera_textures
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── ora_dagger_bounds
+│   │   ├── cavern.txt
+│   │   ├── mod.txt
+│   │   └── puna.txt
+│   ├── panther_sfx
+│   │   └── mod.txt
+│   ├── patrol_routes
+│   │   ├── area51.txt
+│   │   ├── compound.txt
+│   │   └── mod.txt
+│   ├── pda_model
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── photo
+│   │   ├── tr1
+│   │   │   └── samples
+│   │   │       └── 0000.wav
+│   │   ├── tr2
+│   │   │   └── samples
+│   │   │       └── 0000.wav
+│   │   └── mod.txt
+│   ├── pickup_aid
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   ├── tr4
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── pipeman_sfx
+│   │   └── mod.txt
+│   ├── portcullis_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   └── mod.txt
+│   ├── ps1_blend
+│   │   ├── tr1
+│   │   │   ├── atlantis.txt
+│   │   │   ├── cistern.txt
+│   │   │   ├── colosseum.txt
+│   │   │   ├── cut1.txt
+│   │   │   ├── cut3.txt
+│   │   │   ├── cut4.txt
+│   │   │   ├── folly.txt
+│   │   │   ├── gym.txt
+│   │   │   ├── khamoon.txt
+│   │   │   ├── midas.txt
+│   │   │   ├── mines.txt
+│   │   │   ├── obelisk.txt
+│   │   │   ├── pyramid.txt
+│   │   │   ├── qualopec.txt
+│   │   │   ├── sanctuary.txt
+│   │   │   ├── tihocan.txt
+│   │   │   ├── valley.txt
+│   │   │   └── vilcabamba.txt
+│   │   ├── tr2
+│   │   │   ├── barkhang.txt
+│   │   │   ├── bartoli.txt
+│   │   │   ├── catacombs.txt
+│   │   │   ├── cut3.txt
+│   │   │   ├── deck.txt
+│   │   │   ├── diving.txt
+│   │   │   ├── fathoms.txt
+│   │   │   ├── floating.txt
+│   │   │   ├── gym.txt
+│   │   │   ├── house.txt
+│   │   │   ├── lair.txt
+│   │   │   ├── living.txt
+│   │   │   ├── opera.txt
+│   │   │   ├── palace.txt
+│   │   │   ├── rig.txt
+│   │   │   ├── tibet.txt
+│   │   │   ├── title.txt
+│   │   │   ├── venice.txt
+│   │   │   ├── wall.txt
+│   │   │   ├── wreck.txt
+│   │   │   └── xian.txt
+│   │   └── mod.txt
+│   ├── qualopec_door_sfx
+│   │   └── mod.txt
+│   ├── qualopec_textures
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   └── overwrite_0001.png
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── rapids_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── rig_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── rig_textures
+│   │   ├── textures
+│   │   │   └── overwrite_0000.png
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── sanctuary_scion
+│   │   └── mod.txt
+│   ├── scion_alignment
+│   │   └── mod.txt
+│   ├── scion_collision
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── scotland_sky
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── scuba_sfx
+│   │   └── mod.txt
+│   ├── seaweed_collision
+│   │   └── mod.txt
+│   ├── secret_models_gm
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── secret_models_og
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── secret_triggers
+│   │   ├── bartoli.txt
+│   │   ├── deck.txt
+│   │   ├── fathoms.txt
+│   │   ├── living.txt
+│   │   ├── mod.txt
+│   │   ├── palace.txt
+│   │   └── wreck.txt
+│   ├── semerkhet_bolt
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── shadow_sprite
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── shark_sfx
+│   │   └── mod.txt
+│   ├── shell_casings
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── shimmy_sfx
+│   │   ├── samples
+│   │   │   ├── 0000.wav
+│   │   │   └── 0001.wav
+│   │   └── mod.txt
+│   ├── skate_kid_sfx
+│   │   └── mod.txt
+│   ├── sparks_gfx
+│   │   ├── tr1
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   └── content.wad2
+│   │   ├── tr4
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── sprite_alignment
+│   │   └── mod.txt
+│   ├── stpaul_textures
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   └── mod.txt
+│   ├── texture_fixes
+│   │   ├── tr1
+│   │   │   ├── caves
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       ├── overwrite_0001.png
+│   │   │   │       └── overwrite_0002.png
+│   │   │   ├── cistern
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── colosseum
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── folly
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── gym
+│   │   │   │   └── textures
+│   │   │   │       └── overwrite_0000.png
+│   │   │   ├── hive
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── midas
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       ├── overwrite_0001.png
+│   │   │   │       ├── overwrite_0002.png
+│   │   │   │       ├── overwrite_0003.png
+│   │   │   │       ├── overwrite_0004.png
+│   │   │   │       ├── overwrite_0005.png
+│   │   │   │       ├── overwrite_0006.png
+│   │   │   │       └── overwrite_0007.png
+│   │   │   ├── mines
+│   │   │   │   ├── textures
+│   │   │   │   │   ├── overwrite_0000.png
+│   │   │   │   │   └── overwrite_0001.png
+│   │   │   │   └── palette.bin
+│   │   │   ├── obelisk
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       ├── overwrite_0001.png
+│   │   │   │       ├── overwrite_0002.png
+│   │   │   │       ├── overwrite_0003.png
+│   │   │   │       └── overwrite_0004.png
+│   │   │   ├── pyramid
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── sanctuary
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── stronghold
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── tihocan
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── title
+│   │   │   │   └── textures
+│   │   │   │       └── overwrite_0000.png
+│   │   │   ├── valley
+│   │   │   │   └── textures
+│   │   │   │       ├── overwrite_0000.png
+│   │   │   │       └── overwrite_0001.png
+│   │   │   ├── caves.txt
+│   │   │   ├── cistern.txt
+│   │   │   ├── colosseum.txt
+│   │   │   ├── cut1.txt
+│   │   │   ├── folly.txt
+│   │   │   ├── gym.txt
+│   │   │   ├── hive.txt
+│   │   │   ├── midas.txt
+│   │   │   ├── mines.txt
+│   │   │   ├── obelisk.txt
+│   │   │   ├── pyramid.txt
+│   │   │   ├── sanctuary.txt
+│   │   │   ├── stronghold.txt
+│   │   │   ├── tihocan.txt
+│   │   │   ├── title.txt
+│   │   │   └── valley.txt
+│   │   ├── tr2
+│   │   │   ├── furnace
+│   │   │   │   └── textures
+│   │   │   │       └── overwrite_0000.png
+│   │   │   ├── wreck
+│   │   │   │   └── textures
+│   │   │   │       └── overwrite_0000.png
+│   │   │   ├── catacombs.txt
+│   │   │   ├── cut2.txt
+│   │   │   ├── deck.txt
+│   │   │   ├── fathoms.txt
+│   │   │   ├── fools.txt
+│   │   │   ├── furnace.txt
+│   │   │   ├── kingdom.txt
+│   │   │   ├── lair.txt
+│   │   │   ├── living.txt
+│   │   │   ├── palace.txt
+│   │   │   ├── title.txt
+│   │   │   ├── wall.txt
+│   │   │   └── wreck.txt
+│   │   ├── tr3
+│   │   │   ├── area51
+│   │   │   │   └── textures
+│   │   │   │       └── overwrite_0000.png
+│   │   │   ├── compound
+│   │   │   │   └── textures
+│   │   │   │       └── overwrite_0000.png
+│   │   │   ├── aldwych.txt
+│   │   │   ├── area51.txt
+│   │   │   ├── cavern.txt
+│   │   │   ├── caves.txt
+│   │   │   ├── cliff.txt
+│   │   │   ├── coastal.txt
+│   │   │   ├── compound.txt
+│   │   │   ├── crash.txt
+│   │   │   ├── ganges.txt
+│   │   │   ├── luds.txt
+│   │   │   ├── madubu.txt
+│   │   │   ├── nevada.txt
+│   │   │   ├── puna.txt
+│   │   │   ├── reunion.txt
+│   │   │   ├── scotland.txt
+│   │   │   ├── temple.txt
+│   │   │   ├── thames.txt
+│   │   │   ├── title.txt
+│   │   │   ├── undersea.txt
+│   │   │   └── willsden.txt
+│   │   ├── tr4
+│   │   │   ├── alexandria.txt
+│   │   │   ├── angkor.txt
+│   │   │   ├── guardian.txt
+│   │   │   ├── hypostyle.txt
+│   │   │   ├── karnak.txt
+│   │   │   ├── kv5.txt
+│   │   │   ├── race.txt
+│   │   │   ├── semerkhet.txt
+│   │   │   ├── seth.txt
+│   │   │   └── valley.txt
+│   │   └── mod.txt
+│   ├── tibet_textures
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── tihocan_skybox
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── tinnos_cameras
+│   │   └── mod.txt
+│   ├── tinnos_textures
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── title_textures
+│   │   ├── textures
+│   │   │   └── overwrite_0000.png
+│   │   ├── content.wad2
+│   │   ├── floor_edits.txt
+│   │   ├── mesh_edits.txt
+│   │   └── mod.txt
+│   ├── train_speed
+│   │   ├── mod.txt
+│   │   ├── undersea.txt
+│   │   └── zoo.txt
+│   ├── undersea_animating_ext
+│   │   └── mod.txt
+│   ├── undersea_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── undersea_wheel_frames
+│   │   ├── frame_replace.txt
+│   │   └── mod.txt
+│   ├── uw_switch_sfx
+│   │   └── mod.txt
+│   ├── uzi_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── valley_skybox
+│   │   ├── content.wad2
+│   │   ├── floor_edits.txt
+│   │   └── mod.txt
+│   ├── vegas_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   └── overwrite_0001.png
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   └── mod.txt
+│   ├── venice_textures
+│   │   ├── textures
+│   │   │   └── overwrite_0000.png
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── vilcabamba_door_sfx
+│   │   └── mod.txt
+│   ├── vilcabamba_textures
+│   │   ├── textures
+│   │   │   ├── overwrite_0000.png
+│   │   │   ├── overwrite_0001.png
+│   │   │   └── overwrite_0002.png
+│   │   ├── content.wad2
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   ├── room_edits.txt
+│   │   └── texture_edits.txt
+│   ├── wall_switch_sfx
+│   │   └── mod.txt
+│   ├── water_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── willsden_heli
+│   │   └── mod.txt
+│   ├── winston_model
+│   │   ├── tr1
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   └── 0014.wav
+│   │   │   └── content.wad2
+│   │   ├── tr2
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   └── 0014.wav
+│   │   │   └── content.wad2
+│   │   ├── tr3
+│   │   │   ├── samples
+│   │   │   │   ├── 0000.wav
+│   │   │   │   ├── 0001.wav
+│   │   │   │   ├── 0002.wav
+│   │   │   │   ├── 0003.wav
+│   │   │   │   ├── 0004.wav
+│   │   │   │   ├── 0005.wav
+│   │   │   │   ├── 0006.wav
+│   │   │   │   ├── 0007.wav
+│   │   │   │   ├── 0008.wav
+│   │   │   │   ├── 0009.wav
+│   │   │   │   ├── 0010.wav
+│   │   │   │   ├── 0011.wav
+│   │   │   │   ├── 0012.wav
+│   │   │   │   ├── 0013.wav
+│   │   │   │   └── 0014.wav
+│   │   │   └── content.wad2
+│   │   └── mod.txt
+│   ├── wreck_goon_sfx
+│   │   ├── samples
+│   │   │   └── 0000.wav
+│   │   └── mod.txt
+│   ├── wreck_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── wreck_plants
+│   │   ├── content.wad2
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   ├── xian_pickup_meshes
+│   │   ├── content.wad2
+│   │   └── mod.txt
+│   ├── xian_sfx
+│   │   └── mod.txt
+│   ├── xian_textures
+│   │   ├── content.wad2
+│   │   ├── frames.txt
+│   │   ├── mesh_edits.txt
+│   │   ├── mod.txt
+│   │   └── room_edits.txt
+│   └── zoo_textures
+│       ├── content.wad2
+│       ├── floor_edits.txt
+│       ├── mesh_edits.txt
+│       ├── mod.txt
+│       └── room_edits.txt
 ├── modules
 │   ├── ui
 │   │   ├── flat_menu
@@ -2987,653 +2938,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── peru.webp
     │   │   │   │   ├── title.webp
     │   │   │   │   └── title_og_alt.webp
-    │   │   │   ├── injections
-    │   │   │   │   ├── atlantis_door_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── atlantis_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   └── overwrite_0001.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── binoculars
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── bubbles
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cameras
-    │   │   │   │   │   ├── cat.txt
-    │   │   │   │   │   ├── egypt.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cat_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   ├── overwrite_0001.png
-    │   │   │   │   │   │   ├── overwrite_0002.png
-    │   │   │   │   │   │   ├── overwrite_0003.png
-    │   │   │   │   │   │   └── overwrite_0004.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edits.txt
-    │   │   │   │   │   └── texture_edits.txt
-    │   │   │   │   ├── cistern_plants
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cistern_skybox
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── colosseum_skybox
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── floor_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── controls_models
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crystal
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crystals
-    │   │   │   │   │   ├── cat.txt
-    │   │   │   │   │   ├── egypt.txt
-    │   │   │   │   │   ├── hive.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── stronghold.txt
-    │   │   │   │   ├── cut1_setup
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   ├── 0014.wav
-    │   │   │   │   │   │   ├── 0015.wav
-    │   │   │   │   │   │   ├── 0016.wav
-    │   │   │   │   │   │   ├── 0017.wav
-    │   │   │   │   │   │   ├── 0018.wav
-    │   │   │   │   │   │   ├── 0019.wav
-    │   │   │   │   │   │   ├── 0020.wav
-    │   │   │   │   │   │   ├── 0021.wav
-    │   │   │   │   │   │   ├── 0022.wav
-    │   │   │   │   │   │   ├── 0023.wav
-    │   │   │   │   │   │   ├── 0024.wav
-    │   │   │   │   │   │   ├── 0025.wav
-    │   │   │   │   │   │   ├── 0026.wav
-    │   │   │   │   │   │   ├── 0027.wav
-    │   │   │   │   │   │   ├── 0028.wav
-    │   │   │   │   │   │   ├── 0029.wav
-    │   │   │   │   │   │   ├── 0030.wav
-    │   │   │   │   │   │   ├── 0031.wav
-    │   │   │   │   │   │   ├── 0032.wav
-    │   │   │   │   │   │   ├── 0033.wav
-    │   │   │   │   │   │   ├── 0034.wav
-    │   │   │   │   │   │   ├── 0035.wav
-    │   │   │   │   │   │   ├── 0036.wav
-    │   │   │   │   │   │   ├── 0037.wav
-    │   │   │   │   │   │   ├── 0038.wav
-    │   │   │   │   │   │   ├── 0039.wav
-    │   │   │   │   │   │   └── 0040.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut2_setup
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   ├── 0014.wav
-    │   │   │   │   │   │   ├── 0015.wav
-    │   │   │   │   │   │   ├── 0016.wav
-    │   │   │   │   │   │   ├── 0017.wav
-    │   │   │   │   │   │   ├── 0018.wav
-    │   │   │   │   │   │   ├── 0019.wav
-    │   │   │   │   │   │   ├── 0020.wav
-    │   │   │   │   │   │   ├── 0021.wav
-    │   │   │   │   │   │   ├── 0022.wav
-    │   │   │   │   │   │   ├── 0023.wav
-    │   │   │   │   │   │   ├── 0024.wav
-    │   │   │   │   │   │   ├── 0025.wav
-    │   │   │   │   │   │   ├── 0026.wav
-    │   │   │   │   │   │   ├── 0027.wav
-    │   │   │   │   │   │   ├── 0028.wav
-    │   │   │   │   │   │   ├── 0029.wav
-    │   │   │   │   │   │   ├── 0030.wav
-    │   │   │   │   │   │   ├── 0031.wav
-    │   │   │   │   │   │   ├── 0032.wav
-    │   │   │   │   │   │   ├── 0033.wav
-    │   │   │   │   │   │   ├── 0034.wav
-    │   │   │   │   │   │   ├── 0035.wav
-    │   │   │   │   │   │   ├── 0036.wav
-    │   │   │   │   │   │   ├── 0037.wav
-    │   │   │   │   │   │   ├── 0038.wav
-    │   │   │   │   │   │   ├── 0039.wav
-    │   │   │   │   │   │   └── 0040.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut3_setup
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   ├── 0014.wav
-    │   │   │   │   │   │   ├── 0015.wav
-    │   │   │   │   │   │   ├── 0016.wav
-    │   │   │   │   │   │   ├── 0017.wav
-    │   │   │   │   │   │   ├── 0018.wav
-    │   │   │   │   │   │   ├── 0019.wav
-    │   │   │   │   │   │   ├── 0020.wav
-    │   │   │   │   │   │   ├── 0021.wav
-    │   │   │   │   │   │   ├── 0022.wav
-    │   │   │   │   │   │   ├── 0023.wav
-    │   │   │   │   │   │   ├── 0024.wav
-    │   │   │   │   │   │   ├── 0025.wav
-    │   │   │   │   │   │   ├── 0026.wav
-    │   │   │   │   │   │   ├── 0027.wav
-    │   │   │   │   │   │   ├── 0028.wav
-    │   │   │   │   │   │   ├── 0029.wav
-    │   │   │   │   │   │   ├── 0030.wav
-    │   │   │   │   │   │   ├── 0031.wav
-    │   │   │   │   │   │   ├── 0032.wav
-    │   │   │   │   │   │   ├── 0033.wav
-    │   │   │   │   │   │   ├── 0034.wav
-    │   │   │   │   │   │   ├── 0035.wav
-    │   │   │   │   │   │   ├── 0036.wav
-    │   │   │   │   │   │   ├── 0037.wav
-    │   │   │   │   │   │   ├── 0038.wav
-    │   │   │   │   │   │   ├── 0039.wav
-    │   │   │   │   │   │   └── 0040.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut3_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── cut4_setup
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   ├── 0014.wav
-    │   │   │   │   │   │   ├── 0015.wav
-    │   │   │   │   │   │   ├── 0016.wav
-    │   │   │   │   │   │   ├── 0017.wav
-    │   │   │   │   │   │   ├── 0018.wav
-    │   │   │   │   │   │   ├── 0019.wav
-    │   │   │   │   │   │   ├── 0020.wav
-    │   │   │   │   │   │   ├── 0021.wav
-    │   │   │   │   │   │   ├── 0022.wav
-    │   │   │   │   │   │   ├── 0023.wav
-    │   │   │   │   │   │   ├── 0024.wav
-    │   │   │   │   │   │   ├── 0025.wav
-    │   │   │   │   │   │   ├── 0026.wav
-    │   │   │   │   │   │   ├── 0027.wav
-    │   │   │   │   │   │   ├── 0028.wav
-    │   │   │   │   │   │   ├── 0029.wav
-    │   │   │   │   │   │   ├── 0030.wav
-    │   │   │   │   │   │   ├── 0031.wav
-    │   │   │   │   │   │   ├── 0032.wav
-    │   │   │   │   │   │   ├── 0033.wav
-    │   │   │   │   │   │   ├── 0034.wav
-    │   │   │   │   │   │   ├── 0035.wav
-    │   │   │   │   │   │   ├── 0036.wav
-    │   │   │   │   │   │   ├── 0037.wav
-    │   │   │   │   │   │   ├── 0038.wav
-    │   │   │   │   │   │   ├── 0039.wav
-    │   │   │   │   │   │   └── 0040.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut4_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── floor_edits.txt
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── door58_frames
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door59_frames
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door59_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door60_frames
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door61_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── egypt_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   ├── overwrite_0001.png
-    │   │   │   │   │   │   ├── overwrite_0002.png
-    │   │   │   │   │   │   └── overwrite_0003.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edits.txt
-    │   │   │   │   │   └── texture_edits.txt
-    │   │   │   │   ├── explosion
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── floor_data_fixes
-    │   │   │   │   │   ├── atlantis.txt
-    │   │   │   │   │   ├── cat.txt
-    │   │   │   │   │   ├── caves.txt
-    │   │   │   │   │   ├── cistern.txt
-    │   │   │   │   │   ├── colosseum.txt
-    │   │   │   │   │   ├── egypt.txt
-    │   │   │   │   │   ├── folly.txt
-    │   │   │   │   │   ├── hive.txt
-    │   │   │   │   │   ├── khamoon.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── obelisk.txt
-    │   │   │   │   │   ├── pyramid.txt
-    │   │   │   │   │   ├── qualopec.txt
-    │   │   │   │   │   ├── sanctuary.txt
-    │   │   │   │   │   ├── stronghold.txt
-    │   │   │   │   │   ├── tihocan.txt
-    │   │   │   │   │   └── valley.txt
-    │   │   │   │   ├── folly_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── font
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── gun_glow
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── inv_background
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── item_rotation_fixes
-    │   │   │   │   │   ├── atlantis.txt
-    │   │   │   │   │   ├── cat.txt
-    │   │   │   │   │   ├── caves.txt
-    │   │   │   │   │   ├── cistern.txt
-    │   │   │   │   │   ├── colosseum.txt
-    │   │   │   │   │   ├── egypt.txt
-    │   │   │   │   │   ├── folly.txt
-    │   │   │   │   │   ├── hive.txt
-    │   │   │   │   │   ├── khamoon.txt
-    │   │   │   │   │   ├── midas.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── obelisk.txt
-    │   │   │   │   │   ├── pyramid.txt
-    │   │   │   │   │   ├── qualopec.txt
-    │   │   │   │   │   ├── sanctuary.txt
-    │   │   │   │   │   ├── stronghold.txt
-    │   │   │   │   │   ├── tihocan.txt
-    │   │   │   │   │   ├── valley.txt
-    │   │   │   │   │   └── vilcabamba.txt
-    │   │   │   │   ├── item_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── khamoon_mummy
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── khamoon_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   ├── overwrite_0001.png
-    │   │   │   │   │   │   ├── overwrite_0002.png
-    │   │   │   │   │   │   └── overwrite_0003.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edits.txt
-    │   │   │   │   │   └── texture_edits.txt
-    │   │   │   │   ├── lara_animations
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   └── 0007.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_extra
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_feet_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   ├── 0014.wav
-    │   │   │   │   │   │   ├── 0015.wav
-    │   │   │   │   │   │   └── 0016.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_gym_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   ├── 0014.wav
-    │   │   │   │   │   │   ├── 0015.wav
-    │   │   │   │   │   │   ├── 0016.wav
-    │   │   │   │   │   │   ├── 0017.wav
-    │   │   │   │   │   │   ├── 0018.wav
-    │   │   │   │   │   │   ├── 0019.wav
-    │   │   │   │   │   │   └── 0020.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_outfits
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── meshfixes
-    │   │   │   │   │   ├── cat.txt
-    │   │   │   │   │   ├── egypt.txt
-    │   │   │   │   │   ├── khamoon.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── obelisk.txt
-    │   │   │   │   │   └── sanctuary.txt
-    │   │   │   │   ├── mines_door_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── mines_pushblocks
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── misc_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── obelisk_skybox
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── panther_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pda_model
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── photo
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pickup_aid
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── ps1_blend
-    │   │   │   │   │   ├── atlantis.txt
-    │   │   │   │   │   ├── cistern.txt
-    │   │   │   │   │   ├── colosseum.txt
-    │   │   │   │   │   ├── cut1.txt
-    │   │   │   │   │   ├── cut3.txt
-    │   │   │   │   │   ├── cut4.txt
-    │   │   │   │   │   ├── folly.txt
-    │   │   │   │   │   ├── gym.txt
-    │   │   │   │   │   ├── khamoon.txt
-    │   │   │   │   │   ├── midas.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── obelisk.txt
-    │   │   │   │   │   ├── pyramid.txt
-    │   │   │   │   │   ├── qualopec.txt
-    │   │   │   │   │   ├── sanctuary.txt
-    │   │   │   │   │   ├── tihocan.txt
-    │   │   │   │   │   ├── valley.txt
-    │   │   │   │   │   └── vilcabamba.txt
-    │   │   │   │   ├── qualopec_door_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── qualopec_textures
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   └── overwrite_0001.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── sanctuary_scion
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── scion_alignment
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── scion_collision
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── shimmy_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── skate_kid_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── sparks_gfx
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── sprite_alignment
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── texture_fixes
-    │   │   │   │   │   ├── caves
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       ├── overwrite_0001.png
-    │   │   │   │   │   │       └── overwrite_0002.png
-    │   │   │   │   │   ├── cistern
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── colosseum
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── folly
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── gym
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       └── overwrite_0000.png
-    │   │   │   │   │   ├── hive
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── midas
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       ├── overwrite_0001.png
-    │   │   │   │   │   │       ├── overwrite_0002.png
-    │   │   │   │   │   │       ├── overwrite_0003.png
-    │   │   │   │   │   │       ├── overwrite_0004.png
-    │   │   │   │   │   │       ├── overwrite_0005.png
-    │   │   │   │   │   │       ├── overwrite_0006.png
-    │   │   │   │   │   │       └── overwrite_0007.png
-    │   │   │   │   │   ├── mines
-    │   │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   │   └── overwrite_0001.png
-    │   │   │   │   │   │   └── palette.bin
-    │   │   │   │   │   ├── obelisk
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       ├── overwrite_0001.png
-    │   │   │   │   │   │       ├── overwrite_0002.png
-    │   │   │   │   │   │       ├── overwrite_0003.png
-    │   │   │   │   │   │       └── overwrite_0004.png
-    │   │   │   │   │   ├── pyramid
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── sanctuary
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── stronghold
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── tihocan
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── title
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       └── overwrite_0000.png
-    │   │   │   │   │   ├── valley
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       ├── overwrite_0000.png
-    │   │   │   │   │   │       └── overwrite_0001.png
-    │   │   │   │   │   ├── caves.txt
-    │   │   │   │   │   ├── cistern.txt
-    │   │   │   │   │   ├── colosseum.txt
-    │   │   │   │   │   ├── cut1.txt
-    │   │   │   │   │   ├── folly.txt
-    │   │   │   │   │   ├── gym.txt
-    │   │   │   │   │   ├── hive.txt
-    │   │   │   │   │   ├── midas.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── obelisk.txt
-    │   │   │   │   │   ├── pyramid.txt
-    │   │   │   │   │   ├── sanctuary.txt
-    │   │   │   │   │   ├── stronghold.txt
-    │   │   │   │   │   ├── tihocan.txt
-    │   │   │   │   │   ├── title.txt
-    │   │   │   │   │   └── valley.txt
-    │   │   │   │   ├── tihocan_skybox
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── uw_switch_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── uzi_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── valley_skybox
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── floor_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── vilcabamba_door_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── vilcabamba_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   ├── overwrite_0001.png
-    │   │   │   │   │   │   └── overwrite_0002.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   ├── room_edits.txt
-    │   │   │   │   │   └── texture_edits.txt
-    │   │   │   │   ├── wall_switch_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   └── winston_model
-    │   │   │   │       ├── samples
-    │   │   │   │       │   ├── 0000.wav
-    │   │   │   │       │   ├── 0001.wav
-    │   │   │   │       │   ├── 0002.wav
-    │   │   │   │       │   ├── 0003.wav
-    │   │   │   │       │   ├── 0004.wav
-    │   │   │   │       │   ├── 0005.wav
-    │   │   │   │       │   ├── 0006.wav
-    │   │   │   │       │   ├── 0007.wav
-    │   │   │   │       │   ├── 0008.wav
-    │   │   │   │       │   ├── 0009.wav
-    │   │   │   │       │   ├── 0010.wav
-    │   │   │   │       │   ├── 0011.wav
-    │   │   │   │       │   ├── 0012.wav
-    │   │   │   │       │   ├── 0013.wav
-    │   │   │   │       │   └── 0014.wav
-    │   │   │   │       ├── content.wad2
-    │   │   │   │       └── mod.txt
     │   │   │   ├── levels
     │   │   │   │   ├── cut1.phd
     │   │   │   │   ├── cut2.phd
@@ -3880,559 +3184,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── title_eu.webp
     │   │   │   │   ├── title_us.webp
     │   │   │   │   └── venice.webp
-    │   │   │   ├── injections
-    │   │   │   │   ├── barkhang_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── barkhang_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── barkhang_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── bartoli_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   └── overwrite_0000.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── binoculars
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── boat_bits
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── boat_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── breakable_tile_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   └── 0002.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cameras
-    │   │   │   │   │   ├── barkhang.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── diving.txt
-    │   │   │   │   │   ├── kingdom.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── wall.txt
-    │   │   │   │   │   └── wreck.txt
-    │   │   │   │   ├── coldwar_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── common_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── common_pickup_meshes_gm
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── controls_models
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crystal
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crystals
-    │   │   │   │   │   ├── barkhang.txt
-    │   │   │   │   │   ├── bartoli.txt
-    │   │   │   │   │   ├── catacombs.txt
-    │   │   │   │   │   ├── coldwar.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── diving.txt
-    │   │   │   │   │   ├── fathoms.txt
-    │   │   │   │   │   ├── floating.txt
-    │   │   │   │   │   ├── fools.txt
-    │   │   │   │   │   ├── furnace.txt
-    │   │   │   │   │   ├── kingdom.txt
-    │   │   │   │   │   ├── lair.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── opera.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   ├── rig.txt
-    │   │   │   │   │   ├── tibet.txt
-    │   │   │   │   │   ├── vegas.txt
-    │   │   │   │   │   ├── venice.txt
-    │   │   │   │   │   ├── wall.txt
-    │   │   │   │   │   ├── wreck.txt
-    │   │   │   │   │   └── xian.txt
-    │   │   │   │   ├── cut2_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut3_gunflash
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut3_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut3_textures
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   └── 0003.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── cut4_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut4_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── dagger_sprite
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── deck_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── deck_plants
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── detonator_lights
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── diving_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── diving_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   └── 0002.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── diving_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── door106_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door107_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door108_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door110_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── door111_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── explosion
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── fathoms_goon_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   └── 0012.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── fathoms_plants
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── floating_item_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── floating_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── floating_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── floor_edits.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   ├── room_edits.txt
-    │   │   │   │   │   └── vis_portal_edits.txt
-    │   │   │   │   ├── floor_data_fixes
-    │   │   │   │   │   ├── barkhang.txt
-    │   │   │   │   │   ├── catacombs.txt
-    │   │   │   │   │   ├── coldwar.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── floating.txt
-    │   │   │   │   │   ├── gym.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── opera.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   ├── tibet.txt
-    │   │   │   │   │   ├── vegas.txt
-    │   │   │   │   │   ├── venice.txt
-    │   │   │   │   │   ├── wreck.txt
-    │   │   │   │   │   └── xian.txt
-    │   │   │   │   ├── font
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── fools_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── furnace_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── guardian_death_commands
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── gym_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   └── 0002.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── gym_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   └── overwrite_0001.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── house_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── house_shower_frames
-    │   │   │   │   │   ├── cinematic_frames.bin
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── house_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   └── overwrite_0001.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── inv_background
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── item_rotation_fixes
-    │   │   │   │   │   ├── barkhang.txt
-    │   │   │   │   │   ├── catacombs.txt
-    │   │   │   │   │   ├── coldwar.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── diving.txt
-    │   │   │   │   │   ├── fathoms.txt
-    │   │   │   │   │   ├── floating.txt
-    │   │   │   │   │   ├── fools.txt
-    │   │   │   │   │   ├── furnace.txt
-    │   │   │   │   │   ├── house.txt
-    │   │   │   │   │   ├── kingdom.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── opera.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   ├── rig.txt
-    │   │   │   │   │   ├── tibet.txt
-    │   │   │   │   │   ├── vegas.txt
-    │   │   │   │   │   ├── venice.txt
-    │   │   │   │   │   ├── wall.txt
-    │   │   │   │   │   ├── wreck.txt
-    │   │   │   │   │   └── xian.txt
-    │   │   │   │   ├── lair_bartolipos
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lair_item_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_animations
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   └── 0002.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_extra
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_gym_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   └── 0005.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_house_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_outfits
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_rifle_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_vegas_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── living_deck_goon_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   └── 0002.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── living_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── living_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── loose_boards_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── misc_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── music_tracks
-    │   │   │   │   │   ├── barkhang.txt
-    │   │   │   │   │   ├── bartoli.txt
-    │   │   │   │   │   ├── catacombs.txt
-    │   │   │   │   │   ├── coldwar.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── diving.txt
-    │   │   │   │   │   ├── fathoms.txt
-    │   │   │   │   │   ├── floating.txt
-    │   │   │   │   │   ├── fools.txt
-    │   │   │   │   │   ├── furnace.txt
-    │   │   │   │   │   ├── gym.txt
-    │   │   │   │   │   ├── house.txt
-    │   │   │   │   │   ├── kingdom.txt
-    │   │   │   │   │   ├── lair.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── opera.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   ├── rig.txt
-    │   │   │   │   │   ├── tibet.txt
-    │   │   │   │   │   ├── vegas.txt
-    │   │   │   │   │   ├── venice.txt
-    │   │   │   │   │   ├── wall.txt
-    │   │   │   │   │   ├── wreck.txt
-    │   │   │   │   │   └── xian.txt
-    │   │   │   │   ├── objects
-    │   │   │   │   │   ├── coldwar.txt
-    │   │   │   │   │   ├── furnace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── opera_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── opera_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── pda_model
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── photo
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pickup_aid
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── portcullis_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   └── 0001.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── ps1_blend
-    │   │   │   │   │   ├── barkhang.txt
-    │   │   │   │   │   ├── bartoli.txt
-    │   │   │   │   │   ├── catacombs.txt
-    │   │   │   │   │   ├── cut3.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── diving.txt
-    │   │   │   │   │   ├── fathoms.txt
-    │   │   │   │   │   ├── floating.txt
-    │   │   │   │   │   ├── gym.txt
-    │   │   │   │   │   ├── house.txt
-    │   │   │   │   │   ├── lair.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── opera.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   ├── rig.txt
-    │   │   │   │   │   ├── tibet.txt
-    │   │   │   │   │   ├── title.txt
-    │   │   │   │   │   ├── venice.txt
-    │   │   │   │   │   ├── wall.txt
-    │   │   │   │   │   ├── wreck.txt
-    │   │   │   │   │   └── xian.txt
-    │   │   │   │   ├── rig_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── rig_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   └── overwrite_0000.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── scuba_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── seaweed_collision
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── secret_fd
-    │   │   │   │   │   ├── bartoli.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── fathoms.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   └── wreck.txt
-    │   │   │   │   ├── secret_models_gm
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── secret_models_og
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── shark_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── sparks_gfx
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── texture_fixes
-    │   │   │   │   │   ├── furnace
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       └── overwrite_0000.png
-    │   │   │   │   │   ├── wreck
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       └── overwrite_0000.png
-    │   │   │   │   │   ├── catacombs.txt
-    │   │   │   │   │   ├── cut2.txt
-    │   │   │   │   │   ├── deck.txt
-    │   │   │   │   │   ├── fathoms.txt
-    │   │   │   │   │   ├── fools.txt
-    │   │   │   │   │   ├── furnace.txt
-    │   │   │   │   │   ├── kingdom.txt
-    │   │   │   │   │   ├── lair.txt
-    │   │   │   │   │   ├── living.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── palace.txt
-    │   │   │   │   │   ├── title.txt
-    │   │   │   │   │   ├── wall.txt
-    │   │   │   │   │   └── wreck.txt
-    │   │   │   │   ├── tibet_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── vegas_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   ├── overwrite_0000.png
-    │   │   │   │   │   │   └── overwrite_0001.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── venice_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   └── overwrite_0000.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── wall_switch_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── winston_model
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   └── 0014.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── wreck_goon_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── wreck_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── wreck_plants
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── xian_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── xian_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   └── xian_textures
-    │   │   │   │       ├── content.wad2
-    │   │   │   │       ├── frames.txt
-    │   │   │   │       ├── mesh_edits.txt
-    │   │   │   │       ├── mod.txt
-    │   │   │   │       ├── room_edit_meta.txt
-    │   │   │   │       └── room_edits.txt
     │   │   │   ├── levels
     │   │   │   │   ├── assault.tr2
     │   │   │   │   ├── boat.tr2
@@ -4733,406 +3484,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── theend.webp
     │   │   │   │   ├── title_eu.webp
     │   │   │   │   └── title_us.webp
-    │   │   │   ├── injections
-    │   │   │   │   ├── alarm_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── aldwych_demo
-    │   │   │   │   │   ├── demo_data.bin
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── aldwych_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── animating_bounds
-    │   │   │   │   │   ├── aldwych.txt
-    │   │   │   │   │   ├── area51.txt
-    │   │   │   │   │   ├── cliff.txt
-    │   │   │   │   │   ├── coastal.txt
-    │   │   │   │   │   ├── compound.txt
-    │   │   │   │   │   ├── crash.txt
-    │   │   │   │   │   ├── ganges.txt
-    │   │   │   │   │   ├── luds.txt
-    │   │   │   │   │   ├── mines.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── nevada.txt
-    │   │   │   │   │   ├── stpaul.txt
-    │   │   │   │   │   ├── thames.txt
-    │   │   │   │   │   └── undersea.txt
-    │   │   │   │   ├── antarc_airlock
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── antarc_door134_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── antarc_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── antarc_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── antarc_wheel_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── area51_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── bat_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── binoculars
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cavern_door131_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cavern_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── city_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cliff_door132_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── coastal_airlock
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── coastal_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── coastal_spike_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── coastal_wheel_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── common_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── compound_cine
-    │   │   │   │   │   ├── cinematic_frames.bin
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── controls_models
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crash_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crash_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crystal
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── crystals
-    │   │   │   │   │   ├── cliff.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── reunion.txt
-    │   │   │   │   │   ├── scotland.txt
-    │   │   │   │   │   ├── undersea.txt
-    │   │   │   │   │   ├── willsden.txt
-    │   │   │   │   │   └── zoo.txt
-    │   │   │   │   ├── cut1_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut2_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut3_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut4_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut5_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut5_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── cut6_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── floor_edits.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut7_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut8_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut9_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── cut11_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── cut12_setup
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── drill_collision
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── fd
-    │   │   │   │   │   ├── aldwych.txt
-    │   │   │   │   │   ├── coastal.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── scotland.txt
-    │   │   │   │   │   ├── tinnos.txt
-    │   │   │   │   │   └── undersea.txt
-    │   │   │   │   ├── fish_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── flames
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── reunion.txt
-    │   │   │   │   │   └── tinnos.txt
-    │   │   │   │   ├── flamethrower_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── floor_data_fixes
-    │   │   │   │   │   ├── antarc.txt
-    │   │   │   │   │   ├── cavern.txt
-    │   │   │   │   │   ├── compound.txt
-    │   │   │   │   │   ├── gym.txt
-    │   │   │   │   │   ├── jungle.txt
-    │   │   │   │   │   ├── luds.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── thames.txt
-    │   │   │   │   ├── font
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── ganges_demo
-    │   │   │   │   │   ├── demo_data.bin
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── ganges_door131_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── globe_model
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── gym_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── gym_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── hiss_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── india_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── infada_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── inv_background
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── item_rotation_fixes
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── temple.txt
-    │   │   │   │   ├── jungle_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── lara_animations
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_extra
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   └── 0003.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_gym_guns
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   └── 0014.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_outfits
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_rifle_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── london_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── luds_diver_animation
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── madubu_spike_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── menu_artefacts
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── menu_artefacts_london
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── mines_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── floor_edits.txt
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   ├── mesh_edits.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── room_edit_meta.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── misc_sprites
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── nevada_demo
-    │   │   │   │   │   ├── demo_data.bin
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── nevada_door132_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── nevada_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── patrol
-    │   │   │   │   │   ├── area51.txt
-    │   │   │   │   │   ├── compound.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pda_model
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pickup_aid
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pickup_meshes
-    │   │   │   │   │   ├── cavern.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── puna.txt
-    │   │   │   │   ├── pipeman_sfx
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── rapids_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── scotland_sky
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── sparks_gfx
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── stpaul_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── frames.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── texture_fixes
-    │   │   │   │   │   ├── area51
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       └── overwrite_0000.png
-    │   │   │   │   │   ├── compound
-    │   │   │   │   │   │   └── textures
-    │   │   │   │   │   │       └── overwrite_0000.png
-    │   │   │   │   │   ├── aldwych.txt
-    │   │   │   │   │   ├── area51.txt
-    │   │   │   │   │   ├── cavern.txt
-    │   │   │   │   │   ├── caves.txt
-    │   │   │   │   │   ├── cliff.txt
-    │   │   │   │   │   ├── coastal.txt
-    │   │   │   │   │   ├── compound.txt
-    │   │   │   │   │   ├── crash.txt
-    │   │   │   │   │   ├── ganges.txt
-    │   │   │   │   │   ├── luds.txt
-    │   │   │   │   │   ├── madubu.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── nevada.txt
-    │   │   │   │   │   ├── puna.txt
-    │   │   │   │   │   ├── reunion.txt
-    │   │   │   │   │   ├── scotland.txt
-    │   │   │   │   │   ├── temple.txt
-    │   │   │   │   │   ├── thames.txt
-    │   │   │   │   │   ├── title.txt
-    │   │   │   │   │   ├── undersea.txt
-    │   │   │   │   │   └── willsden.txt
-    │   │   │   │   ├── tinnos_cameras
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── tinnos_textures
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── train
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── undersea.txt
-    │   │   │   │   │   └── zoo.txt
-    │   │   │   │   ├── undersea_animating_ext
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── undersea_objects
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── undersea_pickup_meshes
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── undersea_wheel_frames
-    │   │   │   │   │   ├── frame_replace.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── water_sfx
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── willsden_heli
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── winston_model
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   ├── 0004.wav
-    │   │   │   │   │   │   ├── 0005.wav
-    │   │   │   │   │   │   ├── 0006.wav
-    │   │   │   │   │   │   ├── 0007.wav
-    │   │   │   │   │   │   ├── 0008.wav
-    │   │   │   │   │   │   ├── 0009.wav
-    │   │   │   │   │   │   ├── 0010.wav
-    │   │   │   │   │   │   ├── 0011.wav
-    │   │   │   │   │   │   ├── 0012.wav
-    │   │   │   │   │   │   ├── 0013.wav
-    │   │   │   │   │   │   └── 0014.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   └── zoo_textures
-    │   │   │   │       ├── content.wad2
-    │   │   │   │       ├── floor_edits.txt
-    │   │   │   │       ├── mesh_edits.txt
-    │   │   │   │       ├── mod.txt
-    │   │   │   │       └── room_edits.txt
     │   │   │   ├── levels
     │   │   │   │   ├── antarc.tr2
     │   │   │   │   ├── area51.tr2
@@ -5328,94 +3679,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── strings-uk.json5
     │   │   │   └── strings.json5
     │   │   ├── tr4
-    │   │   │   ├── injections
-    │   │   │   │   ├── animating_bounds
-    │   │   │   │   │   ├── burial.txt
-    │   │   │   │   │   ├── guardian.txt
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── burial_textures
-    │   │   │   │   │   ├── textures
-    │   │   │   │   │   │   └── overwrite_0000.png
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   └── room_edits.txt
-    │   │   │   │   ├── controls_models
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── floor_data_fixes
-    │   │   │   │   │   ├── angkor.txt
-    │   │   │   │   │   ├── burial.txt
-    │   │   │   │   │   ├── guardian.txt
-    │   │   │   │   │   ├── karnak.txt
-    │   │   │   │   │   ├── lake.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── race.txt
-    │   │   │   │   │   ├── seth.txt
-    │   │   │   │   │   └── valley.txt
-    │   │   │   │   ├── font
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── guide_gun
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── henchman_jeep
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── hypostyle_jeep
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── inventory_models
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   └── 0000.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_animations
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── lara_outfits
-    │   │   │   │   │   ├── samples
-    │   │   │   │   │   │   ├── 0000.wav
-    │   │   │   │   │   │   ├── 0001.wav
-    │   │   │   │   │   │   ├── 0002.wav
-    │   │   │   │   │   │   ├── 0003.wav
-    │   │   │   │   │   │   └── 0004.wav
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── mastabas_torch
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── pickup_aid
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── semerkhet_bolt
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── shadow_sprite
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── shell_casings
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── sparks_gfx
-    │   │   │   │   │   ├── content.wad2
-    │   │   │   │   │   └── mod.txt
-    │   │   │   │   ├── texture_fixes
-    │   │   │   │   │   ├── alexandria.txt
-    │   │   │   │   │   ├── angkor.txt
-    │   │   │   │   │   ├── guardian.txt
-    │   │   │   │   │   ├── hypostyle.txt
-    │   │   │   │   │   ├── karnak.txt
-    │   │   │   │   │   ├── kv5.txt
-    │   │   │   │   │   ├── mod.txt
-    │   │   │   │   │   ├── race.txt
-    │   │   │   │   │   ├── semerkhet.txt
-    │   │   │   │   │   ├── seth.txt
-    │   │   │   │   │   └── valley.txt
-    │   │   │   │   └── title_textures
-    │   │   │   │       ├── textures
-    │   │   │   │       │   └── overwrite_0000.png
-    │   │   │   │       ├── content.wad2
-    │   │   │   │       ├── floor_edits.txt
-    │   │   │   │       ├── mesh_edits.txt
-    │   │   │   │       └── mod.txt
     │   │   │   ├── modules
     │   │   │   │   ├── cutscenes.lua
     │   │   │   │   ├── expanding_blocks.lua
@@ -5493,6 +3756,1645 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │       ├── strings-ru.json5
     │   │       ├── strings-uk.json5
     │   │       └── strings.json5
+    │   ├── mods
+    │   │   ├── alarm_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── aldwych_demo
+    │   │   │   ├── demo_data.bin
+    │   │   │   └── mod.txt
+    │   │   ├── aldwych_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── animating_bounds
+    │   │   │   ├── tr3
+    │   │   │   │   ├── aldwych.txt
+    │   │   │   │   ├── area51.txt
+    │   │   │   │   ├── cliff.txt
+    │   │   │   │   ├── coastal.txt
+    │   │   │   │   ├── compound.txt
+    │   │   │   │   ├── crash.txt
+    │   │   │   │   ├── ganges.txt
+    │   │   │   │   ├── luds.txt
+    │   │   │   │   ├── mines.txt
+    │   │   │   │   ├── nevada.txt
+    │   │   │   │   ├── stpaul.txt
+    │   │   │   │   ├── thames.txt
+    │   │   │   │   └── undersea.txt
+    │   │   │   ├── tr4
+    │   │   │   │   ├── burial.txt
+    │   │   │   │   └── guardian.txt
+    │   │   │   └── mod.txt
+    │   │   ├── antarc_airlock
+    │   │   │   └── mod.txt
+    │   │   ├── antarc_door134_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── antarc_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── antarc_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   └── mod.txt
+    │   │   ├── antarc_wheel_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── area51_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── atlantis_door_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   └── mod.txt
+    │   │   ├── atlantis_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   └── overwrite_0001.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── barkhang_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── barkhang_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── barkhang_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── bartoli_textures
+    │   │   │   ├── textures
+    │   │   │   │   └── overwrite_0000.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── bat_sprites
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── binoculars
+    │   │   │   ├── tr1
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   └── mesh_edits.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   └── mesh_edits.txt
+    │   │   │   ├── tr3
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   └── mesh_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── boat_bits
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── boat_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── breakable_tile_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   └── 0002.wav
+    │   │   │   └── mod.txt
+    │   │   ├── bubbles
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── burial_textures
+    │   │   │   ├── textures
+    │   │   │   │   └── overwrite_0000.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── cameras
+    │   │   │   ├── tr1
+    │   │   │   │   ├── cat.txt
+    │   │   │   │   ├── egypt.txt
+    │   │   │   │   └── mines.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── barkhang.txt
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── diving.txt
+    │   │   │   │   ├── kingdom.txt
+    │   │   │   │   ├── wall.txt
+    │   │   │   │   └── wreck.txt
+    │   │   │   └── mod.txt
+    │   │   ├── cat_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   ├── overwrite_0001.png
+    │   │   │   │   ├── overwrite_0002.png
+    │   │   │   │   ├── overwrite_0003.png
+    │   │   │   │   └── overwrite_0004.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── room_edits.txt
+    │   │   │   └── texture_edits.txt
+    │   │   ├── cavern_door131_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── cavern_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cistern_plants
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cistern_skybox
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── city_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   └── mod.txt
+    │   │   ├── cliff_door132_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── coastal_airlock
+    │   │   │   └── mod.txt
+    │   │   ├── coastal_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── coastal_spike_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── coastal_wheel_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── coldwar_textures
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── colosseum_skybox
+    │   │   │   ├── content.wad2
+    │   │   │   ├── floor_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── common_pickup_meshes
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── common_pickup_meshes_gm
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── compound_cine
+    │   │   │   ├── cinematic_frames.bin
+    │   │   │   └── mod.txt
+    │   │   ├── controls_models
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr4
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── crash_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── crash_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── crystal
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   └── 0000.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   └── 0000.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── crystal_items
+    │   │   │   ├── tr1
+    │   │   │   │   ├── cat.txt
+    │   │   │   │   ├── egypt.txt
+    │   │   │   │   ├── hive.txt
+    │   │   │   │   └── stronghold.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── barkhang.txt
+    │   │   │   │   ├── bartoli.txt
+    │   │   │   │   ├── catacombs.txt
+    │   │   │   │   ├── coldwar.txt
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── diving.txt
+    │   │   │   │   ├── fathoms.txt
+    │   │   │   │   ├── floating.txt
+    │   │   │   │   ├── fools.txt
+    │   │   │   │   ├── furnace.txt
+    │   │   │   │   ├── kingdom.txt
+    │   │   │   │   ├── lair.txt
+    │   │   │   │   ├── living.txt
+    │   │   │   │   ├── opera.txt
+    │   │   │   │   ├── palace.txt
+    │   │   │   │   ├── rig.txt
+    │   │   │   │   ├── tibet.txt
+    │   │   │   │   ├── vegas.txt
+    │   │   │   │   ├── venice.txt
+    │   │   │   │   ├── wall.txt
+    │   │   │   │   ├── wreck.txt
+    │   │   │   │   └── xian.txt
+    │   │   │   ├── tr3
+    │   │   │   │   ├── cliff.txt
+    │   │   │   │   ├── reunion.txt
+    │   │   │   │   ├── scotland.txt
+    │   │   │   │   ├── undersea.txt
+    │   │   │   │   ├── willsden.txt
+    │   │   │   │   └── zoo.txt
+    │   │   │   └── mod.txt
+    │   │   ├── cut1_setup
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   ├── 0014.wav
+    │   │   │   │   │   ├── 0015.wav
+    │   │   │   │   │   ├── 0016.wav
+    │   │   │   │   │   ├── 0017.wav
+    │   │   │   │   │   ├── 0018.wav
+    │   │   │   │   │   ├── 0019.wav
+    │   │   │   │   │   ├── 0020.wav
+    │   │   │   │   │   ├── 0021.wav
+    │   │   │   │   │   ├── 0022.wav
+    │   │   │   │   │   ├── 0023.wav
+    │   │   │   │   │   ├── 0024.wav
+    │   │   │   │   │   ├── 0025.wav
+    │   │   │   │   │   ├── 0026.wav
+    │   │   │   │   │   ├── 0027.wav
+    │   │   │   │   │   ├── 0028.wav
+    │   │   │   │   │   ├── 0029.wav
+    │   │   │   │   │   ├── 0030.wav
+    │   │   │   │   │   ├── 0031.wav
+    │   │   │   │   │   ├── 0032.wav
+    │   │   │   │   │   ├── 0033.wav
+    │   │   │   │   │   ├── 0034.wav
+    │   │   │   │   │   ├── 0035.wav
+    │   │   │   │   │   ├── 0036.wav
+    │   │   │   │   │   ├── 0037.wav
+    │   │   │   │   │   ├── 0038.wav
+    │   │   │   │   │   ├── 0039.wav
+    │   │   │   │   │   └── 0040.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut2_setup
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   ├── 0014.wav
+    │   │   │   │   │   ├── 0015.wav
+    │   │   │   │   │   ├── 0016.wav
+    │   │   │   │   │   ├── 0017.wav
+    │   │   │   │   │   ├── 0018.wav
+    │   │   │   │   │   ├── 0019.wav
+    │   │   │   │   │   ├── 0020.wav
+    │   │   │   │   │   ├── 0021.wav
+    │   │   │   │   │   ├── 0022.wav
+    │   │   │   │   │   ├── 0023.wav
+    │   │   │   │   │   ├── 0024.wav
+    │   │   │   │   │   ├── 0025.wav
+    │   │   │   │   │   ├── 0026.wav
+    │   │   │   │   │   ├── 0027.wav
+    │   │   │   │   │   ├── 0028.wav
+    │   │   │   │   │   ├── 0029.wav
+    │   │   │   │   │   ├── 0030.wav
+    │   │   │   │   │   ├── 0031.wav
+    │   │   │   │   │   ├── 0032.wav
+    │   │   │   │   │   ├── 0033.wav
+    │   │   │   │   │   ├── 0034.wav
+    │   │   │   │   │   ├── 0035.wav
+    │   │   │   │   │   ├── 0036.wav
+    │   │   │   │   │   ├── 0037.wav
+    │   │   │   │   │   ├── 0038.wav
+    │   │   │   │   │   ├── 0039.wav
+    │   │   │   │   │   └── 0040.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut3_gunflash
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut3_setup
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   ├── 0014.wav
+    │   │   │   │   │   ├── 0015.wav
+    │   │   │   │   │   ├── 0016.wav
+    │   │   │   │   │   ├── 0017.wav
+    │   │   │   │   │   ├── 0018.wav
+    │   │   │   │   │   ├── 0019.wav
+    │   │   │   │   │   ├── 0020.wav
+    │   │   │   │   │   ├── 0021.wav
+    │   │   │   │   │   ├── 0022.wav
+    │   │   │   │   │   ├── 0023.wav
+    │   │   │   │   │   ├── 0024.wav
+    │   │   │   │   │   ├── 0025.wav
+    │   │   │   │   │   ├── 0026.wav
+    │   │   │   │   │   ├── 0027.wav
+    │   │   │   │   │   ├── 0028.wav
+    │   │   │   │   │   ├── 0029.wav
+    │   │   │   │   │   ├── 0030.wav
+    │   │   │   │   │   ├── 0031.wav
+    │   │   │   │   │   ├── 0032.wav
+    │   │   │   │   │   ├── 0033.wav
+    │   │   │   │   │   ├── 0034.wav
+    │   │   │   │   │   ├── 0035.wav
+    │   │   │   │   │   ├── 0036.wav
+    │   │   │   │   │   ├── 0037.wav
+    │   │   │   │   │   ├── 0038.wav
+    │   │   │   │   │   ├── 0039.wav
+    │   │   │   │   │   └── 0040.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut3_textures
+    │   │   │   ├── tr1
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   ├── frames.txt
+    │   │   │   │   └── room_edits.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   └── 0003.wav
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   └── room_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── cut4_setup
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   ├── 0014.wav
+    │   │   │   │   │   ├── 0015.wav
+    │   │   │   │   │   ├── 0016.wav
+    │   │   │   │   │   ├── 0017.wav
+    │   │   │   │   │   ├── 0018.wav
+    │   │   │   │   │   ├── 0019.wav
+    │   │   │   │   │   ├── 0020.wav
+    │   │   │   │   │   ├── 0021.wav
+    │   │   │   │   │   ├── 0022.wav
+    │   │   │   │   │   ├── 0023.wav
+    │   │   │   │   │   ├── 0024.wav
+    │   │   │   │   │   ├── 0025.wav
+    │   │   │   │   │   ├── 0026.wav
+    │   │   │   │   │   ├── 0027.wav
+    │   │   │   │   │   ├── 0028.wav
+    │   │   │   │   │   ├── 0029.wav
+    │   │   │   │   │   ├── 0030.wav
+    │   │   │   │   │   ├── 0031.wav
+    │   │   │   │   │   ├── 0032.wav
+    │   │   │   │   │   ├── 0033.wav
+    │   │   │   │   │   ├── 0034.wav
+    │   │   │   │   │   ├── 0035.wav
+    │   │   │   │   │   ├── 0036.wav
+    │   │   │   │   │   ├── 0037.wav
+    │   │   │   │   │   ├── 0038.wav
+    │   │   │   │   │   ├── 0039.wav
+    │   │   │   │   │   └── 0040.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut4_textures
+    │   │   │   ├── tr1
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   ├── floor_edits.txt
+    │   │   │   │   ├── frames.txt
+    │   │   │   │   └── room_edits.txt
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut5_setup
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut5_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── cut6_setup
+    │   │   │   ├── content.wad2
+    │   │   │   ├── floor_edits.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── cut7_setup
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut8_setup
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut9_setup
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── cut11_setup
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── cut12_setup
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── dagger_sprite
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── deck_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── deck_plants
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── detonator_lights
+    │   │   │   └── mod.txt
+    │   │   ├── diving_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── diving_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   └── 0002.wav
+    │   │   │   └── mod.txt
+    │   │   ├── diving_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── door58_frames
+    │   │   │   └── mod.txt
+    │   │   ├── door59_frames
+    │   │   │   └── mod.txt
+    │   │   ├── door59_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── door60_frames
+    │   │   │   └── mod.txt
+    │   │   ├── door61_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── door106_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── door107_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── door108_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── door110_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── door111_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── drill_collision
+    │   │   │   └── mod.txt
+    │   │   ├── egypt_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   ├── overwrite_0001.png
+    │   │   │   │   ├── overwrite_0002.png
+    │   │   │   │   └── overwrite_0003.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── room_edits.txt
+    │   │   │   └── texture_edits.txt
+    │   │   ├── explosion
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   └── 0000.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── fathoms_goon_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   ├── 0002.wav
+    │   │   │   │   ├── 0003.wav
+    │   │   │   │   ├── 0004.wav
+    │   │   │   │   ├── 0005.wav
+    │   │   │   │   ├── 0006.wav
+    │   │   │   │   ├── 0007.wav
+    │   │   │   │   ├── 0008.wav
+    │   │   │   │   ├── 0009.wav
+    │   │   │   │   ├── 0010.wav
+    │   │   │   │   ├── 0011.wav
+    │   │   │   │   └── 0012.wav
+    │   │   │   └── mod.txt
+    │   │   ├── fathoms_plants
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── fish_sprites
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── flames
+    │   │   │   ├── mod.txt
+    │   │   │   ├── reunion.txt
+    │   │   │   └── tinnos.txt
+    │   │   ├── flamethrower_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── floating_item_sprites
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── floating_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── floating_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── floor_edits.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── room_edits.txt
+    │   │   │   └── vis_portal_edits.txt
+    │   │   ├── floor_data
+    │   │   │   ├── aldwych.txt
+    │   │   │   ├── coastal.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── scotland.txt
+    │   │   │   ├── tinnos.txt
+    │   │   │   └── undersea.txt
+    │   │   ├── floor_data_fixes
+    │   │   │   ├── tr1
+    │   │   │   │   ├── atlantis.txt
+    │   │   │   │   ├── cat.txt
+    │   │   │   │   ├── caves.txt
+    │   │   │   │   ├── cistern.txt
+    │   │   │   │   ├── colosseum.txt
+    │   │   │   │   ├── egypt.txt
+    │   │   │   │   ├── folly.txt
+    │   │   │   │   ├── hive.txt
+    │   │   │   │   ├── khamoon.txt
+    │   │   │   │   ├── mines.txt
+    │   │   │   │   ├── obelisk.txt
+    │   │   │   │   ├── pyramid.txt
+    │   │   │   │   ├── qualopec.txt
+    │   │   │   │   ├── sanctuary.txt
+    │   │   │   │   ├── stronghold.txt
+    │   │   │   │   ├── tihocan.txt
+    │   │   │   │   └── valley.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── barkhang.txt
+    │   │   │   │   ├── catacombs.txt
+    │   │   │   │   ├── coldwar.txt
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── floating.txt
+    │   │   │   │   ├── gym.txt
+    │   │   │   │   ├── living.txt
+    │   │   │   │   ├── opera.txt
+    │   │   │   │   ├── palace.txt
+    │   │   │   │   ├── tibet.txt
+    │   │   │   │   ├── vegas.txt
+    │   │   │   │   ├── venice.txt
+    │   │   │   │   ├── wreck.txt
+    │   │   │   │   └── xian.txt
+    │   │   │   ├── tr3
+    │   │   │   │   ├── antarc.txt
+    │   │   │   │   ├── cavern.txt
+    │   │   │   │   ├── compound.txt
+    │   │   │   │   ├── gym.txt
+    │   │   │   │   ├── jungle.txt
+    │   │   │   │   ├── luds.txt
+    │   │   │   │   └── thames.txt
+    │   │   │   ├── tr4
+    │   │   │   │   ├── angkor.txt
+    │   │   │   │   ├── burial.txt
+    │   │   │   │   ├── guardian.txt
+    │   │   │   │   ├── karnak.txt
+    │   │   │   │   ├── lake.txt
+    │   │   │   │   ├── race.txt
+    │   │   │   │   ├── seth.txt
+    │   │   │   │   └── valley.txt
+    │   │   │   └── mod.txt
+    │   │   ├── folly_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── font
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr4
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── fools_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── furnace_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── ganges_demo
+    │   │   │   ├── demo_data.bin
+    │   │   │   └── mod.txt
+    │   │   ├── ganges_door131_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── globe_model
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── guardian_death_commands
+    │   │   │   └── mod.txt
+    │   │   ├── guide_gun
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── gun_glow
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── gym_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   └── 0002.wav
+    │   │   │   └── mod.txt
+    │   │   ├── gym_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── gym_textures
+    │   │   │   ├── tr2
+    │   │   │   │   ├── textures
+    │   │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   │   └── overwrite_0001.png
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   ├── frames.txt
+    │   │   │   │   ├── mesh_edits.txt
+    │   │   │   │   └── room_edits.txt
+    │   │   │   ├── tr3
+    │   │   │   │   ├── content.wad2
+    │   │   │   │   ├── frames.txt
+    │   │   │   │   ├── mesh_edits.txt
+    │   │   │   │   └── room_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── hiss_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── house_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   ├── 0002.wav
+    │   │   │   │   ├── 0003.wav
+    │   │   │   │   └── 0004.wav
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── house_shower_frames
+    │   │   │   ├── cinematic_frames.bin
+    │   │   │   └── mod.txt
+    │   │   ├── house_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   └── overwrite_0001.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── hypostyle_jeep
+    │   │   │   └── mod.txt
+    │   │   ├── india_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── infada_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── inv_background
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── inventory_models
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── item_rotation_fixes
+    │   │   │   ├── tr1
+    │   │   │   │   ├── atlantis.txt
+    │   │   │   │   ├── cat.txt
+    │   │   │   │   ├── caves.txt
+    │   │   │   │   ├── cistern.txt
+    │   │   │   │   ├── colosseum.txt
+    │   │   │   │   ├── egypt.txt
+    │   │   │   │   ├── folly.txt
+    │   │   │   │   ├── hive.txt
+    │   │   │   │   ├── khamoon.txt
+    │   │   │   │   ├── midas.txt
+    │   │   │   │   ├── mines.txt
+    │   │   │   │   ├── obelisk.txt
+    │   │   │   │   ├── pyramid.txt
+    │   │   │   │   ├── qualopec.txt
+    │   │   │   │   ├── sanctuary.txt
+    │   │   │   │   ├── stronghold.txt
+    │   │   │   │   ├── tihocan.txt
+    │   │   │   │   ├── valley.txt
+    │   │   │   │   └── vilcabamba.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── barkhang.txt
+    │   │   │   │   ├── catacombs.txt
+    │   │   │   │   ├── coldwar.txt
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── diving.txt
+    │   │   │   │   ├── fathoms.txt
+    │   │   │   │   ├── floating.txt
+    │   │   │   │   ├── fools.txt
+    │   │   │   │   ├── furnace.txt
+    │   │   │   │   ├── house.txt
+    │   │   │   │   ├── kingdom.txt
+    │   │   │   │   ├── living.txt
+    │   │   │   │   ├── opera.txt
+    │   │   │   │   ├── palace.txt
+    │   │   │   │   ├── rig.txt
+    │   │   │   │   ├── tibet.txt
+    │   │   │   │   ├── vegas.txt
+    │   │   │   │   ├── venice.txt
+    │   │   │   │   ├── wall.txt
+    │   │   │   │   ├── wreck.txt
+    │   │   │   │   └── xian.txt
+    │   │   │   ├── tr3
+    │   │   │   │   └── temple.txt
+    │   │   │   └── mod.txt
+    │   │   ├── item_sprites
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── jungle_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── khamoon_mummy
+    │   │   │   └── mod.txt
+    │   │   ├── khamoon_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   ├── overwrite_0001.png
+    │   │   │   │   ├── overwrite_0002.png
+    │   │   │   │   └── overwrite_0003.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── room_edits.txt
+    │   │   │   └── texture_edits.txt
+    │   │   ├── lair_bartolipos
+    │   │   │   └── mod.txt
+    │   │   ├── lair_item_sprites
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_animations
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   └── 0007.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   └── 0002.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   ├── samples
+    │   │   │   │   │   └── 0000.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr4
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_extra
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_feet_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   ├── 0002.wav
+    │   │   │   │   ├── 0003.wav
+    │   │   │   │   └── 0004.wav
+    │   │   │   └── mod.txt
+    │   │   ├── lara_guns
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   ├── 0014.wav
+    │   │   │   │   │   ├── 0015.wav
+    │   │   │   │   │   └── 0016.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   └── 0004.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   └── 0003.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_gym_guns
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   ├── 0014.wav
+    │   │   │   │   │   ├── 0015.wav
+    │   │   │   │   │   ├── 0016.wav
+    │   │   │   │   │   ├── 0017.wav
+    │   │   │   │   │   ├── 0018.wav
+    │   │   │   │   │   ├── 0019.wav
+    │   │   │   │   │   └── 0020.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   └── 0005.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   └── 0014.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_house_guns
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   ├── 0002.wav
+    │   │   │   │   ├── 0003.wav
+    │   │   │   │   └── 0004.wav
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_outfits
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   └── 0004.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   └── 0004.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   └── 0004.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr4
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   └── 0004.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── lara_rifle_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── lara_vegas_guns
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   ├── 0002.wav
+    │   │   │   │   ├── 0003.wav
+    │   │   │   │   └── 0004.wav
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── living_deck_goon_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   ├── 0001.wav
+    │   │   │   │   └── 0002.wav
+    │   │   │   └── mod.txt
+    │   │   ├── living_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── living_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   └── mod.txt
+    │   │   ├── london_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── loose_boards_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── luds_diver_animation
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── madubu_spike_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── mastabas_torch
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── menu_artefacts
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── menu_artefacts_london
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── mesh_fixes
+    │   │   │   ├── cat.txt
+    │   │   │   ├── egypt.txt
+    │   │   │   ├── khamoon.txt
+    │   │   │   ├── mines.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── obelisk.txt
+    │   │   │   └── sanctuary.txt
+    │   │   ├── mines_door_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   └── mod.txt
+    │   │   ├── mines_pushblocks
+    │   │   │   └── mod.txt
+    │   │   ├── mines_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── floor_edits.txt
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── misc_sprites
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── music_tracks
+    │   │   │   ├── barkhang.txt
+    │   │   │   ├── bartoli.txt
+    │   │   │   ├── catacombs.txt
+    │   │   │   ├── coldwar.txt
+    │   │   │   ├── deck.txt
+    │   │   │   ├── diving.txt
+    │   │   │   ├── fathoms.txt
+    │   │   │   ├── floating.txt
+    │   │   │   ├── fools.txt
+    │   │   │   ├── furnace.txt
+    │   │   │   ├── gym.txt
+    │   │   │   ├── house.txt
+    │   │   │   ├── kingdom.txt
+    │   │   │   ├── lair.txt
+    │   │   │   ├── living.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── opera.txt
+    │   │   │   ├── palace.txt
+    │   │   │   ├── rig.txt
+    │   │   │   ├── tibet.txt
+    │   │   │   ├── vegas.txt
+    │   │   │   ├── venice.txt
+    │   │   │   ├── wall.txt
+    │   │   │   ├── wreck.txt
+    │   │   │   └── xian.txt
+    │   │   ├── nevada_demo
+    │   │   │   ├── demo_data.bin
+    │   │   │   ├── frames.txt
+    │   │   │   └── mod.txt
+    │   │   ├── nevada_door132_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── nevada_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── obelisk_skybox
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── object_types
+    │   │   │   ├── tr2
+    │   │   │   │   ├── coldwar.txt
+    │   │   │   │   └── furnace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── opera_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   └── mod.txt
+    │   │   ├── opera_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── ora_dagger_bounds
+    │   │   │   ├── cavern.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── puna.txt
+    │   │   ├── panther_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── patrol_routes
+    │   │   │   ├── area51.txt
+    │   │   │   ├── compound.txt
+    │   │   │   └── mod.txt
+    │   │   ├── pda_model
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── photo
+    │   │   │   ├── tr1
+    │   │   │   │   └── samples
+    │   │   │   │       └── 0000.wav
+    │   │   │   ├── tr2
+    │   │   │   │   └── samples
+    │   │   │   │       └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── pickup_aid
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr4
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── pipeman_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── portcullis_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   └── mod.txt
+    │   │   ├── ps1_blend
+    │   │   │   ├── tr1
+    │   │   │   │   ├── atlantis.txt
+    │   │   │   │   ├── cistern.txt
+    │   │   │   │   ├── colosseum.txt
+    │   │   │   │   ├── cut1.txt
+    │   │   │   │   ├── cut3.txt
+    │   │   │   │   ├── cut4.txt
+    │   │   │   │   ├── folly.txt
+    │   │   │   │   ├── gym.txt
+    │   │   │   │   ├── khamoon.txt
+    │   │   │   │   ├── midas.txt
+    │   │   │   │   ├── mines.txt
+    │   │   │   │   ├── obelisk.txt
+    │   │   │   │   ├── pyramid.txt
+    │   │   │   │   ├── qualopec.txt
+    │   │   │   │   ├── sanctuary.txt
+    │   │   │   │   ├── tihocan.txt
+    │   │   │   │   ├── valley.txt
+    │   │   │   │   └── vilcabamba.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── barkhang.txt
+    │   │   │   │   ├── bartoli.txt
+    │   │   │   │   ├── catacombs.txt
+    │   │   │   │   ├── cut3.txt
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── diving.txt
+    │   │   │   │   ├── fathoms.txt
+    │   │   │   │   ├── floating.txt
+    │   │   │   │   ├── gym.txt
+    │   │   │   │   ├── house.txt
+    │   │   │   │   ├── lair.txt
+    │   │   │   │   ├── living.txt
+    │   │   │   │   ├── opera.txt
+    │   │   │   │   ├── palace.txt
+    │   │   │   │   ├── rig.txt
+    │   │   │   │   ├── tibet.txt
+    │   │   │   │   ├── title.txt
+    │   │   │   │   ├── venice.txt
+    │   │   │   │   ├── wall.txt
+    │   │   │   │   ├── wreck.txt
+    │   │   │   │   └── xian.txt
+    │   │   │   └── mod.txt
+    │   │   ├── qualopec_door_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── qualopec_textures
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   └── overwrite_0001.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── rapids_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── rig_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── rig_textures
+    │   │   │   ├── textures
+    │   │   │   │   └── overwrite_0000.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── sanctuary_scion
+    │   │   │   └── mod.txt
+    │   │   ├── scion_alignment
+    │   │   │   └── mod.txt
+    │   │   ├── scion_collision
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── scotland_sky
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── scuba_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── seaweed_collision
+    │   │   │   └── mod.txt
+    │   │   ├── secret_models_gm
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── secret_models_og
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── secret_triggers
+    │   │   │   ├── bartoli.txt
+    │   │   │   ├── deck.txt
+    │   │   │   ├── fathoms.txt
+    │   │   │   ├── living.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── palace.txt
+    │   │   │   └── wreck.txt
+    │   │   ├── semerkhet_bolt
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── shadow_sprite
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── shark_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── shell_casings
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── shimmy_sfx
+    │   │   │   ├── samples
+    │   │   │   │   ├── 0000.wav
+    │   │   │   │   └── 0001.wav
+    │   │   │   └── mod.txt
+    │   │   ├── skate_kid_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── sparks_gfx
+    │   │   │   ├── tr1
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr4
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── sprite_alignment
+    │   │   │   └── mod.txt
+    │   │   ├── stpaul_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   └── mod.txt
+    │   │   ├── texture_fixes
+    │   │   │   ├── tr1
+    │   │   │   │   ├── caves
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       ├── overwrite_0001.png
+    │   │   │   │   │       └── overwrite_0002.png
+    │   │   │   │   ├── cistern
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── colosseum
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── folly
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── gym
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       └── overwrite_0000.png
+    │   │   │   │   ├── hive
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── midas
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       ├── overwrite_0001.png
+    │   │   │   │   │       ├── overwrite_0002.png
+    │   │   │   │   │       ├── overwrite_0003.png
+    │   │   │   │   │       ├── overwrite_0004.png
+    │   │   │   │   │       ├── overwrite_0005.png
+    │   │   │   │   │       ├── overwrite_0006.png
+    │   │   │   │   │       └── overwrite_0007.png
+    │   │   │   │   ├── mines
+    │   │   │   │   │   ├── textures
+    │   │   │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   │   │   └── overwrite_0001.png
+    │   │   │   │   │   └── palette.bin
+    │   │   │   │   ├── obelisk
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       ├── overwrite_0001.png
+    │   │   │   │   │       ├── overwrite_0002.png
+    │   │   │   │   │       ├── overwrite_0003.png
+    │   │   │   │   │       └── overwrite_0004.png
+    │   │   │   │   ├── pyramid
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── sanctuary
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── stronghold
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── tihocan
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── title
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       └── overwrite_0000.png
+    │   │   │   │   ├── valley
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       ├── overwrite_0000.png
+    │   │   │   │   │       └── overwrite_0001.png
+    │   │   │   │   ├── caves.txt
+    │   │   │   │   ├── cistern.txt
+    │   │   │   │   ├── colosseum.txt
+    │   │   │   │   ├── cut1.txt
+    │   │   │   │   ├── folly.txt
+    │   │   │   │   ├── gym.txt
+    │   │   │   │   ├── hive.txt
+    │   │   │   │   ├── midas.txt
+    │   │   │   │   ├── mines.txt
+    │   │   │   │   ├── obelisk.txt
+    │   │   │   │   ├── pyramid.txt
+    │   │   │   │   ├── sanctuary.txt
+    │   │   │   │   ├── stronghold.txt
+    │   │   │   │   ├── tihocan.txt
+    │   │   │   │   ├── title.txt
+    │   │   │   │   └── valley.txt
+    │   │   │   ├── tr2
+    │   │   │   │   ├── furnace
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       └── overwrite_0000.png
+    │   │   │   │   ├── wreck
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       └── overwrite_0000.png
+    │   │   │   │   ├── catacombs.txt
+    │   │   │   │   ├── cut2.txt
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── fathoms.txt
+    │   │   │   │   ├── fools.txt
+    │   │   │   │   ├── furnace.txt
+    │   │   │   │   ├── kingdom.txt
+    │   │   │   │   ├── lair.txt
+    │   │   │   │   ├── living.txt
+    │   │   │   │   ├── palace.txt
+    │   │   │   │   ├── title.txt
+    │   │   │   │   ├── wall.txt
+    │   │   │   │   └── wreck.txt
+    │   │   │   ├── tr3
+    │   │   │   │   ├── area51
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       └── overwrite_0000.png
+    │   │   │   │   ├── compound
+    │   │   │   │   │   └── textures
+    │   │   │   │   │       └── overwrite_0000.png
+    │   │   │   │   ├── aldwych.txt
+    │   │   │   │   ├── area51.txt
+    │   │   │   │   ├── cavern.txt
+    │   │   │   │   ├── caves.txt
+    │   │   │   │   ├── cliff.txt
+    │   │   │   │   ├── coastal.txt
+    │   │   │   │   ├── compound.txt
+    │   │   │   │   ├── crash.txt
+    │   │   │   │   ├── ganges.txt
+    │   │   │   │   ├── luds.txt
+    │   │   │   │   ├── madubu.txt
+    │   │   │   │   ├── nevada.txt
+    │   │   │   │   ├── puna.txt
+    │   │   │   │   ├── reunion.txt
+    │   │   │   │   ├── scotland.txt
+    │   │   │   │   ├── temple.txt
+    │   │   │   │   ├── thames.txt
+    │   │   │   │   ├── title.txt
+    │   │   │   │   ├── undersea.txt
+    │   │   │   │   └── willsden.txt
+    │   │   │   ├── tr4
+    │   │   │   │   ├── alexandria.txt
+    │   │   │   │   ├── angkor.txt
+    │   │   │   │   ├── guardian.txt
+    │   │   │   │   ├── hypostyle.txt
+    │   │   │   │   ├── karnak.txt
+    │   │   │   │   ├── kv5.txt
+    │   │   │   │   ├── race.txt
+    │   │   │   │   ├── semerkhet.txt
+    │   │   │   │   ├── seth.txt
+    │   │   │   │   └── valley.txt
+    │   │   │   └── mod.txt
+    │   │   ├── tibet_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── tihocan_skybox
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── tinnos_cameras
+    │   │   │   └── mod.txt
+    │   │   ├── tinnos_textures
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── title_textures
+    │   │   │   ├── textures
+    │   │   │   │   └── overwrite_0000.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── floor_edits.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── train_speed
+    │   │   │   ├── mod.txt
+    │   │   │   ├── undersea.txt
+    │   │   │   └── zoo.txt
+    │   │   ├── undersea_animating_ext
+    │   │   │   └── mod.txt
+    │   │   ├── undersea_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── undersea_wheel_frames
+    │   │   │   ├── frame_replace.txt
+    │   │   │   └── mod.txt
+    │   │   ├── uw_switch_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── uzi_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── valley_skybox
+    │   │   │   ├── content.wad2
+    │   │   │   ├── floor_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── vegas_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   └── overwrite_0001.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   └── mod.txt
+    │   │   ├── venice_textures
+    │   │   │   ├── textures
+    │   │   │   │   └── overwrite_0000.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── vilcabamba_door_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── vilcabamba_textures
+    │   │   │   ├── textures
+    │   │   │   │   ├── overwrite_0000.png
+    │   │   │   │   ├── overwrite_0001.png
+    │   │   │   │   └── overwrite_0002.png
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   ├── room_edits.txt
+    │   │   │   └── texture_edits.txt
+    │   │   ├── wall_switch_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── water_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── willsden_heli
+    │   │   │   └── mod.txt
+    │   │   ├── winston_model
+    │   │   │   ├── tr1
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   └── 0014.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   └── 0014.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   ├── tr3
+    │   │   │   │   ├── samples
+    │   │   │   │   │   ├── 0000.wav
+    │   │   │   │   │   ├── 0001.wav
+    │   │   │   │   │   ├── 0002.wav
+    │   │   │   │   │   ├── 0003.wav
+    │   │   │   │   │   ├── 0004.wav
+    │   │   │   │   │   ├── 0005.wav
+    │   │   │   │   │   ├── 0006.wav
+    │   │   │   │   │   ├── 0007.wav
+    │   │   │   │   │   ├── 0008.wav
+    │   │   │   │   │   ├── 0009.wav
+    │   │   │   │   │   ├── 0010.wav
+    │   │   │   │   │   ├── 0011.wav
+    │   │   │   │   │   ├── 0012.wav
+    │   │   │   │   │   ├── 0013.wav
+    │   │   │   │   │   └── 0014.wav
+    │   │   │   │   └── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── wreck_goon_sfx
+    │   │   │   ├── samples
+    │   │   │   │   └── 0000.wav
+    │   │   │   └── mod.txt
+    │   │   ├── wreck_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── wreck_plants
+    │   │   │   ├── content.wad2
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   ├── xian_pickup_meshes
+    │   │   │   ├── content.wad2
+    │   │   │   └── mod.txt
+    │   │   ├── xian_sfx
+    │   │   │   └── mod.txt
+    │   │   ├── xian_textures
+    │   │   │   ├── content.wad2
+    │   │   │   ├── frames.txt
+    │   │   │   ├── mesh_edits.txt
+    │   │   │   ├── mod.txt
+    │   │   │   └── room_edits.txt
+    │   │   └── zoo_textures
+    │   │       ├── content.wad2
+    │   │       ├── floor_edits.txt
+    │   │       ├── mesh_edits.txt
+    │   │       ├── mod.txt
+    │   │       └── room_edits.txt
     │   ├── modules
     │   │   ├── ui
     │   │   │   ├── flat_menu

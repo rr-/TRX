@@ -1,0 +1,13 @@
+id("atlantis_door_sfx")
+
+game(tr1)
+
+level("level10b.phd", hash=0x3cc48210b66d5ad2)
+level("level10c.phd", hash=0xefd889d4087838e8)
+
+sample("samples/0000.wav", id=trapdoor_open, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+sample("samples/0001.wav", id=162, volume=32767, chance=0, pitch=0, range=10, characteristics=4)
+anim_command_edit(object=65, anim=1, commands=[sound_fx(frame=1, effect=162)])
+anim_command_edit(object=65, anim=3, commands=[sound_fx(frame=11, effect=161)])
+anim_command_edit(object=66, anim=1, commands=[sound_fx(frame=1, effect=162)])
+anim_command_edit(object=66, anim=3, commands=[sound_fx(frame=11, effect=161)])

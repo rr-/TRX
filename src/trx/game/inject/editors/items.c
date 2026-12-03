@@ -23,6 +23,8 @@ static void M_ItemPosEdits(
             LOG_WARNING("Item number %d is out of level item range", item_num);
             continue;
         }
+        Inject_Claim((INJECT_CLAIM) { .type = INJECT_CLAIM_ITEM,
+                                      .key = { item_num, 0 } });
 
         ITEM *const item = Item_Get(item_num);
         item->rot.y = y_rot;
@@ -44,6 +46,8 @@ static void M_ItemFlagEdits(
             LOG_WARNING("Item number %d is out of level item range", item_num);
             continue;
         }
+        Inject_Claim((INJECT_CLAIM) { .type = INJECT_CLAIM_ITEM,
+                                      .key = { item_num, 1 } });
 
         ITEM *const item = Item_Get(item_num);
         item->object_id = obj_info.id;
@@ -72,6 +76,8 @@ static void M_ItemNameEdits(
             LOG_WARNING("Item number %d is out of level item range", item_num);
             continue;
         }
+        Inject_Claim((INJECT_CLAIM) { .type = INJECT_CLAIM_ITEM,
+                                      .key = { item_num, 2 } });
 
         char *name = Memory_Alloc((size_t)(name_length + 1));
         File_ReadData(injection->fp, name, name_length);
