@@ -214,9 +214,6 @@
                 {"type": "level_stats"},
                 {"type": "level_complete"},
             ],
-            "injections": [
-                "cistern_plants",
-            ],
         },
 
         // Level 9: Tomb of Tihocan
@@ -230,9 +227,6 @@
                 {"type": "play_cutscene", "cutscene_id": 1},
                 {"type": "level_stats"},
                 {"type": "level_complete"},
-            ],
-            "injections": [
-                "cistern_plants",
             ],
             "item_drops": [
                 {"enemy_num": 82, "object_ids": [86, 144, 129]},

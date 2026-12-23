@@ -97,7 +97,6 @@ typedef struct {
         bool enable_ps1_rain;
         bool enable_rain_splashes;
 
-        bool fix_animated_sprites;
         bool fix_texture_issues;
         bool fix_smoke_emitters;
         bool fix_projectile_brightness;

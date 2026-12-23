@@ -1003,6 +1003,15 @@ If you install everything correctly, your game directory should look more or les
 │   ├── aldwych_pickup_meshes
 │   │   ├── content.wad2
 │   │   └── mod.txt
+│   ├── animated_sprite_fixes
+│   │   ├── tr1
+│   │   │   └── plants.wad2
+│   │   ├── tr2
+│   │   │   ├── deck.txt
+│   │   │   ├── fathoms.txt
+│   │   │   ├── plants.wad2
+│   │   │   └── wreck.txt
+│   │   └── mod.txt
 │   ├── animating_bounds
 │   │   ├── tr3
 │   │   │   ├── aldwych.txt
@@ -1143,9 +1152,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   ├── frame_replace.txt
 │   │   └── mod.txt
 │   ├── cavern_sky
-│   │   ├── content.wad2
-│   │   └── mod.txt
-│   ├── cistern_plants
 │   │   ├── content.wad2
 │   │   └── mod.txt
 │   ├── cistern_skybox
@@ -1510,10 +1516,6 @@ If you install everything correctly, your game directory should look more or les
 │   ├── deck_pickup_meshes
 │   │   ├── content.wad2
 │   │   └── mod.txt
-│   ├── deck_plants
-│   │   ├── content.wad2
-│   │   ├── mod.txt
-│   │   └── room_edits.txt
 │   ├── detonator_lights
 │   │   └── mod.txt
 │   ├── diving_pickup_meshes
@@ -1587,9 +1589,6 @@ If you install everything correctly, your game directory should look more or les
 │   │   │   ├── 0010.wav
 │   │   │   ├── 0011.wav
 │   │   │   └── 0012.wav
-│   │   └── mod.txt
-│   ├── fathoms_plants
-│   │   ├── content.wad2
 │   │   └── mod.txt
 │   ├── fish_sprites
 │   │   ├── content.wad2
@@ -2637,10 +2636,6 @@ If you install everything correctly, your game directory should look more or les
 │   ├── wreck_pickup_meshes
 │   │   ├── content.wad2
 │   │   └── mod.txt
-│   ├── wreck_plants
-│   │   ├── content.wad2
-│   │   ├── mod.txt
-│   │   └── room_edits.txt
 │   ├── xian_pickup_meshes
 │   │   ├── content.wad2
 │   │   └── mod.txt
@@ -3776,6 +3771,15 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   ├── aldwych_pickup_meshes
     │   │   │   ├── content.wad2
     │   │   │   └── mod.txt
+    │   │   ├── animated_sprite_fixes
+    │   │   │   ├── tr1
+    │   │   │   │   └── plants.wad2
+    │   │   │   ├── tr2
+    │   │   │   │   ├── deck.txt
+    │   │   │   │   ├── fathoms.txt
+    │   │   │   │   ├── plants.wad2
+    │   │   │   │   └── wreck.txt
+    │   │   │   └── mod.txt
     │   │   ├── animating_bounds
     │   │   │   ├── tr3
     │   │   │   │   ├── aldwych.txt
@@ -3916,9 +3920,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   ├── frame_replace.txt
     │   │   │   └── mod.txt
     │   │   ├── cavern_sky
-    │   │   │   ├── content.wad2
-    │   │   │   └── mod.txt
-    │   │   ├── cistern_plants
     │   │   │   ├── content.wad2
     │   │   │   └── mod.txt
     │   │   ├── cistern_skybox
@@ -4283,10 +4284,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   ├── deck_pickup_meshes
     │   │   │   ├── content.wad2
     │   │   │   └── mod.txt
-    │   │   ├── deck_plants
-    │   │   │   ├── content.wad2
-    │   │   │   ├── mod.txt
-    │   │   │   └── room_edits.txt
     │   │   ├── detonator_lights
     │   │   │   └── mod.txt
     │   │   ├── diving_pickup_meshes
@@ -4360,9 +4357,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   │   │   ├── 0010.wav
     │   │   │   │   ├── 0011.wav
     │   │   │   │   └── 0012.wav
-    │   │   │   └── mod.txt
-    │   │   ├── fathoms_plants
-    │   │   │   ├── content.wad2
     │   │   │   └── mod.txt
     │   │   ├── fish_sprites
     │   │   │   ├── content.wad2
@@ -5410,10 +5404,6 @@ Inside `TRX.app`, `Contents/Resources` should use the same combined layout as th
     │   │   ├── wreck_pickup_meshes
     │   │   │   ├── content.wad2
     │   │   │   └── mod.txt
-    │   │   ├── wreck_plants
-    │   │   │   ├── content.wad2
-    │   │   │   ├── mod.txt
-    │   │   │   └── room_edits.txt
     │   │   ├── xian_pickup_meshes
     │   │   │   ├── content.wad2
     │   │   │   └── mod.txt

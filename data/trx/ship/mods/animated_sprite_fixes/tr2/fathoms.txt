@@ -1,12 +1,3 @@
-id("fathoms_plants")
-when(visuals.fix_animated_sprites)
-
-game(tr2)
-
-level("unwater.tr2", hash=0xb7bb8be1468c727a)
-
-sprite_sequence("content.wad2", slot=0, kind=static2d)
-object_3d_edit(object=46, collidable=1, visible=0, coll_box=[1, 1, 1, 1, 1, 1], vis_box=[-304, -88, -565, -1, 104, 183])
 add_vertex(room=33, x=4734, y=-1951, z=5846, lighting=4096)
 add_sprite(room=33, object=0, vertex=267, frame=0)
 add_vertex(room=33, x=6483, y=-2648, z=6842, lighting=4096)

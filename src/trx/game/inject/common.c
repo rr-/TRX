@@ -105,7 +105,8 @@ static bool M_IsRelevant(
         return g_Config.visuals.fix_texture_issues;
 
     case IFT_ALTER_ANIM_SPRITE:
-        return g_Config.visuals.fix_animated_sprites == (g_TRVersion >= 2);
+        return M_IsOptionOn("visuals.fix_animated_sprites", true)
+            == (g_TRVersion >= 2);
 
     case IFT_PS1_SFX:
         return g_Config.audio.enable_ps1_sfx;
