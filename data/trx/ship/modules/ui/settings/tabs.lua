@@ -141,7 +141,6 @@ local TABS = {
     "visuals.fix_smoke_emitters",
     "visuals.fix_projectile_brightness",
 
-    "visuals.fix_animated_sprites",
     "gameplay.fix_bridge_collision",
 
     "gameplay.fix_walk_run_jump",

@@ -1,0 +1,31 @@
+id("animated_sprite_fixes")
+title("Animated sprite fixes")
+
+game(tr1)
+option(visuals.fix_animated_sprites, type=bool, default=true, tab=gameplay_fixes, before=gameplay.fix_bridge_collision)
+unless(visuals.fix_animated_sprites)
+
+level("level7a.phd", hash=0x8a04723b84d73499)
+sprite_sequence("tr1/plants.wad2", slot=0, kind=static2d)
+
+level("level7b.phd", hash=0x08af84771f50ca9a)
+sprite_sequence("tr1/plants.wad2", slot=0, kind=static2d)
+
+game(tr2)
+option(visuals.fix_animated_sprites, type=bool, default=true, tab=gameplay_fixes, before=gameplay.fix_bridge_collision)
+when(visuals.fix_animated_sprites)
+
+level("deck.tr2", hash=0x9554d971eb425294)
+sprite_sequence("tr2/plants.wad2", slot=0, kind=static2d)
+object_3d_edit(object=40, collidable=1, visible=0, coll_box=[1, 1, 1, 1, 1, 1], vis_box=[-304, -88, -565, -1, 104, 183])
+include("tr2/deck.txt")
+
+level("keel.tr2", hash=0xd0e8537f8d77469d)
+sprite_sequence("tr2/plants.wad2", slot=0, kind=static2d)
+object_3d_edit(object=46, collidable=1, visible=0, coll_box=[1, 1, 1, 1, 1, 1], vis_box=[-304, -88, -565, -1, 104, 183])
+include("tr2/wreck.txt")
+
+level("unwater.tr2", hash=0xb7bb8be1468c727a)
+sprite_sequence("tr2/plants.wad2", slot=0, kind=static2d)
+object_3d_edit(object=46, collidable=1, visible=0, coll_box=[1, 1, 1, 1, 1, 1], vis_box=[-304, -88, -565, -1, 104, 183])
+include("tr2/fathoms.txt")

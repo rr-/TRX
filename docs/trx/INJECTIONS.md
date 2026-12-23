@@ -586,6 +586,7 @@ only while that setting is on. A setting with "not" before it must be off.
 | `alarm_sfx` |  | TR3 |  |
 | `aldwych_demo` |  | TR3 |  |
 | `aldwych_pickup_meshes` |  | TR3 |  |
+| `animated_sprite_fixes` | Animated sprite fixes | TR1, TR2 | TR1: not `visuals.fix_animated_sprites`; TR2: `visuals.fix_animated_sprites` |
 | `animating_bounds` | Animating bounds | TR3, TR4 |  |
 | `antarc_airlock` |  | TR3 |  |
 | `antarc_door134_frames` |  | TR3 |  |
@@ -611,7 +612,6 @@ only while that setting is on. A setting with "not" before it must be off.
 | `cat_textures` |  | TR1 | `visuals.fix_texture_issues` |
 | `cavern_door131_frames` |  | TR3 |  |
 | `cavern_sky` |  | TR3 |  |
-| `cistern_plants` |  | TR1 | not `visuals.fix_animated_sprites` |
 | `cistern_skybox` |  | TR1 |  |
 | `city_textures` |  | TR3 | `visuals.fix_texture_issues` |
 | `cliff_door132_frames` |  | TR3 |  |
@@ -646,7 +646,6 @@ only while that setting is on. A setting with "not" before it must be off.
 | `cut9_setup` |  | TR3 |  |
 | `dagger_sprite` |  | TR2 |  |
 | `deck_pickup_meshes` |  | TR2 |  |
-| `deck_plants` |  | TR2 | `visuals.fix_animated_sprites` |
 | `detonator_lights` |  | TR2 |  |
 | `diving_pickup_meshes` |  | TR2 |  |
 | `diving_sfx` |  | TR2 |  |
@@ -665,7 +664,6 @@ only while that setting is on. A setting with "not" before it must be off.
 | `egypt_textures` |  | TR1 | `visuals.fix_texture_issues` |
 | `explosion` |  | TR1, TR2 |  |
 | `fathoms_goon_sfx` |  | TR2 |  |
-| `fathoms_plants` |  | TR2 | `visuals.fix_animated_sprites` |
 | `fish_sprites` |  | TR3 |  |
 | `flames` | Flames | TR3 |  |
 | `flat` | Flat menu | TR1, TR2, TR3, TR4 | `ui.menu_system` is `flat` |
@@ -792,7 +790,6 @@ only while that setting is on. A setting with "not" before it must be off.
 | `winston_model` |  | TR1, TR2, TR3 |  |
 | `wreck_goon_sfx` |  | TR2 |  |
 | `wreck_pickup_meshes` |  | TR2 |  |
-| `wreck_plants` |  | TR2 | `visuals.fix_animated_sprites` |
 | `xian_pickup_meshes` |  | TR2 |  |
 | `xian_sfx` |  | TR2 |  |
 | `xian_textures` |  | TR2 | `visuals.fix_texture_issues` |
