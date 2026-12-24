@@ -2,6 +2,7 @@
 #include <trx/core/enum_map.h>
 #include <trx/core/memory.h>
 #include <trx/core/utils.h>
+#include <trx/core/vfs.h>
 #include <trx/game/anims/types.h>
 #include <trx/game/interpolation.h>
 #include <trx/game/lua/events/ui.h>
@@ -570,14 +571,26 @@ static int M_L_UIDrawBackdrop(lua_State *const L)
     return 0;
 }
 
+// Returns the tree path of the image at name, kept on the Lua stack, or
+// nullptr.
+static const char *M_PushImagePath(lua_State *const L, const char *const name)
+{
+    char *const path = Vfs_FindExt(name, g_GamePathImageExtensions);
+    if (path == nullptr) {
+        return nullptr;
+    }
+    const char *const pushed = lua_pushstring(L, path);
+    Memory_Free(path);
+    return pushed;
+}
+
 // trxc.ui.draw_background(path?: string, mono?: boolean, dim?: number): boolean
 static int M_L_UIDrawBackground(lua_State *const L)
 {
     M_CheckPainting(L);
     const char *const name = luaL_optstring(L, 1, nullptr);
-    const char *const path = name != nullptr
-        ? GamePath_PeekResolve(GAME_DYNAMIC_PATH_IMAGE_FILE, name)
-        : nullptr;
+    const char *const path =
+        name != nullptr ? M_PushImagePath(L, name) : nullptr;
     float dim = (float)luaL_optnumber(L, 3, 0.0);
     CLAMP(dim, 0.0f, 1.0f);
     UI_ScheduleDrawBackground(path, lua_toboolean(L, 2), dim);
@@ -898,8 +911,7 @@ static int M_L_UIGradientQuad(lua_State *const L)
 static int M_L_UIImage(lua_State *const L)
 {
     M_CheckPainting(L);
-    const char *const path = GamePath_PeekResolve(
-        GAME_DYNAMIC_PATH_IMAGE_FILE, luaL_checkstring(L, 1));
+    const char *const path = M_PushImagePath(L, luaL_checkstring(L, 1));
     if (path == nullptr) {
         lua_pushboolean(L, false);
         return 1;
@@ -920,8 +932,7 @@ static int M_L_UIImage(lua_State *const L)
 // trxc.ui.image_size(path: string): integer?, integer?
 static int M_L_UIImageSize(lua_State *const L)
 {
-    const char *const path = GamePath_PeekResolve(
-        GAME_DYNAMIC_PATH_IMAGE_FILE, luaL_checkstring(L, 1));
+    const char *const path = M_PushImagePath(L, luaL_checkstring(L, 1));
     if (path == nullptr) {
         return 0;
     }
