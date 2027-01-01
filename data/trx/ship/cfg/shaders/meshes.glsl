@@ -326,7 +326,7 @@ void main(void) {
     // the object instead. This is what the OG does for TR4, transforming the
     // mesh normals by the view matrix. Normalize because ours arrive as raw
     // int16s rather than the unit vectors the mapping expects.
-    gOut.normal = normalize(mat3(uMatView * I_MAT_MODEL) * inNormal.xyz);
+    gOut.normal = safeNormalize(mat3(uMatView * I_MAT_MODEL) * inNormal.xyz);
     gl_Position = uMatProj * gOut.eyePos;
     gl_Position.z += inPosition.w;
 
@@ -362,6 +362,9 @@ void main(void) {
     // from the base color so gamma is applied in the right place.
     LightingResult lr =
         light(inShade, gOut.flags, inNormal.xyz, lightWorldPos, inNormal.w);
+    lr.add = finite3(lr.add);
+    lr.mul = finite3(lr.mul);
+    lr.shade = isnan(lr.shade) || isinf(lr.shade) ? SHADE_NEUTRAL : lr.shade;
     float shade = lr.shade;
 
     float gamma_exp = 1.0 / ((uGamma / 10.0) * 4.0);
@@ -520,6 +523,11 @@ void main(void) {
     gOut.colorSub = gOut.color.rgb;
     gOut.addSub = gOut.add;
 #endif
+
+    gOut.color = finite4(gOut.color);
+    gOut.add = finite3(gOut.add);
+    gOut.colorSub = finite3(gOut.colorSub);
+    gOut.addSub = finite3(gOut.addSub);
 
     // Applies PlayStation depth cue before texture modulation, as tomb3's
     // transform.cpp does, so fog keeps the surface texture.
@@ -917,7 +925,7 @@ void main(void) {
     }
     texColor.rgb *= I_TINT.a;
 
-    outColor = vec4(texColor.rgb * softDepthFactor(), texColor.a);
+    outColor = finite4(vec4(texColor.rgb * softDepthFactor(), texColor.a));
 }
 
 #endif

@@ -8,6 +8,21 @@
 #define SHADE_MAX      8191.0
 #define SHADE_CAUSTICS 768.0
 
+// Test build: turns NaN and infinity into 0 so that one bad value cannot
+// reach the screen.
+float finite1(float v)
+{
+    return (isnan(v) || isinf(v)) ? 0.0 : v;
+}
+vec3 finite3(vec3 v)
+{
+    return vec3(finite1(v.x), finite1(v.y), finite1(v.z));
+}
+vec4 finite4(vec4 v)
+{
+    return vec4(finite1(v.x), finite1(v.y), finite1(v.z), finite1(v.w));
+}
+
 #define VERT_NO_WIBBLE         0x0001u
 #define VERT_FLAT_SHADED       0x0002u
 #define VERT_REFLECTIVE        0x0004u
