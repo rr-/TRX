@@ -19,6 +19,7 @@
 
 static char m_RunDir[] = "startup_run_XXXXXX";
 static char m_Log[512];
+static int32_t m_StartupEndCount = 0;
 
 static char *M_Path(const char *const rel)
 {
@@ -53,6 +54,7 @@ static void M_Begin(void)
 {
     CHECK_NOT_NULL(mkdtemp(m_RunDir));
     m_Log[0] = '\0';
+    m_StartupEndCount = 0;
 }
 
 static void M_End(void)
@@ -77,6 +79,9 @@ static void M_Mount(void)
 
 bool LUA_FireEvent(const LUA_EVENT_TYPE ev)
 {
+    if (ev == LUA_EVENT_STARTUP_END) {
+        m_StartupEndCount++;
+    }
     return true;
 }
 
@@ -96,6 +101,12 @@ LUA_RESULT LUA_EvalModScript(
     strcat(m_Log, ":");
     strncat(m_Log, code, size);
     strcat(m_Log, ";");
+    if (size == 5 && strncmp(code, "raise", size) == 0) {
+        return (LUA_RESULT) {
+            .code = LUA_ERRRUN,
+            .message = String_Format("raised"),
+        };
+    }
     return (LUA_RESULT) { .code = LUA_OK, .message = nullptr };
 }
 
@@ -128,5 +139,21 @@ TEST(a_mod_script_in_a_folder_runs_once_from_its_mod)
     M_Mount();
     CHECK(Result_Absorb(LUA_RunStartupScripts()));
     CHECK_EQ_STR(m_Log, "a:init;");
+    M_End();
+}
+
+TEST(a_failed_mod_script_skips_only_the_rest_of_its_mod)
+{
+    M_Begin();
+    M_Write("game/keep", "");
+    M_Write("mods/a/mod.txt", "");
+    M_Write("mods/a/lua/startup/1.lua", "raise");
+    M_Write("mods/a/lua/startup/2.lua", "after");
+    M_Write("mods/b/mod.txt", "");
+    M_Write("mods/b/lua/startup/1.lua", "from b");
+    M_Mount();
+    CHECK(Result_Absorb(LUA_RunStartupScripts()));
+    CHECK_EQ_STR(m_Log, "a:raise;b:from b;");
+    CHECK_EQ_INT(m_StartupEndCount, 1);
     M_End();
 }

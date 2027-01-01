@@ -48,6 +48,21 @@ bool GameMods_HasSwitch(const int32_t index)
     return m_Mods[index].has_switch;
 }
 
+bool GameMods_IsHidden(const int32_t index)
+{
+    return false;
+}
+
+const char *GameMods_GetMissing(const int32_t index)
+{
+    return nullptr;
+}
+
+GAME_MOD_REASON GameMods_GetMissingReason(const int32_t index)
+{
+    return GAME_MOD_REASON_NONE;
+}
+
 const char *GameMods_GetTab(const int32_t index)
 {
     const char *const tab = m_Mods[index].tab;

@@ -14,6 +14,7 @@
 #include <trx/game/lara/skin/types.h>
 #include <trx/game/lara/types.h>
 #include <trx/game/lua/events.h>
+#include <trx/game/mods.h>
 #include <trx/game/music/enum.h>
 #include <trx/game/music/ids.h>
 #include <trx/game/objects/general/earthquake.h>
@@ -180,6 +181,7 @@ static __attribute__((constructor)) void M_Init(void)
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_UI_LAYOUT, "ui_layout");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_SCREEN_CHANGE, "screen_change");
     ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_STRINGS_CHANGE, "strings_change");
+    ENUM_MAP(LUA_EVENT_TYPE, LUA_EVENT_STARTUP_END, "startup_end");
 
     ENUM_MAP(INVENTORY_MODE, INV_GAME_MODE, "game");
     ENUM_MAP(INVENTORY_MODE, INV_TITLE_MODE, "title");
@@ -351,6 +353,17 @@ static __attribute__((constructor)) void M_Init(void)
     ENUM_MAP(DRAW_TYPE, DRAW_BLEND_SUB, "blend_sub");
     ENUM_MAP(DRAW_TYPE, DRAW_REFLECTIVE_OPAQUE, "reflective_opaque");
     ENUM_MAP(DRAW_TYPE, DRAW_REFLECTIVE_BLEND_ADD, "reflective_blend_add");
+
+    ENUM_MAP(GAME_MOD_REASON, GAME_MOD_REASON_NOT_INSTALLED, "not_installed");
+    ENUM_MAP(GAME_MOD_REASON, GAME_MOD_REASON_SWITCHED_OFF, "switched_off");
+    ENUM_MAP(
+        GAME_MOD_REASON, GAME_MOD_REASON_LACKS_REQUIREMENT,
+        "lacks_requirement");
+    ENUM_MAP(GAME_MOD_REASON, GAME_MOD_REASON_CYCLE, "cycle");
+    ENUM_MAP(
+        GAME_MOD_REASON, GAME_MOD_REASON_HIDDEN_WITH_SETTING,
+        "hidden_with_setting");
+    ENUM_MAP(GAME_MOD_REASON, GAME_MOD_REASON_MOUNT_FAILED, "mount_failed");
 
     ENUM_MAP(WEATHER_TYPE, WEATHER_NONE, "none");
     ENUM_MAP(WEATHER_TYPE, WEATHER_RAIN, "rain");

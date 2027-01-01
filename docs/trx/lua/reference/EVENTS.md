@@ -77,6 +77,23 @@ return.
   end)
   ```
 
+- <a id="events.on_startup_end" name="events.on_startup_end"></a>[lua]`trx.events.on_startup_end(callback)`  
+  Happens once, after every startup script has run, before the title screen
+  comes up. A handler sees all that the startup scripts of every mod have
+  set up, such as for a setting whose values other mods add.
+
+  Parameters:
+  - <a id="events.on_startup_end.callback" name="events.on_startup_end.callback"></a>**`callback`** (function). The function to run.
+
+  Returns: [trx.events.Listener](#events.Listener). The attached handler.
+
+  Example:
+  ```lua
+  trx.events.on_startup_end(function()
+    trx.log.info("every mod has started")
+  end)
+  ```
+
 - <a id="events.on_title_start" name="events.on_title_start"></a>[lua]`trx.events.on_title_start(callback)`  
   Happens when the title screen comes up, once its level is loaded and its
   items are set up. The handler takes no arguments. [`trx.events.on_game_start`](#events.on_game_start)

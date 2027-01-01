@@ -114,6 +114,20 @@ end
 ---@type fun(callback: fun(is_save: boolean)): trx.events.Listener
 M.on_game_start = hook(types.GAME_START)
 
+---Happens once, after every startup script has run, before the title screen
+---comes up. A handler sees all that the startup scripts of every mod have
+---set up, such as for a setting whose values other mods add.
+---
+---```lua
+---trx.events.on_startup_end(function()
+---  trx.log.info("every mod has started")
+---end)
+---```
+---@param callback function The function to run.
+---@return trx.events.Listener # The attached handler.
+---@type fun(callback: function): trx.events.Listener
+M.on_startup_end = hook(types.STARTUP_END)
+
 ---Happens when the title screen comes up, once its level is loaded and its
 ---items are set up. The handler takes no arguments. `trx.events.on_game_start`
 ---does not fire for the title level.

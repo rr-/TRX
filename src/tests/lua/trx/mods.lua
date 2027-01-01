@@ -44,6 +44,15 @@ test("a mod says where its switch sits", function()
   assert(gun.after == "audio.some_key")
 end)
 
+test("a mod keeps the table it exports", function()
+  trx.mods.get("bfg").exports.value = 1
+  assert(trx.mods.get("bfg").exports.value == 1)
+  assert(trx.mods.get("gun").exports.value == nil)
+  assert(not pcall(function()
+    trx.mods.get("bfg").exports = {}
+  end))
+end)
+
 test("a mod has no writable members", function()
   local bfg = trx.mods.get("bfg")
   assert(not pcall(function()

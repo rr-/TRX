@@ -43,6 +43,8 @@ then applies to every game.
 | `game(tr1)` | Limits the mod to the game named. Give one call for each game. |
 | `setting(tab=sound_misc, after=audio.enable_music_in_menu, old=old_key)` | Places the mod switch on a settings tab, below a setting, and names the key that an older release saved the setting under. All keys are optional. |
 | `setting(switch=no)` | Gives the mod no switch. The mod then always applies while it is installed. |
+| `requires(outfits)` | Applies the mod only together with the mods named, by their ids, which TRX lowercases as it does for the id of a mod. |
+| `hidden()` | Gives the mod no switch, as `setting(switch=no)` does, and also sets `trx.mods.Mod.hidden`, so that a list of mods that the player sees leaves it out. A mod that has both `hidden()` and `setting()` fails to load. |
 
 Lines that start with `#` are comments. TRX ignores a call that it does not
 know, so that a mod for a later version of TRX still loads.
@@ -67,6 +69,20 @@ not run then.
 A mod with `setting(switch=no)` in `mod.txt` has no switch. The mod then
 always applies while it is installed, and the settings show nothing for it.
 Such a mod can still declare its own options.
+
+A mod with `requires(...)` in `mod.txt` applies only while each mod it names
+is installed, switched on, mounts correctly and has what it requires itself. A
+named mod that `game()` limits to another game does not count, so a mod can
+require mods of every game. When a required mod is not there, the mod does not
+apply, and the log and the description of its switch name the mod it needs.
+`trx.mods.Mod.missing` gives the same id to a script.
+
+A mod mounts after the mods it requires, so its files override theirs and
+its scripts run after theirs. The other mods keep their name order. The
+settings and `trx.mods.list` keep the mods in name order. A mod that
+requires itself does not load, and neither does any mod of a cycle of mods
+that require each other. The log says so, and a mod that requires one of
+them does not apply either.
 
 A game flow can set the switch with `"mods.<id>.enabled"` in its
 `enforced_config`. The value then wins over the settings file, and the player

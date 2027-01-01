@@ -5,6 +5,8 @@
 - Added a switch for each mod to the gameplay settings, with the name of the mod in the language of the player
 - Added the `setting(tab=..., after=..., old=...)` call to `mod.txt`, which lets a mod place its switch on another settings tab and name the setting that the switch replaces
 - Added `setting(switch=no)` to `mod.txt`, which gives a mod no switch, so that it always applies while it is installed
+- Added `requires(...)` to `mod.txt`, for a mod that needs other mods
+- Added `hidden()` to `mod.txt`, to keep a mod out of the lists that the player sees
 - Added support for a game flow to switch a mod on or off with `enforced_config`
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the layered secret music setting to be a mod, in the same place in the sound settings
@@ -41,6 +43,10 @@
 - Added `trx.game.Level.hub_levels`, which lists the levels of the hub a level belongs to (TRX2269)
 - Added `trx.game.Level.hub_title`, which names the hub that a level starts (TRX2269)
 - Added a `hub_title` field to the level entries of the game strings, which names the hub that the level starts (TRX2269)
+- Added `trx.mods.Mod.hidden`, for a mod that stays out of the lists
+- Added `trx.mods.Mod.missing`, `trx.mods.Mod.missing_reason` and `trx.mods.Reason`, for the mod that a mod lacks and why
+- Added `trx.mods.Mod.exports`, for what a mod shares with the mods that require it
+- Added `trx.events.on_startup_end`, which happens once every startup script has run
 - Added `trx.game.Level.game_flow`, which reads the keys of the level's game flow entry that only mods read
 - Added the `color` kind to `trx.config.declare`, for a setting that holds a color
 - Added the `old` field to `trx.config.declare`, which names the key that an older release saved the setting under

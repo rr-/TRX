@@ -72,7 +72,7 @@ static void M_ListStartupScripts(
                 : String_Format(
                       "%s/%s/" M_ENTRY_POINT, M_STARTUP_DIR, entry->name);
             if (!Vfs_ExistsFrom(vfs, path)
-                || (mod < 0 && M_IsModScript(path))) {
+                || (mod == NO_MOD && M_IsModScript(path))) {
                 Memory_Free(path);
                 continue;
             }
@@ -89,7 +89,7 @@ static void M_ListStartupScripts(
 
 static LUA_RESULT M_RunScript(const M_SCRIPT *const script)
 {
-    if (script->mod < 0) {
+    if (script->mod == NO_MOD) {
         return LUA_EvalFile(script->path);
     }
     char *code = nullptr;
@@ -113,8 +113,9 @@ RESULT LUA_RunStartupScripts(void)
     LUA_FireEvent(LUA_EVENT_STARTUP);
 
     VECTOR *const paths = Vector_Create(sizeof(M_SCRIPT));
-    M_ListStartupScripts(Vfs_GetGameTree(), -1, paths);
-    for (int32_t i = 0; i < GameMods_GetCount(); i++) {
+    M_ListStartupScripts(Vfs_GetGameTree(), NO_MOD, paths);
+    for (int32_t n = 0; n < GameMods_GetCount(); n++) {
+        const int32_t i = GameMods_GetMountIndex(n);
         const VFS *const vfs = GameMods_GetVfs(i);
         if (vfs != nullptr) {
             M_ListStartupScripts(vfs, i, paths);
@@ -122,15 +123,22 @@ RESULT LUA_RunStartupScripts(void)
     }
 
     RESULT result = OK;
+    int32_t failed_mod = NO_MOD;
     for (int32_t i = 0; i < paths->count; i++) {
         M_SCRIPT *const script = Vector_Get(paths, i);
-        if (IS_OK(result)) {
+        if (IS_OK(result)
+            && (script->mod == NO_MOD || script->mod != failed_mod)) {
             LOG_INFO("Running Lua startup script: %s", script->path);
             m_ScriptDir = script->dir;
             LUA_RESULT res = M_RunScript(script);
             m_ScriptDir = nullptr;
-            if (res.code != LUA_OK) {
+            if (res.code != LUA_OK && script->mod == NO_MOD) {
                 result = FAIL("%s", res.message);
+            } else if (res.code != LUA_OK) {
+                LOG_ERROR(
+                    "Mod %s stopped at a failed startup script: %s",
+                    GameMods_GetId(script->mod), res.message);
+                failed_mod = script->mod;
             }
             LUA_FreeResult(&res);
         }
@@ -138,6 +146,9 @@ RESULT LUA_RunStartupScripts(void)
         Memory_FreePointer(&script->dir);
     }
     Vector_Free(paths);
+    if (IS_OK(result)) {
+        LUA_FireEvent(LUA_EVENT_STARTUP_END);
+    }
     return result;
 }
 

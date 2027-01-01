@@ -77,6 +77,33 @@ static void M_DeclareSettings(
     JSON_ValueFree(root);
 }
 
+// Returns the sentence that names a required mod: by the name the player
+// knows it by where it is installed, and by its id where it is not.
+static char *M_DescribeNeeds(const char *const id, const char *const lang)
+{
+    const int32_t index = GameMods_FindById(id);
+    if (index < 0) {
+        return String_Format(GS("settings/mods/needs_missing"), id);
+    }
+    char *const name = GameMods_GetName(index, lang);
+    char *const needs = String_Format(GS("settings/mods/needs"), name);
+    Memory_Free(name);
+    return needs;
+}
+
+// Appends the paragraph to the text, which may be nullptr, and frees the text.
+static char *M_AddParagraph(char *const text, const char *const paragraph)
+{
+    if (paragraph == nullptr) {
+        return text;
+    }
+    char *const joined = text != nullptr
+        ? String_Format("%s\n\n%s", text, paragraph)
+        : Memory_DupStr(paragraph);
+    Memory_Free(text);
+    return joined;
+}
+
 // Gives each switch its title and description again, because a reload of the
 // strings takes back every override. The strings files of a mod that is
 // switched off are not loaded, so the text comes from the files of the mod
@@ -98,14 +125,15 @@ static void M_HandleStringsChange(const EVENT *const event, void *const data)
 
         char *const description_key =
             String_Format("settings/%s/description", setting_key);
-        const char *const note = GS("settings/mods/next_start");
-        char *const description = GameMods_GetDescription(i, lang);
-        char *const text = description != nullptr
-            ? String_Format("%s\n\n%s", description, note)
-            : Memory_DupStr(note);
+        const char *const missing = GameMods_GetMissing(i);
+        char *const needs =
+            missing != nullptr ? M_DescribeNeeds(missing, lang) : nullptr;
+        char *text = GameMods_GetDescription(i, lang);
+        text = M_AddParagraph(text, needs);
+        text = M_AddParagraph(text, GS("settings/mods/next_start"));
+        Memory_Free(needs);
         GameString_Override(description_key, text);
         Memory_Free(text);
-        Memory_Free(description);
         Memory_Free(description_key);
     }
 }
