@@ -18,10 +18,11 @@ local M = h.module("inject")
 ---The function runs before each level loads its content. It can read the
 ---current settings and return a different list for each level.
 ---
----A name without a folder, such as "mymod_models.bin", is a file beside the
----script. Any other name is a full path below the game folder, such as
----"injections/wall_crystals.bin", and is found in the same order as game-flow
----injections. Use `trx.files.exists` to check whether a file exists.
+---In a mod, a name is a path from the root of the mod, such as
+---"mymod_models.bin". In a loose script, the game looks for a name in this
+---order: beside the script, for a name without a folder; below the game
+---folder, such as "injections/wall_crystals.bin"; and in the injections
+---folder. Use `trx.files.exists` to check whether a file exists.
 ---
 ---```lua
 ---trx.inject.declare(function()
@@ -32,6 +33,22 @@ local M = h.module("inject")
 ---  return files
 ---end)
 ---```
----@param declaration function Called before each level loads and returns a list of file names.
+---
+---An entry can also insert a moveable of a .wad2 file, as Tomb Editor's
+---WadTool saves it. `insert` names the file, `slot` the moveable's slot in the
+---file, and `as` the catalog name the object takes in the level. The name is
+---minted when the catalog does not hold it. Entries that name the same file
+---read it once. The file is found as a plain name is.
+---<!--noref: insert--><!--noref: slot--><!--noref: as-->
+---
+---```lua
+---trx.inject.declare(function()
+---  return {
+---    { insert = "content.wad2", slot = 0, as = "mymod:statue" },
+---    { insert = "content.wad2", slot = 1, as = "mymod:statue_broken" },
+---  }
+---end)
+---```
+---@param declaration function Called before each level loads and returns a list of file names and inserts.
 ---@type fun(declaration: function)
 M.declare = raw.declare

@@ -529,6 +529,20 @@ unit_tests += {
   'args': ['-DPCRE2_CODE_UNIT_WIDTH=8', '-D_DEFAULT_SOURCE'],
 }
 
+# The vanilla .wad2 reader works on bytes in memory.
+unit_tests += {
+  'name': 'trx/game/inject/wad2',
+  'engine': [
+    'core/result.c',
+    'core/memory.c',
+    'core/vector.c',
+    'game/inject/buffer.c',
+    'game/inject/wad2.c',
+  ],
+  'src': ['harness/stubs_result.c'],
+  'deps': [dep_mathlibrary],
+}
+
 # The pathing chunk widens the overlap index of the boxes the level loaded,
 # which are faked here.
 unit_tests += {

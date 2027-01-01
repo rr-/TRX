@@ -11,10 +11,40 @@
 typedef struct {
     int32_t ref;
     char *dir;
+    int32_t mod;
 } M_DECLARATION;
 
 static lua_State *m_L = nullptr;
 static VECTOR *m_Declarations = nullptr;
+
+// Reads an entry that inserts an object of a .wad2 file, at the top of the
+// stack.
+static void M_ReadInsert(const M_DECLARATION *const decl)
+{
+    lua_getfield(m_L, -1, "insert");
+    lua_getfield(m_L, -2, "slot");
+    lua_getfield(m_L, -3, "as");
+    const char *const file =
+        lua_type(m_L, -3) == LUA_TSTRING ? lua_tostring(m_L, -3) : nullptr;
+    const bool has_slot = lua_isinteger(m_L, -2);
+    const char *const key =
+        lua_type(m_L, -1) == LUA_TSTRING ? lua_tostring(m_L, -1) : nullptr;
+    if (file == nullptr) {
+        Console_ShowError("an injection insert has no 'insert' file");
+    } else if (!has_slot) {
+        Console_ShowError("an injection insert of %s has no 'slot'", file);
+    } else if (key == nullptr) {
+        Console_ShowError("an injection insert of %s has no 'as' key", file);
+    } else {
+        const RESULT result = Inject_AddDeclaredWad2Object(
+            file, decl->dir, decl->mod, (int32_t)lua_tointeger(m_L, -2), key);
+        if (!IS_OK(result)) {
+            Console_ShowError("%s", result.msg);
+            IGNORE(result);
+        }
+    }
+    lua_pop(m_L, 3);
+}
 
 // Read the injection names returned by a declaration.
 static void M_ReadList(const M_DECLARATION *const decl)
@@ -38,9 +68,11 @@ static void M_ReadList(const M_DECLARATION *const decl)
     const int32_t count = (int32_t)lua_rawlen(m_L, -1);
     for (int32_t i = 1; i <= count; i++) {
         lua_rawgeti(m_L, -1, i);
-        const char *const name = lua_tostring(m_L, -1);
-        if (name != nullptr) {
-            Inject_AddDeclaredInjection(name, decl->dir);
+        if (lua_istable(m_L, -1)) {
+            M_ReadInsert(decl);
+        } else if (lua_type(m_L, -1) == LUA_TSTRING) {
+            Inject_AddDeclaredInjection(
+                lua_tostring(m_L, -1), decl->dir, decl->mod);
         } else {
             Console_ShowError("an injection declaration must name files");
         }
@@ -68,6 +100,7 @@ static int M_L_Declare(lua_State *const L)
     const M_DECLARATION decl = {
         .ref = luaL_ref(L, LUA_REGISTRYINDEX),
         .dir = Memory_DupStr(LUA_GetStartupScriptDir()),
+        .mod = LUA_GetStartupScriptMod(),
     };
     Vector_Add(m_Declarations, (void *)&decl);
     return 0;

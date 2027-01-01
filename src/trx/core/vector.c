@@ -60,6 +60,14 @@ void Vector_Free(VECTOR *vector)
     Memory_FreePointer(&vector);
 }
 
+void *Vector_Detach(VECTOR *vector)
+{
+    void *const items = P(vector).items;
+    Memory_FreePointer(&vector->priv);
+    Memory_FreePointer(&vector);
+    return items;
+}
+
 int32_t Vector_IndexOf(const VECTOR *const vector, const void *const item)
 {
     for (int32_t i = 0; i < vector->count; i++) {

@@ -2,6 +2,8 @@
 
 #include <trx/core/result.h>
 
+#include <stdint.h>
+
 // Runs the loose scripts of lua/startup in name order, then the init.lua of
 // each subdirectory. The folder is merged over every layer, so a layer adds
 // scripts to it, and one that has a script of the same name replaces it. Then
@@ -17,3 +19,7 @@ RESULT LUA_RunStartupScripts(void);
 // Returns the directory of the running script, or null for a loose script. The
 // string remains valid until the script returns.
 const char *LUA_GetStartupScriptDir(void);
+
+// Returns the index of the mod that holds the running script, or NO_MOD for a
+// script of the game tree.
+int32_t LUA_GetStartupScriptMod(void);

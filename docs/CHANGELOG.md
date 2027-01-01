@@ -7,6 +7,7 @@
 - Added `setting(switch=no)` to `mod.txt`, which gives a mod no switch, so that it always applies while it is installed
 - Added `requires(...)` to `mod.txt`, for a mod that needs other mods
 - Added `hidden()` to `mod.txt`, to keep a mod out of the lists that the player sees
+- Added support for `.wad2` files from Tomb Editor's WadTool to `trx.inject.declare`
 - Added support for a game flow to switch a mod on or off with `enforced_config`
 - Changed the BFG9000 to be a mod, which the gameplay settings can switch off
 - Changed the layered secret music setting to be a mod, in the same place in the sound settings

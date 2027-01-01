@@ -1,5 +1,6 @@
 #include <harness/harness.h>
 
+#include <trx/core/memory.h>
 #include <trx/core/vector.h>
 
 // VECTOR is what the config option map, the item lists and the savegame code
@@ -169,6 +170,19 @@ TEST(expanding_reserves_room_the_caller_can_write_into)
     CHECK_EQ_INT(M_At(vector, 0), 10);
     CHECK_EQ_INT(M_At(vector, 2), 30);
     Vector_Free(vector);
+}
+
+TEST(detaching_hands_over_the_items)
+{
+    VECTOR *const vector = Vector_Create(sizeof(int32_t));
+    for (int32_t i = 0; i < 6; i++) {
+        Vector_Add(vector, &i);
+    }
+    int32_t *const items = Vector_Detach(vector);
+    for (int32_t i = 0; i < 6; i++) {
+        CHECK_EQ_INT(items[i], i);
+    }
+    Memory_Free(items);
 }
 
 TEST(a_vector_of_structs_moves_whole_items_not_bytes)

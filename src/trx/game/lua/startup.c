@@ -25,6 +25,7 @@ typedef struct {
 } M_SCRIPT;
 
 static const char *m_ScriptDir = nullptr;
+static int32_t m_ScriptMod = NO_MOD;
 
 // Returns the folder of a file path, or nullptr when the path has no folder.
 static char *M_GetFolder(const char *const path)
@@ -130,8 +131,10 @@ RESULT LUA_RunStartupScripts(void)
             && (script->mod == NO_MOD || script->mod != failed_mod)) {
             LOG_INFO("Running Lua startup script: %s", script->path);
             m_ScriptDir = script->dir;
+            m_ScriptMod = script->mod;
             LUA_RESULT res = M_RunScript(script);
             m_ScriptDir = nullptr;
+            m_ScriptMod = NO_MOD;
             if (res.code != LUA_OK && script->mod == NO_MOD) {
                 result = FAIL("%s", res.message);
             } else if (res.code != LUA_OK) {
@@ -155,4 +158,9 @@ RESULT LUA_RunStartupScripts(void)
 const char *LUA_GetStartupScriptDir(void)
 {
     return m_ScriptDir;
+}
+
+int32_t LUA_GetStartupScriptMod(void)
+{
+    return m_ScriptMod;
 }

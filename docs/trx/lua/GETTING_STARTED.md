@@ -65,8 +65,9 @@ the game's own injections. The script does not need to name its directory.
 
 A mod keeps its scripts in its own `lua/startup/` folder. They run after the
 scripts above, mod by mod, and each script receives the mod as its one
-argument, the same object that `trx.mods.get` returns. Two mods can hold a
-script of the same name, and each runs on its own:
+argument, the same object that `trx.mods.get` returns. A mod's script finds
+the files it names, such as an injection, from the root of the mod. Two mods
+can hold a script of the same name, and each runs on its own:
 
 ```lua
 local mod = ...

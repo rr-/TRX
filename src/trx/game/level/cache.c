@@ -112,12 +112,20 @@ static uint64_t M_ComputeLevelHash(const GF_LEVEL *const level)
         }
     }
 
-    // What a script declares is named but not weighed. A mod's blob is
-    // rewritten every time it is built, and weighing it would throw away what
-    // every level was counted for whenever a mod author changed anything.
+    // Weighs each declared file by size and modification time, as the
+    // injection files above are weighed, so that a changed file rebuilds the
+    // levels that use it. The cost is that a mod file that is built or copied
+    // again rebuilds those levels too, even with the same content. The
+    // declared name carries the slot that the file fills, so a moved slot
+    // rebuilds them as well.
     for (int32_t i = 0; i < declared_count; i++) {
+        uint64_t file_size = 0;
+        uint64_t file_mtime = 0;
         checksum =
-            Hash_FNV1a64_UpdateString(checksum, Inject_GetDeclaredPath(i));
+            Hash_FNV1a64_UpdateString(checksum, Inject_GetDeclaredName(i));
+        M_GetMeta(Inject_GetDeclaredFile(i), &file_size, &file_mtime);
+        checksum = Hash_FNV1a64_UpdateU64(checksum, file_size);
+        checksum = Hash_FNV1a64_UpdateU64(checksum, file_mtime);
     }
 
     return checksum;

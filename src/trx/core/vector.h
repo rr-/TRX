@@ -17,6 +17,8 @@ VECTOR *Vector_Create(size_t item_size);
 VECTOR *Vector_CreateAtCapacity(size_t item_size, int32_t capacity);
 void Vector_EnsureCapacity(VECTOR *vector, int32_t capacity);
 void Vector_Free(VECTOR *vector);
+// Frees the vector and returns its items, which Memory_Free then frees.
+void *Vector_Detach(VECTOR *vector);
 
 int32_t Vector_IndexOf(const VECTOR *vector, const void *item);
 int32_t Vector_LastIndexOf(const VECTOR *vector, const void *item);
