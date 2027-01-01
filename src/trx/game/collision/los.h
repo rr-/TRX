@@ -5,6 +5,8 @@
 
 bool LOS_Check(
     const GAME_VECTOR *start, GAME_VECTOR *target, bool use_detailed_clipping);
+// Returns whether the line of the last LOS_Check reached the room.
+bool LOS_IsRoomOnLastLine(int16_t room_num);
 bool LOS_CheckItemIntersectSegment(
     const GAME_VECTOR *start, GAME_VECTOR *target, const ITEM *item);
 // Finds the nearest static that a shot along the segment shatters, up to the

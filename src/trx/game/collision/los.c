@@ -25,6 +25,13 @@ static inline bool M_TryPushLOSRoom(const int16_t room_num)
     return false;
 }
 
+static inline void M_PushNewLOSRoom(const int16_t room_num)
+{
+    if (m_LOSRooms[m_LOSNumRooms - 1] != room_num) {
+        M_TryPushLOSRoom(room_num);
+    }
+}
+
 static inline bool M_ResetLOSRooms(const int16_t room_num)
 {
     m_LOSNumRooms = 0;
@@ -102,6 +109,7 @@ static int32_t M_CheckX(
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -111,16 +119,14 @@ static int32_t M_CheckX(
                 }
             }
 
-            if (room_num != last_room_num) {
-                last_room_num = room_num;
-                M_TryPushLOSRoom(room_num);
-            }
+            last_room_num = room_num;
 
             sample_pos.x -= 1;
 
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -146,6 +152,7 @@ static int32_t M_CheckX(
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -155,16 +162,14 @@ static int32_t M_CheckX(
                 }
             }
 
-            if (room_num != last_room_num) {
-                last_room_num = room_num;
-                M_TryPushLOSRoom(room_num);
-            }
+            last_room_num = room_num;
 
             sample_pos.x += 1;
 
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -212,6 +217,7 @@ static int32_t M_CheckZ(
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -221,16 +227,14 @@ static int32_t M_CheckZ(
                 }
             }
 
-            if (room_num != last_room_num) {
-                last_room_num = room_num;
-                M_TryPushLOSRoom(room_num);
-            }
+            last_room_num = room_num;
 
             sample_pos.z -= 1;
 
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -256,6 +260,7 @@ static int32_t M_CheckZ(
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -265,16 +270,14 @@ static int32_t M_CheckZ(
                 }
             }
 
-            if (room_num != last_room_num) {
-                last_room_num = room_num;
-                M_TryPushLOSRoom(room_num);
-            }
+            last_room_num = room_num;
 
             sample_pos.z += 1;
 
             {
                 const SECTOR *const sector =
                     Room_GetSector(sample_pos, &room_num);
+                M_PushNewLOSRoom(room_num);
                 const int32_t height = Room_GetHeight(sector, sample_pos);
                 const int32_t ceiling = Room_GetCeiling(sector, sample_pos);
                 if (cur_pos.y > height || cur_pos.y < ceiling) {
@@ -579,6 +582,11 @@ int32_t LOS_CheckSmashable(
     }
 
     return best_item_num;
+}
+
+bool LOS_IsRoomOnLastLine(const int16_t room_num)
+{
+    return M_RoomInLOSRooms(room_num);
 }
 
 bool LOS_Check(
