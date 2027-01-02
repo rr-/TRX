@@ -36,27 +36,21 @@ void InjectCanonical_AppendObjectTextures(
     const INJECTION *const injection, const int32_t base_idx,
     const int16_t base_page_idx, const int32_t data_count)
 {
-    char *data = nullptr;
-    const int32_t size = InjectCanonical_TranscodeObjectTextures(
-        injection->fp, data_count, M_GameVersion(), &data);
-    TRX_FILE *const native = File_OpenBuffer(data, size);
+    TRX_FILE *const native = InjectCanonical_TranscodeObjectTextures(
+        injection->fp, data_count, M_GameVersion());
     Level_Section_AppendObjectTextures(
         base_idx, base_page_idx, data_count, native);
     File_Close(native);
-    Memory_FreePointer(&data);
 }
 
 void InjectCanonical_AppendObjectMeshes(
     const INJECTION *const injection, const int32_t num_offsets,
     int32_t *const offsets, const int32_t data_size)
 {
-    char *data = nullptr;
-    const int32_t size = InjectCanonical_TranscodeObjectMeshes(
-        injection->fp, data_size, M_GameVersion(), offsets, num_offsets, &data);
-    TRX_FILE *const native = File_OpenBuffer(data, size);
+    TRX_FILE *const native = InjectCanonical_TranscodeObjectMeshes(
+        injection->fp, data_size, M_GameVersion(), offsets, num_offsets);
     SHOULD(Level_Section_AppendObjectMeshes(num_offsets, offsets, native));
     File_Close(native);
-    Memory_FreePointer(&data);
 }
 
 int32_t InjectCanonical_FrameOffset(const int32_t ordinal)
@@ -84,15 +78,13 @@ int32_t InjectCanonical_AppendAnimFrames(
     m_FrameOffsets = Vector_Create(sizeof(int32_t));
     m_FrameRotCounts = Vector_Create(sizeof(int32_t));
 
-    char *data = nullptr;
-    const int32_t size = InjectCanonical_TranscodeAnimFrames(
-        injection->fp, data_count, M_GameVersion(), &data, m_FrameOffsets,
+    TRX_FILE *const native = InjectCanonical_TranscodeAnimFrames(
+        injection->fp, data_count, M_GameVersion(), m_FrameOffsets,
         m_FrameRotCounts);
-    TRX_FILE *const native = File_OpenBuffer(data, size);
-    const int32_t word_count = size / (int32_t)sizeof(int16_t);
+    ASSERT(File_Size(native) <= INT32_MAX);
+    const int32_t word_count = (int32_t)(File_Size(native) / sizeof(int16_t));
     Level_Section_AppendAnimFrames(base_idx, word_count, native);
     File_Close(native);
-    Memory_FreePointer(&data);
     return word_count;
 }
 
@@ -107,13 +99,10 @@ void InjectCanonical_AppendAnims(
         ? m_FrameRotCounts
         : Vector_Create(sizeof(int32_t));
 
-    char *data = nullptr;
-    const int32_t size = InjectCanonical_TranscodeAnims(
-        injection->fp, data_count, M_GameVersion(), offsets, rots, &data);
-    TRX_FILE *const native = File_OpenBuffer(data, size);
+    TRX_FILE *const native = InjectCanonical_TranscodeAnims(
+        injection->fp, data_count, M_GameVersion(), offsets, rots);
     Level_Section_AppendAnims(base_idx, data_count, native);
     File_Close(native);
-    Memory_FreePointer(&data);
 
     if (offsets != m_FrameOffsets) {
         Vector_Free(offsets);

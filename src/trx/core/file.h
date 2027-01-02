@@ -53,8 +53,14 @@ TRX_FILE *File_OpenBuffer(const char *data, size_t size);
 // it when it closes.
 TRX_FILE *File_OpenOwnedBuffer(char *data, size_t size, const char *name);
 
+// Opens an empty buffer in memory, named name in messages and in
+// File_GetPath, or nameless when name is nullptr. Unlike the other buffers,
+// it can be written to and resized, and it grows as data is written to it.
+TRX_FILE *File_CreateBuffer(const char *name);
+
 // Open a view onto part of another handle. The bytes are not copied, so the
-// parent handle must outlive the view.
+// parent handle must outlive the view. A buffer from File_CreateBuffer
+// cannot have views, because a write can move its data.
 TRX_FILE *File_OpenView(TRX_FILE *file, size_t offset, size_t size);
 
 void File_Close(TRX_FILE *file);
@@ -116,7 +122,8 @@ int32_t File_ReadCountS32(TRX_FILE *file);
 const char *File_PeekBytes(const TRX_FILE *file, size_t *size);
 
 // Sets the length of the file, cutting it short or extending it with zeros,
-// and reports a handle that cannot be written, such as a buffer or a view.
+// and reports a handle that cannot be written, such as a view or a buffer
+// that File_CreateBuffer did not open.
 // Rewriting a file with less data than it held before needs this, otherwise
 // the tail of the old data stays behind.
 RESULT File_SetSize(TRX_FILE *file, size_t size);

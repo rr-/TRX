@@ -510,8 +510,8 @@ unit_tests += {
 # core/filesystem formats paths with core/strings, so PCRE2 comes along, and it
 # stats open files through POSIX, which -std=c2x alone hides.
 # The TRXI canonical transcoders parse the game-neutral records and rebuild
-# them per game; they lean on core/file for the parse and core/vector for the
-# mesh pointer remap, and on nothing of the engine.
+# them per game; they lean on core/file for the parse and the output, on
+# core/vector for the mesh pointer remap, and on nothing of the engine.
 unit_tests += {
   'name': 'trx/game/inject/canonical',
   'engine': [

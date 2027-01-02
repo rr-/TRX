@@ -3,6 +3,7 @@
 #include <trx/core/file.h>
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
+#include <trx/core/utils.h>
 #include <trx/core/vector.h>
 #include <trx/debug.h>
 
@@ -10,53 +11,26 @@
 // loaded game's native layout in memory, then hand the buffer to the level
 // section readers - so those stay unaware the wire format is game-neutral.
 
-typedef struct {
-    char *data;
-    size_t size;
-    size_t capacity;
-} M_BUFFER;
+#define M_CHUNK_SIZE 256
 
-static M_BUFFER M_BufferCreate(const size_t capacity)
+static void M_PutData(TRX_FILE *const out, TRX_FILE *const src, size_t size)
 {
-    return (M_BUFFER) {
-        .data = Memory_Alloc(capacity),
-        .capacity = capacity,
-    };
-}
-
-static void M_Put8(M_BUFFER *const buf, const uint8_t value)
-{
-    ASSERT(buf->size + 1 <= buf->capacity);
-    buf->data[buf->size++] = (char)value;
-}
-
-static void M_Put16(M_BUFFER *const buf, const uint16_t value)
-{
-    M_Put8(buf, value & 0xFF);
-    M_Put8(buf, value >> 8);
-}
-
-static void M_Put32(M_BUFFER *const buf, const uint32_t value)
-{
-    M_Put16(buf, value & 0xFFFF);
-    M_Put16(buf, value >> 16);
-}
-
-static void M_PutData(
-    M_BUFFER *const buf, TRX_FILE *const file, const size_t size)
-{
-    ASSERT(buf->size + size <= buf->capacity);
-    File_ReadData(file, buf->data + buf->size, size);
-    buf->size += size;
+    char chunk[M_CHUNK_SIZE];
+    while (size > 0) {
+        const size_t part = MIN(size, sizeof(chunk));
+        File_ReadData(src, chunk, part);
+        File_WriteData(out, chunk, part);
+        size -= part;
+    }
 }
 
 static void M_TranscodeMeshFaces(
-    M_BUFFER *const buf, TRX_FILE *const fp, const int32_t vertex_count,
+    TRX_FILE *const out, TRX_FILE *const fp, const int32_t vertex_count,
     const bool keep_effects, const bool keep_list)
 {
     const uint16_t count = File_ReadU16(fp);
     if (keep_list) {
-        M_Put16(buf, count);
+        File_WriteU16(out, count);
     } else if (count > 0) {
         LOG_WARNING("dropping %d coloured faces for this game", count);
     }
@@ -64,12 +38,12 @@ static void M_TranscodeMeshFaces(
         for (int32_t j = 0; j < vertex_count + 1; j++) {
             const uint16_t value = File_ReadU16(fp);
             if (keep_list) {
-                M_Put16(buf, value);
+                File_WriteU16(out, value);
             }
         }
         const uint16_t effects = File_ReadU16(fp);
         if (keep_list && keep_effects) {
-            M_Put16(buf, effects);
+            File_WriteU16(out, effects);
         }
     }
 }
@@ -77,7 +51,7 @@ static void M_TranscodeMeshFaces(
 // Packs one rotation the way M_ParseMeshRotation unpacks it: the two-word
 // form for every game, with TR1 storing the pair the other way round.
 static void M_PackRotation(
-    M_BUFFER *const buf, const int32_t game_version, const int16_t x,
+    TRX_FILE *const out, const int32_t game_version, const int16_t x,
     const int16_t y, const int16_t z)
 {
     const uint16_t v1 =
@@ -85,80 +59,73 @@ static void M_PackRotation(
     const uint16_t v2 =
         ((((uint16_t)y >> 6) & 0x3F) << 10) | (((uint16_t)z >> 6) & 0x3FF);
     if (game_version == 1) {
-        M_Put16(buf, v2);
-        M_Put16(buf, v1);
+        File_WriteU16(out, v2);
+        File_WriteU16(out, v1);
     } else {
-        M_Put16(buf, v1);
-        M_Put16(buf, v2);
+        File_WriteU16(out, v1);
+        File_WriteU16(out, v2);
     }
 }
 
-int32_t InjectCanonical_TranscodeObjectTextures(
-    TRX_FILE *const src, const int32_t data_count, const int32_t game_version,
-    char **const out_data)
+TRX_FILE *InjectCanonical_TranscodeObjectTextures(
+    TRX_FILE *const src, const int32_t data_count, const int32_t game_version)
 {
     const bool tr4 = game_version == 4;
-    M_BUFFER buf = M_BufferCreate((size_t)data_count * (tr4 ? 38 : 20));
+    TRX_FILE *const out = File_CreateBuffer(nullptr);
 
     for (int32_t i = 0; i < data_count; i++) {
-        M_PutData(&buf, src, 4); // attribute, tileAndFlag
+        M_PutData(out, src, 4); // attribute, tileAndFlag
         const uint16_t new_flags = File_ReadU16(src);
         if (tr4) {
-            M_Put16(&buf, new_flags);
+            File_WriteU16(out, new_flags);
         }
-        M_PutData(&buf, src, 16); // canonical uv bytes are the native u16s
+        M_PutData(out, src, 16); // canonical uv bytes are the native u16s
         if (tr4) {
-            M_PutData(&buf, src, 16); // originalU/V, width/height minus one
+            M_PutData(out, src, 16); // originalU/V, width/height minus one
         } else {
             File_Skip(src, 16);
         }
     }
 
-    *out_data = buf.data;
-    return (int32_t)buf.size;
+    File_Seek(out, 0, FILE_SEEK_SET);
+    return out;
 }
 
-int32_t InjectCanonical_TranscodeAnimFrames(
+TRX_FILE *InjectCanonical_TranscodeAnimFrames(
     TRX_FILE *const src, const int32_t data_count, const int32_t game_version,
-    char **const out_data, VECTOR *const out_offsets,
-    VECTOR *const out_rot_counts)
+    VECTOR *const out_offsets, VECTOR *const out_rot_counts)
 {
-    // Native frames never exceed the canonical ones: a canonical rotation is
-    // six bytes against four packed, and the headers match.
-    M_BUFFER buf = M_BufferCreate(
-        (size_t)data_count * (9 + 1) * sizeof(int16_t)
-        + (size_t)data_count * 123 * 4);
+    TRX_FILE *const out = File_CreateBuffer(nullptr);
 
     for (int32_t i = 0; i < data_count; i++) {
-        const int32_t offset = (int32_t)buf.size;
+        const int32_t offset = (int32_t)File_Size(out);
         Vector_Add(out_offsets, (void *)&offset);
 
-        M_PutData(&buf, src, 18); // bounds and offset
+        M_PutData(out, src, 18); // bounds and offset
         const uint16_t rot_count = File_ReadU16(src);
         const int32_t rots = rot_count;
         Vector_Add(out_rot_counts, (void *)&rots);
         if (game_version == 1) {
-            M_Put16(&buf, rot_count);
+            File_WriteU16(out, rot_count);
         }
         for (int32_t r = 0; r < rot_count; r++) {
             const int16_t x = File_ReadS16(src);
             const int16_t y = File_ReadS16(src);
             const int16_t z = File_ReadS16(src);
-            M_PackRotation(&buf, game_version, x, y, z);
+            M_PackRotation(out, game_version, x, y, z);
         }
     }
 
-    *out_data = buf.data;
-    return (int32_t)buf.size;
+    File_Seek(out, 0, FILE_SEEK_SET);
+    return out;
 }
 
-int32_t InjectCanonical_TranscodeAnims(
+TRX_FILE *InjectCanonical_TranscodeAnims(
     TRX_FILE *const src, const int32_t data_count, const int32_t game_version,
-    const VECTOR *const frame_offsets, const VECTOR *const frame_rot_counts,
-    char **const out_data)
+    const VECTOR *const frame_offsets, const VECTOR *const frame_rot_counts)
 {
     const bool tr4 = game_version == 4;
-    M_BUFFER buf = M_BufferCreate((size_t)data_count * (tr4 ? 40 : 32));
+    TRX_FILE *const out = File_CreateBuffer(nullptr);
 
     for (int32_t i = 0; i < data_count; i++) {
         const uint32_t ordinal = File_ReadU32(src);
@@ -177,30 +144,28 @@ int32_t InjectCanonical_TranscodeAnims(
             LOG_WARNING("animation %d names no frame %u", i, ordinal);
         }
 
-        M_Put32(&buf, frame_ofs);
-        M_Put8(&buf, frame_rate);
-        M_Put8(&buf, frame_size);
-        M_PutData(&buf, src, 10); // stateID, speed, accel
+        File_WriteU32(out, frame_ofs);
+        File_WriteU8(out, frame_rate);
+        File_WriteU8(out, frame_size);
+        M_PutData(out, src, 10); // stateID, speed, accel
         if (tr4) {
-            M_PutData(&buf, src, 8); // lateral speed and accel
+            M_PutData(out, src, 8); // lateral speed and accel
         } else {
             File_Skip(src, 8);
         }
-        M_PutData(&buf, src, 16); // frameStart..animCommand
+        M_PutData(out, src, 16); // frameStart..animCommand
     }
 
-    *out_data = buf.data;
-    return (int32_t)buf.size;
+    File_Seek(out, 0, FILE_SEEK_SET);
+    return out;
 }
 
-int32_t InjectCanonical_TranscodeObjectMeshes(
+TRX_FILE *InjectCanonical_TranscodeObjectMeshes(
     TRX_FILE *const src, const int32_t data_size, const int32_t game_version,
-    int32_t *const offsets, const int32_t num_offsets, char **const out_data)
+    int32_t *const offsets, const int32_t num_offsets)
 {
     const bool tr4 = game_version == 4;
-    // Native meshes carry trailing padding the canonical records dropped, so
-    // allow up to 4 extra bytes per mesh over the canonical size.
-    M_BUFFER buf = M_BufferCreate(data_size + 4 * (data_size / 26 + 1));
+    TRX_FILE *const out = File_CreateBuffer(nullptr);
 
     // Canonical mesh pointers are byte offsets into the canonical blob;
     // record where each mesh lands natively so they can be remapped.
@@ -208,47 +173,52 @@ int32_t InjectCanonical_TranscodeObjectMeshes(
     VECTOR *const canonical_offsets = Vector_Create(sizeof(int32_t));
     VECTOR *const native_offsets = Vector_Create(sizeof(int32_t));
 
-    while (File_Pos(src) < blob_start + data_size) {
+    while (File_Pos(src) < blob_start + data_size && !File_HasFailed(src)) {
         const int32_t canonical_pos = (int32_t)(File_Pos(src) - blob_start);
-        const int32_t native_pos = (int32_t)buf.size;
+        const int32_t native_pos = (int32_t)File_Size(out);
         Vector_Add(canonical_offsets, (void *)&canonical_pos);
         Vector_Add(native_offsets, (void *)&native_pos);
 
-        M_PutData(&buf, src, 6); // centre
+        M_PutData(out, src, 6); // centre
         const int32_t radius = File_ReadS32(src);
         if (tr4) {
-            M_Put32(&buf, (uint32_t)radius);
+            File_WriteU32(out, (uint32_t)radius);
         } else {
-            M_Put16(&buf, (uint16_t)(int16_t)radius);
-            M_Put16(&buf, 0);
+            File_WriteU16(out, (uint16_t)(int16_t)radius);
+            File_WriteU16(out, 0);
         }
 
         const int16_t vertex_count = File_ReadS16(src);
-        M_Put16(&buf, (uint16_t)vertex_count);
-        M_PutData(&buf, src, (size_t)vertex_count * 6);
+        File_WriteU16(out, (uint16_t)vertex_count);
+        M_PutData(out, src, (size_t)vertex_count * 6);
 
         const int16_t normal_count = File_ReadS16(src);
-        M_Put16(&buf, (uint16_t)normal_count);
+        File_WriteU16(out, (uint16_t)normal_count);
         if (normal_count > 0) {
-            M_PutData(&buf, src, (size_t)normal_count * 6);
+            M_PutData(out, src, (size_t)normal_count * 6);
         } else {
-            M_PutData(&buf, src, (size_t)-normal_count * 2);
+            M_PutData(out, src, (size_t)-normal_count * 2);
         }
 
-        M_TranscodeMeshFaces(&buf, src, 4, tr4, true);
-        M_TranscodeMeshFaces(&buf, src, 3, tr4, true);
-        M_TranscodeMeshFaces(&buf, src, 4, false, !tr4);
-        M_TranscodeMeshFaces(&buf, src, 3, false, !tr4);
+        M_TranscodeMeshFaces(out, src, 4, tr4, true);
+        M_TranscodeMeshFaces(out, src, 3, tr4, true);
+        M_TranscodeMeshFaces(out, src, 4, false, !tr4);
+        M_TranscodeMeshFaces(out, src, 3, false, !tr4);
 
         // The engine's mesh reader consumes two trailing bytes after the
         // face lists, and expects four-byte alignment for TR4.
         if (!tr4) {
-            M_Put16(&buf, 0);
+            File_WriteU16(out, 0);
         } else {
-            while (buf.size % 4 != 0) {
-                M_Put8(&buf, 0);
+            while (File_Size(out) % 4 != 0) {
+                File_WriteU8(out, 0);
             }
         }
+    }
+    if (File_HasFailed(src)) {
+        ASSERT_FAIL_FMT(
+            "the mesh blob of %s is cut short",
+            File_GetPath(src) != nullptr ? File_GetPath(src) : "a buffer");
     }
 
     for (int32_t i = 0; i < num_offsets; i++) {
@@ -263,6 +233,6 @@ int32_t InjectCanonical_TranscodeObjectMeshes(
     Vector_Free(canonical_offsets);
     Vector_Free(native_offsets);
 
-    *out_data = buf.data;
-    return (int32_t)buf.size;
+    File_Seek(out, 0, FILE_SEEK_SET);
+    return out;
 }

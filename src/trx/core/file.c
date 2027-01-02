@@ -20,6 +20,7 @@
 #endif
 
 #define M_DISK_WINDOW 65536
+#define M_GROWABLE_MIN_CAPACITY 64
 
 #define M_DEFINE_READ(name_, type_)                                            \
     type_ name_(TRX_FILE *const file)                                          \
@@ -51,6 +52,7 @@ typedef struct {
 typedef struct {
     char *data;
     size_t size;
+    size_t capacity;
     bool owns_data;
 } M_BUFFER_STATE;
 
@@ -77,6 +79,9 @@ struct TRX_FILE {
 };
 
 static size_t M_BufferFill(void *state, size_t offset, const char **out_data);
+static bool M_GrowableWrite(
+    void *state, size_t offset, const void *src, size_t size);
+static bool M_GrowableSetSize(void *state, size_t size);
 static void M_BufferClose(void *state);
 static size_t M_DiskFill(void *state, size_t offset, const char **out_data);
 static bool M_DiskWrite(
@@ -87,6 +92,13 @@ static void M_DiskClose(void *state);
 static const M_STRATEGY m_BufferStrategy = {
     .fill = M_BufferFill,
     .write = nullptr,
+    .close = M_BufferClose,
+};
+
+static const M_STRATEGY m_GrowableStrategy = {
+    .fill = M_BufferFill,
+    .write = M_GrowableWrite,
+    .set_size = M_GrowableSetSize,
     .close = M_BufferClose,
 };
 
@@ -107,6 +119,46 @@ static size_t M_BufferFill(
     }
     *out_data = buffer->data + offset;
     return buffer->size - offset;
+}
+
+static void M_GrowableReserve(M_BUFFER_STATE *const buffer, const size_t size)
+{
+    if (size <= buffer->capacity) {
+        return;
+    }
+    size_t capacity = MAX(buffer->capacity, (size_t)M_GROWABLE_MIN_CAPACITY);
+    while (capacity < size) {
+        capacity = capacity > SIZE_MAX / 2 ? size : capacity * 2;
+    }
+    buffer->data = Memory_Realloc(buffer->data, capacity);
+    buffer->capacity = capacity;
+}
+
+static bool M_GrowableWrite(
+    void *const state, const size_t offset, const void *const src,
+    const size_t size)
+{
+    M_BUFFER_STATE *const buffer = state;
+    if (size > SIZE_MAX - offset) {
+        return false;
+    }
+    M_GrowableReserve(buffer, offset + size);
+    if (size > 0) {
+        memcpy(buffer->data + offset, src, size);
+    }
+    buffer->size = MAX(buffer->size, offset + size);
+    return true;
+}
+
+static bool M_GrowableSetSize(void *const state, const size_t size)
+{
+    M_BUFFER_STATE *const buffer = state;
+    M_GrowableReserve(buffer, size);
+    if (size > buffer->size) {
+        memset(buffer->data + buffer->size, 0, size - buffer->size);
+    }
+    buffer->size = size;
+    return true;
 }
 
 static void M_BufferClose(void *const state)
@@ -357,10 +409,24 @@ TRX_FILE *File_OpenBuffer(const char *const data, const size_t size)
     return file;
 }
 
+TRX_FILE *File_CreateBuffer(const char *const name)
+{
+    M_BUFFER_STATE *const buffer = Memory_Alloc(sizeof(M_BUFFER_STATE));
+    buffer->owns_data = true;
+
+    TRX_FILE *const file = Memory_Alloc(sizeof(TRX_FILE));
+    file->strategy = &m_GrowableStrategy;
+    file->state = buffer;
+    file->path = name != nullptr ? Memory_DupStr(name) : nullptr;
+    file->contiguous = true;
+    return file;
+}
+
 TRX_FILE *File_OpenView(
     TRX_FILE *const file, const size_t offset, const size_t size)
 {
     ASSERT(file->contiguous);
+    ASSERT(file->strategy != &m_GrowableStrategy);
     ASSERT(offset + size <= file->size);
 
     M_BUFFER_STATE *const parent = file->state;

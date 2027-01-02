@@ -5,6 +5,9 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <sys/resource.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #define M_TEMP_PATH "file_handle_test.bin"
 
@@ -36,6 +39,37 @@ static TRX_FILE *M_Disk(void)
 static void M_DropDisk(void)
 {
     remove(M_TEMP_PATH);
+}
+
+// Runs func in a child process and returns whether the child was killed by
+// a signal, such as the trap of a failed assertion.
+static bool M_Dies(void (*const func)(void))
+{
+    fflush(nullptr);
+    const pid_t pid = fork();
+    CHECK(pid >= 0);
+    if (pid == 0) {
+        setrlimit(RLIMIT_CORE, &(struct rlimit) { 0, 0 });
+        func();
+        _exit(0);
+    }
+    int status = 0;
+    CHECK(waitpid(pid, &status, 0) == pid);
+    return WIFSIGNALED(status);
+}
+
+static void M_WriteToView(void)
+{
+    TRX_FILE *const file = M_Buffer();
+    TRX_FILE *const view = File_OpenView(file, 2, 4);
+    File_WriteU8(view, 0xFF);
+}
+
+static void M_OpenViewOfCreatedBuffer(void)
+{
+    TRX_FILE *const file = File_CreateBuffer(nullptr);
+    File_WriteData(file, m_Bytes, sizeof(m_Bytes));
+    File_OpenView(file, 2, 4);
 }
 
 TEST(a_buffer_reads_back_what_it_was_given)
@@ -265,6 +299,77 @@ TEST(a_buffer_cannot_be_resized)
     TRX_FILE *const file = M_Buffer();
     CHECK(!IGNORE(File_SetSize(file, 3)));
     CHECK_EQ_INT((int32_t)File_Size(file), (int32_t)sizeof(m_Bytes));
+    File_Close(file);
+}
+
+TEST(a_view_cannot_be_resized)
+{
+    TRX_FILE *const file = M_Buffer();
+    TRX_FILE *const view = File_OpenView(file, 2, 4);
+    CHECK(!IGNORE(File_SetSize(view, 3)));
+    CHECK_EQ_INT((int32_t)File_Size(view), 4);
+    File_Close(view);
+    File_Close(file);
+}
+
+TEST(a_view_refuses_a_write)
+{
+    CHECK(M_Dies(M_WriteToView));
+}
+
+TEST(a_created_buffer_has_no_views)
+{
+    CHECK(M_Dies(M_OpenViewOfCreatedBuffer));
+}
+
+TEST(a_created_buffer_grows_as_it_is_written)
+{
+    TRX_FILE *const file = File_CreateBuffer(nullptr);
+    CHECK_EQ_INT((int32_t)File_Size(file), 0);
+    for (int32_t i = 0; i < 100; i++) {
+        File_WriteData(file, m_Bytes, sizeof(m_Bytes));
+    }
+    CHECK_EQ_INT((int32_t)File_Size(file), 100 * (int32_t)sizeof(m_Bytes));
+    File_Seek(file, sizeof(m_Bytes) * 99 + 2, FILE_SEEK_SET);
+    CHECK_EQ_INT(File_ReadU8(file), 0x03);
+    File_Close(file);
+}
+
+TEST(a_created_buffer_reads_back_what_was_written)
+{
+    TRX_FILE *const file = File_CreateBuffer(nullptr);
+    File_WriteU16(file, 0x2211);
+    File_WriteU32(file, 0x66554433);
+    File_Seek(file, 0, FILE_SEEK_SET);
+    File_WriteU8(file, 0xAA);
+    File_Seek(file, 0, FILE_SEEK_SET);
+    size_t size = 0;
+    const char *const data = File_PeekBytes(file, &size);
+    CHECK_EQ_INT((int32_t)size, 6);
+    const char expected[] = { (char)0xAA, 0x22, 0x33, 0x44, 0x55, 0x66 };
+    CHECK(memcmp(data, expected, sizeof(expected)) == 0);
+    File_Close(file);
+}
+
+TEST(a_created_buffer_keeps_its_name)
+{
+    TRX_FILE *const file = File_CreateBuffer("payload.bin");
+    CHECK_EQ_STR(File_GetPath(file), "payload.bin");
+    File_Close(file);
+    TRX_FILE *const nameless = File_CreateBuffer(nullptr);
+    CHECK_NULL(File_GetPath(nameless));
+    File_Close(nameless);
+}
+
+TEST(a_created_buffer_can_be_cut_short_and_extended)
+{
+    TRX_FILE *const file = File_CreateBuffer(nullptr);
+    File_WriteData(file, m_Bytes, sizeof(m_Bytes));
+    CHECK(IGNORE(File_SetSize(file, 2)));
+    CHECK_EQ_INT((int32_t)File_Pos(file), 2);
+    CHECK(IGNORE(File_SetSize(file, 4)));
+    File_Seek(file, 0, FILE_SEEK_SET);
+    CHECK_EQ_INT((int32_t)File_ReadU32(file), 0x00000201);
     File_Close(file);
 }
 

@@ -58,16 +58,16 @@ TEST(object_textures_drop_the_tr4_extras_for_earlier_games)
     CHECK_EQ_INT(M_CanonicalTexture(canonical), 38);
     TRX_FILE *const src = File_OpenBuffer(canonical, sizeof(canonical));
 
-    char *native = nullptr;
-    const int32_t size =
-        InjectCanonical_TranscodeObjectTextures(src, 1, 1, &native);
-    CHECK_EQ_INT(size, 20);
+    TRX_FILE *const out = InjectCanonical_TranscodeObjectTextures(src, 1, 1);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
+    CHECK_EQ_INT((int32_t)size, 20);
     CHECK_EQ_INT(M_Get16(native, 0), 1); // attribute
     CHECK_EQ_INT(M_Get16(native, 2), 2); // tile
     CHECK_EQ_INT(M_Get16(native, 4), 0x1111); // first u follows directly
     CHECK_EQ_INT(M_Get16(native, 18), 0x8888); // last v closes the record
 
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -77,16 +77,16 @@ TEST(object_textures_keep_every_field_for_tr4)
     M_CanonicalTexture(canonical);
     TRX_FILE *const src = File_OpenBuffer(canonical, sizeof(canonical));
 
-    char *native = nullptr;
-    const int32_t size =
-        InjectCanonical_TranscodeObjectTextures(src, 1, 4, &native);
-    CHECK_EQ_INT(size, 38);
+    TRX_FILE *const out = InjectCanonical_TranscodeObjectTextures(src, 1, 4);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
+    CHECK_EQ_INT((int32_t)size, 38);
     CHECK_EQ_INT(M_Get16(native, 4), 3); // newFlags kept
     CHECK_EQ_INT(M_Get16(native, 6), 0x1111); // uvs after it
     CHECK_EQ_INT((int32_t)M_Get32(native, 22), 5); // originalU
     CHECK_EQ_INT((int32_t)M_Get32(native, 34), 8); // heightMinusOne
 
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -117,12 +117,13 @@ TEST(frames_pack_the_rotations_for_tr2)
 
     VECTOR *const offsets = Vector_Create(sizeof(int32_t));
     VECTOR *const rots = Vector_Create(sizeof(int32_t));
-    char *native = nullptr;
-    const int32_t size =
-        InjectCanonical_TranscodeAnimFrames(src, 1, 2, &native, offsets, rots);
+    TRX_FILE *const out =
+        InjectCanonical_TranscodeAnimFrames(src, 1, 2, offsets, rots);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
 
     // Header 18 bytes, then two two-word rotations - no count word.
-    CHECK_EQ_INT(size, 18 + 2 * 4);
+    CHECK_EQ_INT((int32_t)size, 18 + 2 * 4);
     CHECK_EQ_INT(M_Get16(native, 0), 1); // bounds arrive untouched
     CHECK_EQ_INT(M_Get16(native, 16), 9);
     // rot 0: x=0x1000 y=0x2000 z=0x3000 in the two-word form.
@@ -136,7 +137,7 @@ TEST(frames_pack_the_rotations_for_tr2)
 
     Vector_Free(offsets);
     Vector_Free(rots);
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -148,12 +149,13 @@ TEST(frames_keep_the_count_word_and_swap_the_pair_for_tr1)
 
     VECTOR *const offsets = Vector_Create(sizeof(int32_t));
     VECTOR *const rots = Vector_Create(sizeof(int32_t));
-    char *native = nullptr;
-    const int32_t size =
-        InjectCanonical_TranscodeAnimFrames(src, 1, 1, &native, offsets, rots);
+    TRX_FILE *const out =
+        InjectCanonical_TranscodeAnimFrames(src, 1, 1, offsets, rots);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
 
     // Header 18 bytes, the rotation count, then two two-word rotations.
-    CHECK_EQ_INT(size, 18 + 2 + 2 * 4);
+    CHECK_EQ_INT((int32_t)size, 18 + 2 + 2 * 4);
     CHECK_EQ_INT(M_Get16(native, 18), 2); // rotation count
     // TR1 stores the pair the other way round.
     CHECK_EQ_INT(
@@ -163,7 +165,7 @@ TEST(frames_keep_the_count_word_and_swap_the_pair_for_tr1)
 
     Vector_Free(offsets);
     Vector_Free(rots);
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -204,10 +206,11 @@ TEST(anims_resolve_the_ordinal_and_drop_the_lateral_motion)
 
     VECTOR *offsets, *rots;
     M_FrameMaps(&offsets, &rots);
-    char *native = nullptr;
-    const int32_t size =
-        InjectCanonical_TranscodeAnims(src, 1, 2, offsets, rots, &native);
-    CHECK_EQ_INT(size, 32);
+    TRX_FILE *const out =
+        InjectCanonical_TranscodeAnims(src, 1, 2, offsets, rots);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
+    CHECK_EQ_INT((int32_t)size, 32);
     CHECK_EQ_INT((int32_t)M_Get32(native, 0), 36); // native byte offset
     CHECK_EQ_INT((uint8_t)native[5], 9 + 2 * 3); // derived frame size
     CHECK_EQ_INT((int32_t)M_Get32(native, 12), 0x66666666); // accel
@@ -215,7 +218,7 @@ TEST(anims_resolve_the_ordinal_and_drop_the_lateral_motion)
 
     Vector_Free(offsets);
     Vector_Free(rots);
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -227,16 +230,17 @@ TEST(anims_keep_the_lateral_motion_for_tr4)
 
     VECTOR *offsets, *rots;
     M_FrameMaps(&offsets, &rots);
-    char *native = nullptr;
-    const int32_t size =
-        InjectCanonical_TranscodeAnims(src, 1, 4, offsets, rots, &native);
-    CHECK_EQ_INT(size, 40);
+    TRX_FILE *const out =
+        InjectCanonical_TranscodeAnims(src, 1, 4, offsets, rots);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
+    CHECK_EQ_INT((int32_t)size, 40);
     CHECK_EQ_INT((int32_t)M_Get32(native, 16), 0x77777777); // lateralSpeed
     CHECK_EQ_INT(M_Get16(native, 24), 0x100); // frameStart after laterals
 
     Vector_Free(offsets);
     Vector_Free(rots);
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -279,9 +283,10 @@ TEST(meshes_narrow_the_radius_and_drop_effects_for_earlier_games)
     TRX_FILE *const src = File_OpenBuffer(canonical, canonical_size);
 
     int32_t offsets[] = { 0, 0 };
-    char *native = nullptr;
-    const int32_t size = InjectCanonical_TranscodeObjectMeshes(
-        src, canonical_size, 1, offsets, 2, &native);
+    TRX_FILE *const out = InjectCanonical_TranscodeObjectMeshes(
+        src, canonical_size, 1, offsets, 2);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
 
     CHECK_EQ_INT(M_Get16(native, 6), 600); // radius as s16
     CHECK_EQ_INT(M_Get16(native, 8), 0); // radius padding
@@ -294,12 +299,12 @@ TEST(meshes_narrow_the_radius_and_drop_effects_for_earlier_games)
     CHECK_EQ_INT(M_Get16(native, 34), 0); // coloured quads
     CHECK_EQ_INT(M_Get16(native, 36), 1); // coloured triangles
     CHECK_EQ_INT(M_Get16(native, 44), 88);
-    CHECK_EQ_INT(size, 48); // two bytes of trailing padding
+    CHECK_EQ_INT((int32_t)size, 48); // two bytes of trailing padding
     // Both duplicate pointers remapped to the one mesh at native offset 0.
     CHECK_EQ_INT(offsets[0], 0);
     CHECK_EQ_INT(offsets[1], 0);
 
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -310,9 +315,10 @@ TEST(meshes_keep_effects_and_drop_coloured_faces_for_tr4)
     TRX_FILE *const src = File_OpenBuffer(canonical, canonical_size);
 
     int32_t offsets[] = { 0 };
-    char *native = nullptr;
-    const int32_t size = InjectCanonical_TranscodeObjectMeshes(
-        src, canonical_size, 4, offsets, 1, &native);
+    TRX_FILE *const out = InjectCanonical_TranscodeObjectMeshes(
+        src, canonical_size, 4, offsets, 1);
+    size_t size = 0;
+    const char *const native = File_PeekBytes(out, &size);
 
     CHECK_EQ_INT((int32_t)M_Get32(native, 6), 600); // radius as s32
     // Textured triangle keeps its effects word...
@@ -321,9 +327,9 @@ TEST(meshes_keep_effects_and_drop_coloured_faces_for_tr4)
     CHECK_EQ_INT(M_Get16(native, 34), 5); // effects
     // ...and the coloured lists vanish entirely, counts included; the
     // record pads to a four-byte boundary.
-    CHECK_EQ_INT(size, 36);
+    CHECK_EQ_INT((int32_t)size, 36);
 
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
 
@@ -335,15 +341,14 @@ TEST(mesh_pointers_remap_onto_native_offsets)
     TRX_FILE *const src = File_OpenBuffer(canonical, first_size + second_size);
 
     int32_t offsets[] = { first_size, 0 };
-    char *native = nullptr;
-    InjectCanonical_TranscodeObjectMeshes(
-        src, first_size + second_size, 1, offsets, 2, &native);
+    TRX_FILE *const out = InjectCanonical_TranscodeObjectMeshes(
+        src, first_size + second_size, 1, offsets, 2);
 
     // The second canonical mesh starts at the first native mesh's end,
     // including its trailing padding.
     CHECK_EQ_INT(offsets[0], 48);
     CHECK_EQ_INT(offsets[1], 0);
 
-    Memory_FreePointer(&native);
+    File_Close(out);
     File_Close(src);
 }
